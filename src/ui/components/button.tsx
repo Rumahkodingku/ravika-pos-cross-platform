@@ -49,16 +49,19 @@ export function Button({
   className,
 }: ButtonProps) {
   const isDisabled = disabled || loading;
-  const [onPrimary, primaryText, foreground, onDanger] = useCSSVariable([
+  const [onPrimary, primaryText, foreground, onDanger, disabledForeground] = useCSSVariable([
     '--color-on-primary',
     '--color-primary-text',
     '--color-foreground',
     '--color-on-danger',
+    '--color-primary-disabled-foreground',
   ]) as (string | undefined)[];
 
   const iconColor =
     variant === 'primary'
-      ? onPrimary
+      ? disabled
+        ? disabledForeground
+        : onPrimary
       : variant === 'danger'
         ? onDanger
         : variant === 'ghost'
@@ -81,8 +84,8 @@ export function Button({
         variant === 'secondary' && 'border border-border bg-surface',
         variant === 'ghost' && 'bg-transparent',
         variant === 'danger' && 'bg-danger-strong',
-        isDisabled && variant === 'primary' && 'bg-primary-disabled-bg',
-        isDisabled && variant !== 'primary' && 'opacity-50',
+        isDisabled && variant === 'primary' && disabled && 'bg-primary-disabled-bg',
+        disabled && variant !== 'primary' && 'opacity-50',
         className,
       )}
       style={({ pressed }) => ({
@@ -99,7 +102,7 @@ export function Button({
           variant === 'secondary' && 'text-foreground',
           variant === 'ghost' && 'text-primary-text',
           variant === 'danger' && 'text-on-danger',
-          isDisabled && variant === 'primary' && 'text-primary-disabled-foreground',
+          isDisabled && variant === 'primary' && disabled && 'text-primary-disabled-foreground',
         )}
       >
         {children}

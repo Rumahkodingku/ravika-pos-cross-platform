@@ -1,7 +1,7 @@
 ---
 Nama Dokumen: "Spesifikasi Teknis M0 — Foundation"
 Versi: "1.0"
-Status: "Draft — menunggu persetujuan"
+Status: "In Progress — eksekusi M0"
 Tanggal: "3 Desember 2026"
 Milestone: "M0 Foundation"
 Dokumen Acuan: "`docs/PRD.md` v1.0, `docs/ARCHITECTURE.md` v1.0, `docs/DESIGN_SYSTEM.md` v1.0, `docs/ROADMAP.md` v1.0"
@@ -17,7 +17,7 @@ Versi Aplikasi M0: "`0.1.0` (`versionCode` 1)"
 | ----------------- | ----------------------------------------------------------------------------------------------------- |
 | Nama Dokumen      | Spesifikasi Teknis M0 — Foundation                                                                    |
 | Versi             | 1.0                                                                                                   |
-| Status            | Draft — menunggu persetujuan                                                                          |
+| Status            | In Progress — eksekusi M0                                                                             |
 | Tanggal           | 3 Desember 2026                                                                                       |
 | Milestone         | M0 Foundation                                                                                         |
 | Dokumen Acuan     | `docs/PRD.md` v1.0, `docs/ARCHITECTURE.md` v1.0, `docs/DESIGN_SYSTEM.md` v1.0, `docs/ROADMAP.md` v1.0 |
@@ -337,7 +337,8 @@ npx expo install \
   react-native-view-shot \
   @shopify/flash-list \
   react-native-safe-area-context \
-  react-native-screens
+  react-native-screens \
+  expo-linking
 ```
 
 1. Pasang runtime pure JS:
@@ -364,12 +365,13 @@ npm install \
 ```bash
 npm install --save-exact --save-dev \
   drizzle-kit@0.31.11 \
-  jest-expo@57.0.0 \
-  @react-native/jest-preset@0.86.0 \
+  jest-expo@57.0.6 \
+  @react-native/jest-preset@0.86.3 \
   jest@29.7.0 \
   @testing-library/react-native@14.1.1 \
   test-renderer@1.3.2 \
   eslint-config-expo@57.0.2
+npm install --save-dev --save-exact --legacy-peer-deps react-dom@19.2.3 eslint@9.39.5 @types/jest@29.5.14 babel-preset-expo@57.0.17
 npm install --save-dev \
   babel-plugin-inline-import \
   better-sqlite3 \
@@ -420,9 +422,8 @@ Hapus script `ios` dan `web`. P0 Android saja.
     "noUncheckedIndexedAccess": true,
     "noImplicitOverride": true,
     "forceConsistentCasingInFileNames": true,
-    "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["./src/*"]
     }
   },
   "include": [
@@ -436,7 +437,7 @@ Hapus script `ios` dan `web`. P0 Android saja.
 }
 ```
 
-`node_modules/uniwind/types.d.ts` adalah fallback agar `className` lolos typecheck di CI sebelum Metro men-generate `src/uniwind-types.d.ts`. Jika fallback ini tidak bekerja, tambah `src/types/uniwind.d.ts` berisi `import 'uniwind/types';`.
+`src/types/uniwind.d.ts` berisi `import 'uniwind/types';` dan `src/types/css.d.ts` mendeklarasikan `*.css`. Keduanya membuat typecheck lulus di CI sebelum Metro men-generate `src/uniwind-types.d.ts`.
 
 ### 5.5 `babel.config.js`
 
@@ -570,7 +571,6 @@ const config: ExpoConfig = {
   android: {
     package: 'com.ravika.pos',
     versionCode: 1,
-    edgeToEdgeEnabled: true,
     permissions: [],
     blockedPermissions: [
       'android.permission.CAMERA',
@@ -1043,7 +1043,7 @@ Aturan:
 
 ### 8.6 `/dev/ui`
 
-Route `src/app/dev/ui.tsx` hanya re-export `DevUiScreen`. Di production, screen mengembalikan `<Redirect href="/" />`.
+Route `src/app/dev/ui.tsx` hanya re-export `DevUiScreen`. Screen aktif jika `__DEV__` atau `extra.devUi === true`. Preview EAS memakai `EXPO_PUBLIC_DEV_UI=1`; production tidak. Di luar itu, screen mengembalikan `<Redirect href="/" />`.
 
 Isi:
 
@@ -1106,10 +1106,16 @@ module.exports = {
 };
 ```
 
-`jest.setup.ts`:
+`jest.setup.ts` mengimpor matcher RNTL dan mem-mock `uniwind` untuk test komponen:
 
 ```ts
+import { jest } from '@jest/globals';
 import '@testing-library/react-native/matchers';
+
+jest.mock('uniwind', () => ({
+  useCSSVariable: (variables: string | string[]) =>
+    Array.isArray(variables) ? variables.map(() => '#000000') : '#000000',
+}));
 ```
 
 Jangan menyalin `transformIgnorePatterns` dari ARCH kecuali ada package yang gagal. Preset `jest-expo` sudah menangani Expo/RN.
@@ -1124,7 +1130,7 @@ Jangan menyalin `transformIgnorePatterns` dari ARCH kecuali ada package yang gag
 | `src/ui/components/button.test.tsx`      | Render, press, disabled, loading          |
 | `src/ui/components/empty-state.test.tsx` | Aksi dan label aksesibilitas              |
 
-Test DB memakai `better-sqlite3` dan `drizzle-orm/better-sqlite3/migrator`. Jangan mock Drizzle.
+Test DB memakai `better-sqlite3` dan `drizzle-orm/better-sqlite3/migrator`. Jangan mock Drizzle. RNTL 14 memakai `render` async; test komponen WAJIB `await render(...)`.
 
 ### 9.3 Maestro Smoke
 

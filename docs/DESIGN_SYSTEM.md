@@ -1916,7 +1916,8 @@ Isi:
 
 Aturan:
 
-- Route hanya tersedia di `__DEV__`.
+- Route tersedia di `__DEV__` atau preview internal dengan `extra.devUi = true`.
+- Production: `extra.devUi = false`, route redirect ke Beranda.
 - Jangan ship ke production.
 - Gunakan data dummy.
 - Jangan hubungkan ke database.

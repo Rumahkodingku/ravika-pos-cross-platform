@@ -54,6 +54,7 @@ const config: ExpoConfig = {
     policy: 'appVersion',
   },
   extra: {
+    devUi: process.env.EXPO_PUBLIC_DEV_UI === '1',
     eas: {
       projectId: 'a9e85b49-b97e-4e7a-b5ff-80993567b63b',
     },

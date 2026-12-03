@@ -5,6 +5,7 @@ import type * as SQLite from 'expo-sqlite';
 import { AppError, DatabaseError } from '@/core/domain/errors';
 import migrations from '../../drizzle/migrations';
 import { openAppDatabase } from './client';
+import { shouldCreatePreMigrationSnapshot } from './migration-policy';
 import { expenseCategories } from './schema';
 import { seedDefaultExpenseCategories } from './seed';
 import { createPreMigrationSnapshot } from './snapshot';
@@ -46,7 +47,8 @@ export class DatabaseManager {
     const { client, db } = opened;
 
     try {
-      if (appliedMigrationCount(client) > 0) {
+      const applied = appliedMigrationCount(client);
+      if (shouldCreatePreMigrationSnapshot(applied, migrations.journal.entries.length)) {
         await createPreMigrationSnapshot(client);
       }
 

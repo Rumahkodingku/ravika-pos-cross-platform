@@ -61,6 +61,13 @@
     "typescript": "~6.0.3"
   },
   "private": true,
+  "expo": {
+    "doctor": {
+      "reactNativeDirectoryCheck": {
+        "exclude": ["@react-native-masked-view/masked-view", "expo-modules-core"]
+      }
+    }
+  },
   "engines": {
     "node": ">=22.13"
   },

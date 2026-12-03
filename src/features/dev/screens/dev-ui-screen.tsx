@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { useEffect } from 'react';
+import Constants from 'expo-constants';
 import { Appearance, ScrollView, Text, useColorScheme, View } from 'react-native';
 import { Redirect } from 'expo-router';
 import {
@@ -26,7 +27,8 @@ import { Screen } from '@/ui/components/screen';
 import { Skeleton } from '@/ui/components/skeleton';
 
 export function DevUiScreen() {
-  if (!__DEV__) return <Redirect href="/" />;
+  const previewDevUi = Constants.expoConfig?.extra?.devUi === true;
+  if (!__DEV__ && !previewDevUi) return <Redirect href="/" />;
   return <DevUiContent />;
 }
 
