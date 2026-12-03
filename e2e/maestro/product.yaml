@@ -1,0 +1,47 @@
+appId: com.ravika.pos
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "onboarding.name.input"
+- inputText: "Toko RAVIKA"
+- tapOn:
+    id: "onboarding.next.button"
+- tapOn:
+    id: "onboarding.business-type.select"
+- tapOn: "Retail / toko"
+- tapOn:
+    id: "onboarding.next.button"
+- tapOn:
+    id: "onboarding.skip.button"
+- tapOn: "Produk"
+- tapOn:
+    id: "product.list.add"
+- tapOn:
+    id: "product.form.name"
+- inputText: "Gula Pasir"
+- tapOn:
+    id: "product.form.sku"
+- inputText: "GULA-1"
+- tapOn:
+    id: "product.form.sell-price"
+- inputText: "15000"
+- scrollUntilVisible:
+    element:
+      id: "product.form.stock-initial"
+    direction: DOWN
+- tapOn:
+    id: "product.form.stock-initial"
+- inputText: "10"
+- tapOn:
+    id: "product.form.save"
+- assertVisible: "Gula Pasir"
+- assertVisible: "Rp15.000"
+- tapOn: "Gula Pasir"
+- tapOn: "Sesuaikan stok"
+- tapOn:
+    id: "stock.adjust.qty"
+- inputText: "5"
+- tapOn:
+    id: "stock.adjust.save"
+- assertVisible: "Gula Pasir"

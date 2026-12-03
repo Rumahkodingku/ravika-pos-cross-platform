@@ -2114,11 +2114,11 @@ Aturan:
 | ---------- | -------------------------------------------------------------------------------------------------------------------- |
 | Foundation | Screen, ScrollScreen, Header, Divider, Spacer                                                                        |
 | Actions    | Button, IconButton, LinkButton                                                                                       |
-| Inputs     | Input, SearchInput, CurrencyInput, QuantityStepper, Select, Checkbox, SwitchRow, FormField, FormSection, FormActions |
+| Inputs     | Input, SearchInput, CurrencyInput, QuantityInput, Select, Checkbox, SwitchRow, FormField, FormSection, FormActions |
 | Display    | Card, ListItem, Badge, Chip, EmptyState, ErrorState, Skeleton                                                        |
 | Navigation | TabBar, SegmentedControl, DateRangeChips, Sheet, Dialog                                                              |
 | Feedback   | Toast, LoadingOverlay, ConfirmDialog                                                                                 |
-| Domain     | ProductCard, CartLine, CartSummaryBar, PaymentMethodCard, CashKeypad, StockBadge, CloseSummary, Receipt, PinKeypad   |
+| Domain     | ProductRow, CategoryRow, StockMovementRow, ChecklistCard, CartLine, CartSummaryBar, PaymentMethodCard, CashKeypad, StockBadge, CloseSummary, Receipt, PinKeypad |
 | Dev        | TokenSwatch, ComponentSection, ThemeToggle                                                                           |
 
 ### 15.3 Token Reference

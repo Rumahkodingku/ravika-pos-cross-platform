@@ -6,6 +6,7 @@ import { QueryClientProvider } from '@tanstack/react-query';
 
 import { queryClient } from '@/core/query/query-client';
 import { DatabaseProvider } from './database-provider';
+import { SessionProvider } from './session-provider';
 import { ToastProvider } from './toast-provider';
 
 export function AppProviders({ children }: { children: ReactNode }) {
@@ -15,7 +16,9 @@ export function AppProviders({ children }: { children: ReactNode }) {
         <BottomSheetModalProvider>
           <QueryClientProvider client={queryClient}>
             <DatabaseProvider>
-              <ToastProvider>{children}</ToastProvider>
+              <SessionProvider>
+                <ToastProvider>{children}</ToastProvider>
+              </SessionProvider>
             </DatabaseProvider>
           </QueryClientProvider>
         </BottomSheetModalProvider>

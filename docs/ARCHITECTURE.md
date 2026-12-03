@@ -1517,6 +1517,8 @@ export const queryKeys = {
   },
 
   stock: {
+    summary: ['stock', 'summary'] as const,
+    critical: (limit = 5) => ['stock', 'critical', limit] as const,
     movements: (productId: string) => ['stock', 'movements', productId] as const,
     report: (date: BusinessDate) => ['stock', 'report', date] as const,
   },
@@ -2159,6 +2161,9 @@ export type ErrorCode =
   | 'PRODUCT_INACTIVE'
   | 'SKU_DUPLICATE'
   | 'CATEGORY_IN_USE'
+  | 'CATEGORY_DUPLICATE'
+  | 'STOCK_TRACKING_DISABLED'
+  | 'INVARIANT_VIOLATION'
   | 'EXPENSE_CATEGORY_IN_USE'
   | 'PRODUCT_IN_USE'
   | 'CART_EMPTY'
@@ -2226,6 +2231,9 @@ Service WAJIB mengembalikan `Result` untuk kegagalan bisnis yang normal. Jangan 
 | `PRODUCT_INACTIVE`        | Produk sudah tidak dijual.                     | Checkout produk nonaktif   |
 | `SKU_DUPLICATE`           | SKU sudah dipakai produk lain.                 | Unique constraint          |
 | `CATEGORY_IN_USE`         | Kategori masih dipakai produk.                 | Hapus kategori             |
+| `CATEGORY_DUPLICATE`      | Nama kategori sudah dipakai.                   | Buat/ubah kategori         |
+| `STOCK_TRACKING_DISABLED` | Produk ini tidak melacak stok.                 | Penyesuaian stok           |
+| `INVARIANT_VIOLATION`     | Terjadi kesalahan data.                        | Bug invariant domain       |
 | `EXPENSE_CATEGORY_IN_USE` | Kategori masih dipakai pengeluaran.            | Hapus kategori pengeluaran |
 | `PRODUCT_IN_USE`          | Produk sudah punya riwayat.                    | Hapus produk               |
 | `CART_EMPTY`              | Keranjang masih kosong.                        | Checkout kosong            |

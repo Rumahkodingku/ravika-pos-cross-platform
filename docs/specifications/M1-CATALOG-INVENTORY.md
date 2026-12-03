@@ -4,7 +4,7 @@
 | ----------------- | ----------------------------------------------------------------------------------------------------- |
 | Nama Dokumen      | Spesifikasi Teknis M1 — Catalog & Inventory                                                           |
 | Versi             | 1.0                                                                                                   |
-| Status            | Draft — menunggu persetujuan                                                                          |
+| Status            | Implemented — In Review                                                                               |
 | Tanggal           | 3 Desember 2026                                                                                       |
 | Milestone         | M1 Catalog & Inventory                                                                                |
 | Target Rilis      | v0.2 Catalog                                                                                          |
@@ -1468,18 +1468,16 @@ Input/kondisi yang tidak tercakup test task tunggal dan paling mungkin merusak:
 
 ## 14. Handoff M1
 
-Isi saat selesai:
-
 ```text
 Milestone: M1 Catalog & Inventory
-Status:
-Epic selesai:
-Test:
-Device:
-Build ID:
-Schema version:
-Yang belum:
-Risiko:
+Status: In Review — automated gates pass, device/Maestro pending
+Epic selesai: M1-E1..E7 implemented
+Test: 22 suites / 102 tests; npm run check; expo-doctor 21/21; expo export Android
+Device: pending (emulator rebooted, M1 preview build queued)
+Build ID: pending
+Schema version: 4 migrations (0002 M1 schema, 0003 custom indexes)
+Yang belum: Maestro device run, light/dark + font scale 1.3 device check
+Risiko: query LIKE untuk 10k produk baru diukur di M4; read model stok masih sync
 Next: M2 POS & Returns
 ```
 

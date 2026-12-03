@@ -1,6 +1,12 @@
 export { FatalErrorScreen } from './screens/fatal-error-screen';
-export { HomePlaceholder } from './screens/home-placeholder';
+export { HomeScreen } from './screens/home-screen';
 export { LoadingScreen } from './screens/loading-screen';
+export { OnboardingScreen } from './screens/onboarding-screen';
+export { PinLockScreen } from './screens/pin-lock-screen';
+export { SettingsHubScreen } from './screens/settings-hub-screen';
+export { ProfileFormScreen } from './screens/profile-form-screen';
+export { PinSettingsScreen } from './screens/pin-settings-screen';
+export { AboutScreen } from './screens/about-screen';
 export { PlaceholderScreen } from './screens/placeholder-screen';
 export { RootNavigator } from './root-navigator';
 export { useAppGuard } from './hooks/use-app-guard';

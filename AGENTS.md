@@ -16,11 +16,13 @@ If docs conflict with config/scripts, trust config/scripts and flag the drift. D
 ## Current state
 
 - Expo SDK **57**, React Native **0.86.3**, React **19.2.3**, Expo Router, Uniwind + Tailwind 4.
-- M0 Foundation implemented: app shell, 5 tabs, SQLite + Drizzle, 3 M0 tables, design tokens, base UI, `/dev/ui`, Jest, CI, brand assets.
+- M0 Foundation implemented: app shell, 5 tabs, SQLite + Drizzle, design tokens, base UI, `/dev/ui`, Jest, CI, brand assets.
+- M1 Catalog & Inventory implemented on `feat/m1-catalog-inventory`: full 11-table P0 schema + relations/indexes/constraints, onboarding 3 langkah, profil, PIN PBKDF2 + lock/cooldown, kategori, produk, stok awal/adjustment, ledger, stok kritis, nilai stok, settings, reset data.
+- M1 automated gate: 22 suites / 102 tests, `npm run check`, `expo-doctor` 21/21, Android export bundle. Maestro/device demo is the remaining gate before M1 Done.
 - Installed: SQLite, Drizzle, Zustand, TanStack Query, Zod, RHF, Jest, ESLint, EAS config.
 - Package manager is **npm** (`package-lock.json`, no `bun.lock`). Do not use bun/yarn/pnpm.
 - Target Node.js **22.13+**. `.nvmrc` is 22. `~/.local/bin/node` can shadow nvm; prepend the nvm bin path when Node 22 is required.
-- Current milestone: **M0 Done**. Next: **M1 Catalog & Inventory**. Device matrix fisik tetap di M5.
+- Current milestone: **M1 Catalog & Inventory — In Review**. Next: **M2 POS & Returns**. Device matrix fisik tetap di M5.
 
 ## Commands
 

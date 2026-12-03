@@ -1,1 +1,1 @@
-export { HomePlaceholder as default } from '@/features/system';
+export { HomeScreen as default } from '@/features/system';

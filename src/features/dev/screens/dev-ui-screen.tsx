@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Constants from 'expo-constants';
 import { Appearance, ScrollView, Text, useColorScheme, View } from 'react-native';
 import { Redirect } from 'expo-router';
@@ -25,6 +25,16 @@ import { IconButton } from '@/ui/components/icon-button';
 import { Input } from '@/ui/components/input';
 import { Screen } from '@/ui/components/screen';
 import { Skeleton } from '@/ui/components/skeleton';
+import { CurrencyInput } from '@/ui/components/currency-input';
+import { QuantityInput } from '@/ui/components/quantity-input';
+import { Select } from '@/ui/components/select';
+import { SwitchRow } from '@/ui/components/switch-row';
+import { Chip } from '@/ui/components/chip';
+import { ConfirmDialog } from '@/ui/components/confirm-dialog';
+import { PinKeypad } from '@/features/system/components/pin-keypad';
+import { ProductRow } from '@/features/catalog/components/product-row';
+import { StockMovementRow } from '@/features/inventory/components/stock-movement-row';
+import type { ProductListRow } from '@/features/catalog/types';
 
 export function DevUiScreen() {
   const previewDevUi = Constants.expoConfig?.extra?.devUi === true;
@@ -117,8 +127,40 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
+const sampleProduct: ProductListRow = {
+  id: 'demo-product',
+  name: 'Gula Pasir',
+  sku: 'GULA-1',
+  categoryId: null,
+  categoryName: 'Sembako',
+  sellPrice: 15000,
+  costPrice: 10000,
+  unit: 'kg',
+  trackStock: true,
+  stockMilli: 1500,
+  minStockMilli: 2000,
+  isFavorite: true,
+  isActive: true,
+  createdAt: '2026-12-03T00:00:00.000Z',
+  updatedAt: '2026-12-03T00:00:00.000Z',
+};
+
+const sampleMovement = {
+  id: 'demo-movement',
+  type: 'adjustment_in' as const,
+  qtyChangeMilli: 2000,
+  stockBeforeMilli: 10000,
+  stockAfterMilli: 12000,
+  reason: 'Restock',
+  note: 'Dari supplier',
+  businessDate: '2026-12-03',
+  createdAt: '2026-12-03T02:00:00.000Z',
+};
+
 function DevUiContent() {
   const { stats } = useDatabase();
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [selectValue, setSelectValue] = useState<string | null>('retail');
   const scheme = useColorScheme();
   const dark = scheme === 'dark';
 
@@ -278,6 +320,46 @@ function DevUiContent() {
             <Skeleton className="h-4 w-3/4" />
             <Skeleton className="h-4 w-1/2" />
             <Skeleton className="h-20 w-full" />
+          </View>
+        </Section>
+
+        <Section title="M1 Components">
+          <CurrencyInput label="Harga jual" value="15000" onChangeText={() => undefined} />
+          <QuantityInput label="Qty" value="1,5" onChangeText={() => undefined} unit="kg" />
+          <Select
+            label="Jenis usaha"
+            value={selectValue}
+            onChange={setSelectValue}
+            options={[
+              { value: 'retail', label: 'Retail / toko' },
+              { value: 'fnb', label: 'Makanan & minuman' },
+            ]}
+          />
+          <SwitchRow label="Lacak stok" value onValueChange={() => undefined} />
+          <View className="flex-row flex-wrap gap-2">
+            <Chip label="Aktif" selected onPress={() => undefined} />
+            <Chip label="Nonaktif" onPress={() => undefined} />
+            <Chip label="Stok kritis" onPress={() => undefined} />
+          </View>
+          <View className="overflow-hidden rounded-lg border border-border">
+            <ProductRow product={sampleProduct} onPress={() => undefined} />
+            <StockMovementRow movement={sampleMovement} />
+          </View>
+          <Button variant="secondary" onPress={() => setConfirmOpen(true)}>
+            Buka ConfirmDialog
+          </Button>
+          <ConfirmDialog
+            visible={confirmOpen}
+            title="Hapus data?"
+            body="Contoh dialog konfirmasi destruktif."
+            confirmLabel="Hapus"
+            destructive
+            requireText="HAPUS"
+            onCancel={() => setConfirmOpen(false)}
+            onConfirm={() => setConfirmOpen(false)}
+          />
+          <View className="rounded-lg border border-border p-4">
+            <PinKeypad onSubmit={() => undefined} onForgot={() => undefined} />
           </View>
         </Section>
 

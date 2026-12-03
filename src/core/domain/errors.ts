@@ -4,8 +4,10 @@ export type ErrorCode =
   | 'PRODUCT_INACTIVE'
   | 'SKU_DUPLICATE'
   | 'CATEGORY_IN_USE'
+  | 'CATEGORY_DUPLICATE'
   | 'EXPENSE_CATEGORY_IN_USE'
   | 'PRODUCT_IN_USE'
+  | 'STOCK_TRACKING_DISABLED'
   | 'CART_EMPTY'
   | 'DISCOUNT_EXCEEDED'
   | 'CASH_INSUFFICIENT'
@@ -24,6 +26,7 @@ export type ErrorCode =
   | 'RESTORE_FAILED'
   | 'DB_INIT_FAILED'
   | 'DB_WRITE_FAILED'
+  | 'INVARIANT_VIOLATION'
   | 'UNKNOWN';
 
 export class AppError extends Error {
@@ -37,9 +40,36 @@ export class AppError extends Error {
   }
 }
 
-export class ValidationError extends AppError {}
+export class ValidationError extends AppError {
+  constructor(
+    readonly details: Record<string, string>,
+    userMessage = 'Periksa kembali isian.',
+  ) {
+    super('VALIDATION_FAILED', userMessage);
+    this.name = 'ValidationError';
+  }
+}
+
 export class ConflictError extends AppError {}
 export class NotFoundError extends AppError {}
-export class AuthError extends AppError {}
+
+export class AuthError extends AppError {
+  constructor(
+    code: Extract<ErrorCode, 'AUTH_PIN_INVALID' | 'AUTH_PIN_LOCKED'>,
+    userMessage: string,
+    readonly retryAfterSeconds?: number,
+  ) {
+    super(code, userMessage);
+    this.name = 'AuthError';
+  }
+}
+
 export class BackupError extends AppError {}
 export class DatabaseError extends AppError {}
+
+export class InvariantError extends AppError {
+  constructor(message: string) {
+    super('INVARIANT_VIOLATION', message);
+    this.name = 'InvariantError';
+  }
+}

@@ -1,0 +1,21 @@
+appId: com.ravika.pos
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "onboarding.name.input"
+- inputText: "Toko RAVIKA"
+- tapOn:
+    id: "onboarding.next.button"
+- tapOn:
+    id: "onboarding.business-type.select"
+- tapOn: "Retail / toko"
+- tapOn:
+    id: "onboarding.next.button"
+- tapOn:
+    id: "onboarding.skip.button"
+- tapOn: "Produk"
+- assertVisible: "Nilai stok"
+- tapOn: "Nonaktif"
+- assertVisible: "Belum ada produk"
+- tapOn: "Aktif"
