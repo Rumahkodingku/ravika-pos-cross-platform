@@ -253,7 +253,7 @@ Update tabel ini setiap akhir milestone. Jangan menandai Done tanpa exit gate.
 
 | Milestone               | Status  | Mulai | Selesai | Catatan |
 | ----------------------- | ------- | ----- | ------- | ------- |
-| M0 Foundation           | In Review | 3 Des 2026 | —       | Exit gate lokal lulus; CI dan device fisik pending |
+| M0 Foundation           | In Review | 3 Des 2026 | —       | CI hijau; device fisik pending |
 | M1 Catalog & Inventory  | Planned | —     | —       | —       |
 | M2 POS & Returns        | Planned | —     | —       | —       |
 | M3 Finance & Reports    | Planned | —     | —       | —       |

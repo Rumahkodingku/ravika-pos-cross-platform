@@ -1354,7 +1354,7 @@ Setiap item WAJIB punya bukti. Jangan menandai Done tanpa bukti.
 - [x] Logo varian lengkap.
 - [x] Preview APK terpasang di emulator Pixel_7.
 - [ ] Preview APK terpasang di device fisik.
-- [ ] CI hijau.
+- [x] CI hijau.
 - [x] `npm run check` lulus.
 - [x] Drizzle stable/RC decision tercatat.
 - [x] Tidak ada fitur P1.
@@ -1371,6 +1371,7 @@ Setiap item WAJIB punya bukti. Jangan menandai Done tanpa bukti.
 | --- | --- |
 | `npm run check` | Exit 0; 6 suite, 14 test lulus |
 | `npx expo-doctor` | 21/21 checks passed |
+| CI | GitHub Actions run 47054070955 pass (1m14s) |
 | Maestro smoke | Flow 5 tab lulus di Pixel_7 |
 | APK preview | Build `641bf842-7b25-4521-8866-f964c4f704bc`, version `0.1.0`, versionCode 1 |
 | DB | `/dev/ui` menunjukkan schema version 2 dan 4 kategori |
@@ -1380,7 +1381,7 @@ Setiap item WAJIB punya bukti. Jangan menandai Done tanpa bukti.
 | Permission | Tidak ada kamera, lokasi, kontak, atau mikrofon |
 | Drizzle | Stable `0.45.4` berjalan; migration dan seed sukses di device |
 
-Catatan: device uji saat ini adalah emulator `sdk_gphone16k_x86_64` Android 17. Gate device fisik dan CI tetap terbuka.
+Catatan: device uji saat ini adalah emulator `sdk_gphone16k_x86_64` Android 17. CI sudah hijau. Gate device fisik tetap terbuka.
 
 ---
 
