@@ -11,7 +11,7 @@ type ScreenProps = {
   edges?: Edge[];
 };
 
-export function Screen({ children, className, edges = ['left', 'right'] }: ScreenProps) {
+export function Screen({ children, className, edges = ['left', 'right', 'bottom'] }: ScreenProps) {
   return (
     <View className={cn('flex-1 bg-background', className)}>
       <SafeAreaView edges={edges} style={{ flex: 1 }}>

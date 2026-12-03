@@ -96,6 +96,8 @@ Expo Go only has bundled native modules. A new library with native code needs a 
 - `app.config.ts` is the source of Expo config. `app.json` was removed. Package `com.ravika.pos`, scheme `ravikapos`, version `0.1.0`.
 - Do not add native directories. Configure native behavior in `app.config.ts` and config plugins.
 - No network calls for P0 features. No telemetry.
+- `android.allowBackup` WAJIB `false`. Jangan biarkan Android cloud backup melewati alur restore M4.
+- Seed default expense categories hanya saat instalasi baru. Jangan reseed existing install.
 - Tests: Jest node project `tests/**/*.node.test.ts`, native project `src/**/*.test.tsx`. RNTL 14 `render` is async. `better-sqlite3` is test-only.
 - `.npmrc` sets `legacy-peer-deps` because upstream `jest-expo` and `react-native` peer ranges differ. Do not use it to add unneeded dependencies.
 - EAS project ID lives in `app.config.ts` `extra.eas.projectId`.

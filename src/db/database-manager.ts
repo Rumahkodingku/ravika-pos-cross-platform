@@ -7,6 +7,7 @@ import migrations from '../../drizzle/migrations';
 import { openAppDatabase } from './client';
 import { shouldCreatePreMigrationSnapshot } from './migration-policy';
 import { expenseCategories } from './schema';
+import { shouldSeedDefaultExpenseCategories } from './seed-policy';
 import { seedDefaultExpenseCategories } from './seed';
 import { createPreMigrationSnapshot } from './snapshot';
 import type { AppDatabase } from './types';
@@ -43,17 +44,21 @@ export class DatabaseManager {
   private stats: DatabaseStats = { schemaVersion: 0, expenseCategories: 0 };
 
   async initialize() {
-    const opened = openAppDatabase();
-    const { client, db } = opened;
+    let opened: ReturnType<typeof openAppDatabase> | undefined;
 
     try {
+      opened = openAppDatabase();
+      const { client, db } = opened;
       const applied = appliedMigrationCount(client);
+
       if (shouldCreatePreMigrationSnapshot(applied, migrations.journal.entries.length)) {
         await createPreMigrationSnapshot(client);
       }
 
       await migrate(db, migrations);
-      seedDefaultExpenseCategories(db);
+      if (shouldSeedDefaultExpenseCategories(applied)) {
+        seedDefaultExpenseCategories(db);
+      }
       this.stats = readStats(client, db);
 
       this.client = client;
@@ -61,7 +66,7 @@ export class DatabaseManager {
 
       return { client, db, stats: this.stats };
     } catch (error) {
-      client.closeSync();
+      opened?.client.closeSync();
       if (error instanceof AppError) throw error;
       throw new DatabaseError('DB_INIT_FAILED', 'Database gagal dibuka.', { cause: error });
     }

@@ -813,8 +813,9 @@ Empat kategori default dengan ID deterministik:
 | `44444444-4444-4444-8444-444444444444` | Lainnya        |
 
 - `is_default = true`.
-- Seed idempotent. Jangan menimpa perubahan pengguna.
+- Seed idempotent dan HANYA dijalankan saat instalasi baru (`appliedMigrationCount === 0`). Jangan menimpa perubahan pengguna.
 - Gunakan `onConflictDoNothing()` atau `INSERT OR IGNORE`.
+- Existing install TIDAK BOLEH di-seed ulang; kategori default yang dihapus pemilik tidak boleh muncul kembali.
 - Tidak ada produk, transaksi, atau profil contoh.
 - `business_profile` tetap kosong sampai onboarding M1.
 
@@ -1379,6 +1380,8 @@ Setiap item WAJIB punya bukti. Jangan menandai Done tanpa bukti.
 | Splash | Light dan dark tampil benar |
 | Font scale | 1.3 tidak memotong teks |
 | Permission | Tidak ada kamera, lokasi, kontak, atau mikrofon |
+| Backup OS | `android.allowBackup: false`; tidak ada cloud backup otomatis |
+| Seed policy | Seed hanya instalasi baru; test `seed-policy.node.test.ts` lulus |
 | Drizzle | Stable `0.45.4` berjalan; migration dan seed sukses di device |
 
 Catatan: M0 lulus di emulator Android 17. Device matrix fisik (Android 9 2GB, Android 14, Android 7 smoke) tetap menjadi gate M5. Pemilik menyetujui emulator sebagai bukti M0.

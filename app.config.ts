@@ -13,6 +13,7 @@ const config: ExpoConfig = {
   android: {
     package: 'com.ravika.pos',
     versionCode: 1,
+    allowBackup: false,
     permissions: [],
     blockedPermissions: [
       'android.permission.CAMERA',

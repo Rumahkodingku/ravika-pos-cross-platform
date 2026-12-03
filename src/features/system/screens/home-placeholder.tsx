@@ -6,7 +6,7 @@ import { Text } from 'react-native';
 
 export function HomePlaceholder() {
   return (
-    <Screen>
+    <Screen edges={['left', 'right']}>
       <Header title="Beranda" leading={<BrandLockup height={20} />} />
       <Card className="m-4 gap-2">
         <Text className="text-h3 font-semibold text-foreground">Fondasi M0 siap</Text>

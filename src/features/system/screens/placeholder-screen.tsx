@@ -12,7 +12,7 @@ type PlaceholderScreenProps = {
 
 export function PlaceholderScreen({ title, description, icon }: PlaceholderScreenProps) {
   return (
-    <Screen>
+    <Screen edges={['left', 'right']}>
       <Header title={title} />
       <EmptyState icon={icon} title={title} body={description} />
     </Screen>
