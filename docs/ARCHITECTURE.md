@@ -2057,53 +2057,7 @@ Gunakan testID stabil untuk Maestro. Jangan memakai teks yang bisa berubah.
 
 `src/global.css` memakai Uniwind semantic tokens.
 
-```css
-@import 'tailwindcss';
-@import 'uniwind';
-
-@theme {
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
-}
-
-@layer theme {
-  :root {
-    @variant light {
-      --color-background: #f8fafc;
-      --color-surface: #ffffff;
-      --color-surface-muted: #f1f5f9;
-      --color-border: #e2e8f0;
-      --color-foreground: #0f172a;
-      --color-foreground-muted: #64748b;
-      --color-primary: #0f766e;
-      --color-primary-foreground: #ffffff;
-      --color-success: #15803d;
-      --color-warning: #b45309;
-      --color-danger: #b91c1c;
-      --color-info: #1d4ed8;
-      --color-overlay: rgba(15, 23, 42, 0.5);
-    }
-
-    @variant dark {
-      --color-background: #020617;
-      --color-surface: #0f172a;
-      --color-surface-muted: #1e293b;
-      --color-border: #334155;
-      --color-foreground: #f8fafc;
-      --color-foreground-muted: #94a3b8;
-      --color-primary: #2dd4bf;
-      --color-primary-foreground: #042f2e;
-      --color-success: #4ade80;
-      --color-warning: #fbbf24;
-      --color-danger: #f87171;
-      --color-info: #60a5fa;
-      --color-overlay: rgba(0, 0, 0, 0.65);
-    }
-  }
-}
-```
+`src/global.css` memakai daftar token lengkap dari `docs/DESIGN_SYSTEM.md` 11.3. Contoh token lama di bagian ini dihapus karena memakai nilai teal yang tidak sesuai design system. Jika ada perbedaan, DESIGN_SYSTEM menang.
 
 Aturan:
 
@@ -2869,14 +2823,13 @@ const config: ExpoConfig = {
   name: 'RAVIKA POS',
   slug: 'ravika-pos',
   scheme: 'ravikapos',
-  version: '1.0.0',
+  version: '0.1.0', // naik ke 1.0.0 di M6
   orientation: 'portrait',
   userInterfaceStyle: 'automatic',
   platforms: ['android'],
   android: {
     package: 'com.ravika.pos', // placeholder, ganti sebelum rilis
     versionCode: 1,
-    edgeToEdgeEnabled: true,
   },
   plugins: ['expo-router'],
   experiments: {

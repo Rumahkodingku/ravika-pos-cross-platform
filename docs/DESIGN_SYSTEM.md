@@ -2068,12 +2068,12 @@ Aturan:
 
 | Item                    | Status       | Catatan                             |
 | ----------------------- | ------------ | ----------------------------------- |
-| Logo mark color trimmed | Perlu dibuat | `assets/logo.png` masih ada padding |
-| Logo mark white         | Perlu dibuat | Untuk dark mode dan app icon        |
-| Logo mark black         | Perlu dibuat | Untuk receipt/print                 |
-| Lockup light/dark       | Perlu dibuat | Mark + wordmark                     |
-| App icon 1024           | Perlu dibuat | Background primary + mark putih     |
-| Splash light/dark       | Perlu dibuat | Ukuran Expo                         |
+| Logo mark color trimmed | Selesai M0 | `assets/logo.png` masih ada padding |
+| Logo mark white | Selesai M0 | Untuk dark mode dan app icon        |
+| Logo mark black | Selesai M0 | Untuk receipt/print                 |
+| Lockup light/dark | Selesai M0 | Mark + wordmark                     |
+| App icon 1024 | Selesai M0 | Background primary + mark putih     |
+| Splash light/dark | Selesai M0 | Ukuran Expo                         |
 | Custom font             | Ditunda      | System font P0                      |
 | Storybook               | Ditunda      | `/dev/ui` P0                        |
 | Haptics                 | Ditunda      | P1                                  |

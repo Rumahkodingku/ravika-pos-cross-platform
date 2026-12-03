@@ -1,0 +1,13 @@
+appId: com.ravika.pos
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Beranda"
+- tapOn: "Kasir"
+- assertVisible: "Kasir"
+- tapOn: "Produk"
+- assertVisible: "Produk"
+- tapOn: "Laporan"
+- assertVisible: "Laporan"
+- tapOn: "Lainnya"
+- assertVisible: "Lainnya"
