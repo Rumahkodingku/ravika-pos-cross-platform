@@ -35,4 +35,16 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
+# uniwind generated types
+src/uniwind-types.d.ts
+
+# superpowers scratch
+.superpowers/
+
+# test output
+coverage/
+
+# app backups
+*.ravika
+
 app-example

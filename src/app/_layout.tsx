@@ -1,7 +1,18 @@
-import "../global.css";
+import 'react-native-gesture-handler';
+import '../global.css';
 
-import { Slot } from "expo-router";
+import * as SplashScreen from 'expo-splash-screen';
 
-export default function Layout() {
-  return <Slot />;
+import { AppProviders } from '@/providers/app-providers';
+import { RootNavigator } from '@/features/system';
+
+void SplashScreen.preventAutoHideAsync();
+SplashScreen.setOptions({ duration: 200, fade: true });
+
+export default function RootLayout() {
+  return (
+    <AppProviders>
+      <RootNavigator />
+    </AppProviders>
+  );
 }
