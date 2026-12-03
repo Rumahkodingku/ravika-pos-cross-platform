@@ -18,6 +18,9 @@ appId: com.ravika.pos
 - tapOn: "Lainnya"
 - assertVisible: "Pengaturan"
 - tapOn: "Profil Usaha"
+- scrollUntilVisible:
+    element: "Footer struk"
+    direction: DOWN
 - assertVisible: "Footer struk"
 - back
 - tapOn: "Tentang"

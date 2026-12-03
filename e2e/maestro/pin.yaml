@@ -15,6 +15,10 @@ appId: com.ravika.pos
     id: "onboarding.next.button"
 - tapOn:
     id: "onboarding.pin.toggle"
+- scrollUntilVisible:
+    element:
+      id: "onboarding.pin.input"
+    direction: DOWN
 - tapOn:
     id: "onboarding.pin.input"
 - inputText: "1234"
