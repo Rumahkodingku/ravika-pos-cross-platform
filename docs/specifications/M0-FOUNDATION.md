@@ -369,7 +369,7 @@ npm install --save-exact --save-dev \
   @react-native/jest-preset@0.86.3 \
   jest@29.7.0 \
   @testing-library/react-native@14.1.1 \
-  test-renderer@1.3.2 \
+  test-renderer@1.2.0 \
   eslint-config-expo@57.0.2
 npm install --save-dev --save-exact --legacy-peer-deps react-dom@19.2.3 eslint@9.39.5 @types/jest@29.5.14 babel-preset-expo@57.0.17
 npm install --save-dev \
