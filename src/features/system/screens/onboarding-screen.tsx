@@ -38,6 +38,7 @@ export function OnboardingScreen() {
     hydrated.current = true;
     setStep(bootstrap.data.onboardingStep);
     setName(bootstrap.data.profileName ?? '');
+    setBusinessType(bootstrap.data.profileBusinessType ?? null);
   }, [bootstrap.data]);
 
   const next = async () => {
@@ -47,15 +48,26 @@ export function OnboardingScreen() {
     if (step === 1) {
       if (trimmed.length === 0) return setError('Nama usaha wajib diisi.');
       if (trimmed.length > 100) return setError('Nama maksimal 100 karakter.');
-      await saveStep.mutateAsync(2);
-      setStep(2);
+      try {
+        await saveStep.mutateAsync({ step: 2, draft: { name: trimmed } });
+        setStep(2);
+      } catch {
+        setError('Langkah gagal disimpan. Coba lagi.');
+      }
       return;
     }
 
     if (step === 2) {
       if (!businessType) return setError('Pilih jenis usaha.');
-      await saveStep.mutateAsync(3);
-      setStep(3);
+      try {
+        await saveStep.mutateAsync({
+          step: 3,
+          draft: { businessType: businessType as (typeof businessTypes)[number] },
+        });
+        setStep(3);
+      } catch {
+        setError('Langkah gagal disimpan. Coba lagi.');
+      }
     }
   };
 

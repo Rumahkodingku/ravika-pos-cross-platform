@@ -35,7 +35,17 @@ const onboardingSchema = z.object({
 
 export type OnboardingInput = z.infer<typeof onboardingSchema>;
 
-const stepSchema = z.object({ step: z.union([z.literal(1), z.literal(2), z.literal(3)]) });
+const draftSchema = z.object({
+  name: z.string().trim().min(1, 'Nama usaha wajib diisi.').max(100, 'Nama maksimal 100 karakter.').optional(),
+  businessType: z.enum(businessTypes, { message: 'Jenis usaha tidak valid.' }).optional(),
+});
+
+const stepSchema = z.object({
+  step: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+  draft: draftSchema.optional(),
+});
+
+export type OnboardingDraft = z.infer<typeof draftSchema>;
 
 export function getOnboardingState(db: AppDeps['db']) {
   const bootstrap = getBootstrapState(db);
@@ -47,12 +57,34 @@ export function getOnboardingState(db: AppDeps['db']) {
   };
 }
 
-export function saveOnboardingStep(deps: AppDeps, step: 1 | 2 | 3): Result<void> {
-  const parsed = validateCommand(stepSchema, { step });
+export function saveOnboardingStep(
+  deps: AppDeps,
+  step: 1 | 2 | 3,
+  draft?: OnboardingDraft,
+): Result<void> {
+  const parsed = validateCommand(stepSchema, { step, draft });
   if (!parsed.ok) return parsed;
 
   const now = deps.clock.now().toISOString();
   return runInTransaction(deps.db, (tx) => {
+    const existing = getBusinessProfile(tx);
+    const name = parsed.value.draft?.name ?? existing?.name;
+
+    if (name) {
+      upsertBusinessProfile(
+        tx,
+        {
+          name,
+          businessType:
+            parsed.value.draft?.businessType ?? existing?.businessType ?? 'retail',
+          address: existing?.address ?? null,
+          phone: existing?.phone ?? null,
+          receiptFooter: existing?.receiptFooter ?? 'Terima kasih',
+        },
+        now,
+      );
+    }
+
     setSetting(tx, 'onboarding_step', parsed.value.step, now);
     touchDataChanged(tx, now);
     return ok(undefined);

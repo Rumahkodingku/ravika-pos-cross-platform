@@ -43,10 +43,17 @@ describe('onboarding service', () => {
     });
   });
 
-  it('persists wizard steps', () => {
+  it('persists wizard steps and draft profile', () => {
     const { appDb, deps } = setup();
-    expect(saveOnboardingStep(deps, 2).ok).toBe(true);
+    expect(saveOnboardingStep(deps, 2, { name: 'Toko Draft' }).ok).toBe(true);
     expect(getOnboardingState(appDb).step).toBe(2);
+    expect(getBootstrapState(appDb).profileName).toBe('Toko Draft');
+
+    expect(
+      saveOnboardingStep(deps, 3, { businessType: 'grosir' }).ok,
+    ).toBe(true);
+    expect(getBootstrapState(appDb).profileBusinessType).toBe('grosir');
+    expect(getOnboardingState(appDb).completed).toBe(false);
   });
 
   it('completes onboarding without a pin', () => {

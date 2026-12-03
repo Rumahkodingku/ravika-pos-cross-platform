@@ -13,6 +13,7 @@ export function getBootstrapState(db: Executor): BootstrapState {
     pinEnabled: getSetting<boolean>(db, 'pin_enabled') ?? false,
     checklistDismissed: getSetting<boolean>(db, 'checklist_dismissed') ?? false,
     profileName: profile?.name ?? null,
+    profileBusinessType: profile?.businessType ?? null,
   };
 }
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Modal, Pressable, Text, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Modal, Platform, Pressable, Text, TextInput, View } from 'react-native';
 import { useCSSVariable } from 'uniwind';
 
 import { cn } from '@/core/utils/cn';
@@ -37,7 +37,11 @@ export function ConfirmDialog({
 
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={() => { setText(''); onCancel(); }}>
-      <View className="flex-1 justify-center bg-overlay px-6">
+      <KeyboardAvoidingView
+        className="flex-1 bg-overlay"
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
+        <View className="flex-1 justify-center px-6">
         <View className="rounded-xl bg-surface p-5">
           <Text className="text-h3 font-semibold text-foreground">{title}</Text>
           <Text className="mt-2 text-body-sm text-foreground-secondary">{body}</Text>
@@ -89,7 +93,8 @@ export function ConfirmDialog({
             </Pressable>
           </View>
         </View>
-      </View>
+        </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }

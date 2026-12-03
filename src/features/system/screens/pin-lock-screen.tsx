@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Text, View } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
 
 import { AuthError } from '@/core/domain/errors';
 import { useBusinessProfile, useResetData } from '../hooks/use-settings';
@@ -44,7 +44,7 @@ export function PinLockScreen() {
 
   return (
     <Screen edges={['top', 'bottom', 'left', 'right']}>
-      <View className="flex-1 items-center justify-center gap-6 px-6">
+      <ScrollView contentContainerClassName="flex-grow items-center justify-center gap-6 px-6 py-8">
         <BrandLockup height={36} />
         <View className="items-center gap-1">
           <Text className="text-h2 font-semibold text-foreground">Masukkan PIN</Text>
@@ -60,7 +60,7 @@ export function PinLockScreen() {
           countdown={countdown}
           loading={verify.isPending}
         />
-      </View>
+      </ScrollView>
 
       <ConfirmDialog
         visible={forgotOpen}

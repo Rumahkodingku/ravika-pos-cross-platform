@@ -6,6 +6,7 @@ appId: com.ravika.pos
 - tapOn:
     id: "onboarding.name.input"
 - inputText: "Toko RAVIKA"
+- hideKeyboard
 - tapOn:
     id: "onboarding.next.button"
 - tapOn:

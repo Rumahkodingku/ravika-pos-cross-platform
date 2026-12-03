@@ -65,6 +65,7 @@ export type BootstrapState = {
   pinEnabled: boolean;
   checklistDismissed: boolean;
   profileName: string | null;
+  profileBusinessType: BusinessProfile['businessType'] | null;
 };
 
 export type BusinessProfile = {

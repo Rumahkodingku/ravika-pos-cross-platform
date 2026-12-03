@@ -17,7 +17,7 @@ If docs conflict with config/scripts, trust config/scripts and flag the drift. D
 
 - Expo SDK **57**, React Native **0.86.3**, React **19.2.3**, Expo Router, Uniwind + Tailwind 4.
 - M0 Foundation implemented: app shell, 5 tabs, SQLite + Drizzle, design tokens, base UI, `/dev/ui`, Jest, CI, brand assets.
-- M1 Catalog & Inventory implemented on `feat/m1-catalog-inventory`: full 11-table P0 schema + relations/indexes/constraints, onboarding 3 langkah, profil, PIN PBKDF2 + lock/cooldown, kategori, produk, stok awal/adjustment, ledger, stok kritis, nilai stok, settings, reset data.
+- M1 Catalog & Inventory implemented on `feat/m1-catalog-inventory`: full 12-table P0 schema + relations/indexes/constraints, onboarding 3 langkah, profil, PIN PBKDF2 + lock/cooldown, kategori, produk, stok awal/adjustment, ledger, stok kritis, nilai stok, settings, reset data.
 - M1 automated gate: 22 suites / 104 tests, `npm run check`, `expo-doctor` 21/21, Android export bundle. Maestro/device demo is the remaining gate before M1 Done.
 - Installed: SQLite, Drizzle, Zustand, TanStack Query, Zod, RHF, Jest, ESLint, EAS config.
 - Package manager is **npm** (`package-lock.json`, no `bun.lock`). Do not use bun/yarn/pnpm.

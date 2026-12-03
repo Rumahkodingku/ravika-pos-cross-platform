@@ -6,7 +6,7 @@ import { createAppDeps } from '@/core/utils/app-deps';
 import { useDatabase } from '@/providers/database-provider';
 import { useSessionStore } from '@/stores/session-store';
 import { completeOnboarding, saveOnboardingStep } from '../services/onboarding.service';
-import type { OnboardingInput } from '../services/onboarding.service';
+import type { OnboardingDraft, OnboardingInput } from '../services/onboarding.service';
 import { updateProfile } from '../services/profile.service';
 import type { ProfileInput } from '../services/profile.service';
 import { dismissChecklist, readBootstrap } from '../services/settings.service';
@@ -59,8 +59,8 @@ export function useSaveOnboardingStep() {
   const invalidate = useSettingsInvalidation();
 
   return useMutation({
-    mutationFn: (step: 1 | 2 | 3) =>
-      unwrapResult(() => saveOnboardingStep(createAppDeps(db!), step)),
+    mutationFn: ({ step, draft }: { step: 1 | 2 | 3; draft?: OnboardingDraft }) =>
+      unwrapResult(() => saveOnboardingStep(createAppDeps(db!), step, draft)),
     onSuccess: invalidate,
   });
 }

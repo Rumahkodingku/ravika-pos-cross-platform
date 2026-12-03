@@ -8,7 +8,12 @@ const mockComplete = jest.fn(async () => undefined);
 
 jest.mock('../hooks/use-settings', () => ({
   useBootstrap: () => ({
-    data: { onboardingStep: 1, profileName: 'Toko Lama', checklistDismissed: false },
+    data: {
+      onboardingStep: 1,
+      profileName: 'Toko Lama',
+      profileBusinessType: 'retail',
+      checklistDismissed: false,
+    },
   }),
   useSaveOnboardingStep: () => ({ mutateAsync: mockSaveStep, isPending: false }),
   useCompleteOnboarding: () => ({ mutateAsync: mockComplete, isPending: false }),
@@ -55,7 +60,7 @@ describe('OnboardingScreen', () => {
     await changeText(view.getByTestId('onboarding.name.input'), 'Toko RAVIKA');
     await press(view.getByTestId('onboarding.next.button'));
 
-    expect(mockSaveStep).toHaveBeenCalledWith(2);
+    expect(mockSaveStep).toHaveBeenCalledWith({ step: 2, draft: { name: 'Toko RAVIKA' } });
     await waitFor(() => expect(view.getByText('Langkah 2 dari 3')).toBeTruthy());
   });
 });

@@ -22,10 +22,19 @@ export function percentOf(value: Rupiah, percent: number): Rupiah {
   return asRupiah(roundHalfUp((value * percent) / 100));
 }
 
-const formatter = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 });
+let formatter: Intl.NumberFormat | null = null;
+try {
+  formatter = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 });
+} catch {
+  formatter = null;
+}
+
+function groupDigits(value: number): string {
+  return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
 
 export function formatIDR(value: Rupiah): string {
-  return `Rp${formatter.format(value)}`;
+  return `Rp${formatter ? formatter.format(value) : groupDigits(value)}`;
 }
 
 export function formatIDRValue(value: number): string {

@@ -5,6 +5,7 @@ appId: com.ravika.pos
 - tapOn:
     id: "onboarding.name.input"
 - inputText: "Toko RAVIKA"
+- hideKeyboard
 - tapOn:
     id: "onboarding.next.button"
 - tapOn:
@@ -33,15 +34,20 @@ appId: com.ravika.pos
 - tapOn:
     id: "product.form.stock-initial"
 - inputText: "10"
+- hideKeyboard
 - tapOn:
     id: "product.form.save"
 - assertVisible: "Gula Pasir"
 - assertVisible: "Rp15.000"
 - tapOn: "Gula Pasir"
+- scrollUntilVisible:
+    element: "Sesuaikan stok"
+    direction: DOWN
 - tapOn: "Sesuaikan stok"
 - tapOn:
     id: "stock.adjust.qty"
 - inputText: "5"
+- hideKeyboard
 - tapOn:
     id: "stock.adjust.save"
-- assertVisible: "Gula Pasir"
+- assertVisible: "Ubah Produk"

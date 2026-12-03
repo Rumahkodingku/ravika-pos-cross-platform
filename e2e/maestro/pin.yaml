@@ -5,6 +5,7 @@ appId: com.ravika.pos
 - tapOn:
     id: "onboarding.name.input"
 - inputText: "Toko RAVIKA"
+- hideKeyboard
 - tapOn:
     id: "onboarding.next.button"
 - tapOn:
@@ -20,6 +21,7 @@ appId: com.ravika.pos
 - tapOn:
     id: "onboarding.pin-confirm.input"
 - inputText: "1234"
+- hideKeyboard
 - tapOn:
     id: "onboarding.finish.button"
 - assertVisible: "Toko RAVIKA"
