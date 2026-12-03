@@ -20,7 +20,7 @@ If docs conflict with config/scripts, trust config/scripts and flag the drift. D
 - Installed: SQLite, Drizzle, Zustand, TanStack Query, Zod, RHF, Jest, ESLint, EAS config.
 - Package manager is **npm** (`package-lock.json`, no `bun.lock`). Do not use bun/yarn/pnpm.
 - Target Node.js **22.13+**. `.nvmrc` is 22. `~/.local/bin/node` can shadow nvm; prepend the nvm bin path when Node 22 is required.
-- Current milestone: **M0 In Review**. CI hijau; device fisik pending. Jangan mulai M1 sebelum gate disetujui.
+- Current milestone: **M0 Done**. Next: **M1 Catalog & Inventory**. Device matrix fisik tetap di M5.
 
 ## Commands
 

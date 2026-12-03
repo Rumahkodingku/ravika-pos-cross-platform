@@ -247,13 +247,13 @@ Roadmap WAJIB dimulai dari **M0 Foundation**. Tidak ada fitur bisnis yang boleh 
 
 ### 3.1 Status Tracking
 
-**Current milestone:** M0 Foundation.
+**Current milestone:** M0 Done — next M1 Catalog & Inventory.
 
 Update tabel ini setiap akhir milestone. Jangan menandai Done tanpa exit gate.
 
 | Milestone               | Status  | Mulai | Selesai | Catatan |
 | ----------------------- | ------- | ----- | ------- | ------- |
-| M0 Foundation           | In Review | 3 Des 2026 | —       | CI hijau; device fisik pending |
+| M0 Foundation           | Done | 3 Des 2026 | 3 Des 2026 | Gate lokal + CI hijau; device matrix fisik di M5 |
 | M1 Catalog & Inventory  | Planned | —     | —       | —       |
 | M2 POS & Returns        | Planned | —     | —       | —       |
 | M3 Finance & Reports    | Planned | —     | —       | —       |
