@@ -1,7 +1,7 @@
 ---
 Nama Dokumen: "Spesifikasi Teknis M0 — Foundation"
 Versi: "1.0"
-Status: "In Progress — eksekusi M0"
+Status: "In Review — gate lokal lulus; CI dan device fisik pending"
 Tanggal: "3 Desember 2026"
 Milestone: "M0 Foundation"
 Dokumen Acuan: "`docs/PRD.md` v1.0, `docs/ARCHITECTURE.md` v1.0, `docs/DESIGN_SYSTEM.md` v1.0, `docs/ROADMAP.md` v1.0"
@@ -17,7 +17,7 @@ Versi Aplikasi M0: "`0.1.0` (`versionCode` 1)"
 | ----------------- | ----------------------------------------------------------------------------------------------------- |
 | Nama Dokumen      | Spesifikasi Teknis M0 — Foundation                                                                    |
 | Versi             | 1.0                                                                                                   |
-| Status            | In Progress — eksekusi M0                                                                             |
+| Status            | In Review — gate lokal lulus; CI dan device fisik pending                                                |
 | Tanggal           | 3 Desember 2026                                                                                       |
 | Milestone         | M0 Foundation                                                                                         |
 | Dokumen Acuan     | `docs/PRD.md` v1.0, `docs/ARCHITECTURE.md` v1.0, `docs/DESIGN_SYSTEM.md` v1.0, `docs/ROADMAP.md` v1.0 |
@@ -1346,23 +1346,41 @@ Setiap item WAJIB punya bukti. Jangan menandai Done tanpa bukti.
 
 ## 13. Exit Gate Checklist
 
-- [ ] App boot di Android.
-- [ ] DB init dan migration jalan.
-- [ ] Tabs tampil.
-- [ ] `/dev/ui` tampil.
-- [ ] Token light/dark tampil.
-- [ ] Logo varian lengkap.
-- [ ] Preview APK terpasang.
+- [x] App boot di Android.
+- [x] DB init dan migration jalan.
+- [x] Tabs tampil.
+- [x] `/dev/ui` tampil.
+- [x] Token light/dark tampil.
+- [x] Logo varian lengkap.
+- [x] Preview APK terpasang di emulator Pixel_7.
+- [ ] Preview APK terpasang di device fisik.
 - [ ] CI hijau.
-- [ ] `npm run check` lulus.
-- [ ] Drizzle stable/RC decision tercatat.
-- [ ] Tidak ada fitur P1.
-- [ ] `npx expo-doctor` lulus.
-- [ ] Font scale 1.3 tidak memotong.
-- [ ] Touch target 44dp.
-- [ ] Maestro smoke lulus.
-- [ ] `docs/ARCHITECTURE.md` 14.1 dan 21.1 disinkronkan.
-- [ ] Status M0 di `docs/ROADMAP.md` diperbarui.
+- [x] `npm run check` lulus.
+- [x] Drizzle stable/RC decision tercatat.
+- [x] Tidak ada fitur P1.
+- [x] `npx expo-doctor` lulus.
+- [x] Font scale 1.3 tidak memotong.
+- [x] Touch target 44dp.
+- [x] Maestro smoke lulus.
+- [x] `docs/ARCHITECTURE.md` 14.1 dan 21.1 disinkronkan.
+- [x] Status M0 di `docs/ROADMAP.md` diperbarui.
+
+### 13.1 Bukti Verifikasi Lokal
+
+| Item | Bukti |
+| --- | --- |
+| `npm run check` | Exit 0; 6 suite, 14 test lulus |
+| `npx expo-doctor` | 21/21 checks passed |
+| Maestro smoke | Flow 5 tab lulus di Pixel_7 |
+| APK preview | Build `641bf842-7b25-4521-8866-f964c4f704bc`, version `0.1.0`, versionCode 1 |
+| DB | `/dev/ui` menunjukkan schema version 2 dan 4 kategori |
+| Gallery | Light dan dark tampil; toggle tema bekerja |
+| Splash | Light dan dark tampil benar |
+| Font scale | 1.3 tidak memotong teks |
+| Permission | Tidak ada kamera, lokasi, kontak, atau mikrofon |
+| Drizzle | Stable `0.45.4` berjalan; migration dan seed sukses di device |
+
+Catatan: device uji saat ini adalah emulator `sdk_gphone16k_x86_64` Android 17. Gate device fisik dan CI tetap terbuka.
 
 ---
 

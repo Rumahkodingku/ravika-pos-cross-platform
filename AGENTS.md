@@ -20,7 +20,7 @@ If docs conflict with config/scripts, trust config/scripts and flag the drift. D
 - Installed: SQLite, Drizzle, Zustand, TanStack Query, Zod, RHF, Jest, ESLint, EAS config.
 - Package manager is **npm** (`package-lock.json`, no `bun.lock`). Do not use bun/yarn/pnpm.
 - Target Node.js **22.13+**. `.nvmrc` is 22. `~/.local/bin/node` can shadow nvm; prepend the nvm bin path when Node 22 is required.
-- Current milestone: **M0 exit gate**. Next: **M1 Catalog & Inventory** after gate approval.
+- Current milestone: **M0 In Review**. Exit gate lokal lulus; CI dan device fisik pending. Jangan mulai M1 sebelum gate disetujui.
 
 ## Commands
 
