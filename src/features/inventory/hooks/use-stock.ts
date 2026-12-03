@@ -42,6 +42,7 @@ export function useStockMovements(productId: string) {
     queryFn: ({ pageParam }) =>
       unwrapResult(() => getStockMovements(db!, productId, PAGE_SIZE, pageParam)),
     initialPageParam: undefined as string | undefined,
+    // shortcut: cursor only by createdAt; upgrade to (createdAt, id) if same-ms movements skip pages.
     getNextPageParam: (lastPage) =>
       lastPage.length === PAGE_SIZE ? lastPage[lastPage.length - 1]?.createdAt : undefined,
     enabled: Boolean(db && productId),

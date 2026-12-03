@@ -2161,6 +2161,7 @@ export type ErrorCode =
   | 'PRODUCT_INACTIVE'
   | 'SKU_DUPLICATE'
   | 'CATEGORY_IN_USE'
+  | 'CATEGORY_NOT_FOUND'
   | 'CATEGORY_DUPLICATE'
   | 'STOCK_TRACKING_DISABLED'
   | 'INVARIANT_VIOLATION'
@@ -2231,6 +2232,7 @@ Service WAJIB mengembalikan `Result` untuk kegagalan bisnis yang normal. Jangan 
 | `PRODUCT_INACTIVE`        | Produk sudah tidak dijual.                     | Checkout produk nonaktif   |
 | `SKU_DUPLICATE`           | SKU sudah dipakai produk lain.                 | Unique constraint          |
 | `CATEGORY_IN_USE`         | Kategori masih dipakai produk.                 | Hapus kategori             |
+| `CATEGORY_NOT_FOUND`      | Kategori tidak ditemukan.                      | Ubah/hapus kategori        |
 | `CATEGORY_DUPLICATE`      | Nama kategori sudah dipakai.                   | Buat/ubah kategori         |
 | `STOCK_TRACKING_DISABLED` | Produk ini tidak melacak stok.                 | Penyesuaian stok           |
 | `INVARIANT_VIOLATION`     | Terjadi kesalahan data.                        | Bug invariant domain       |

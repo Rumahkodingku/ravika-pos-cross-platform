@@ -55,7 +55,7 @@ export function updateCategoryCommand(
   if (!parsed.ok) return parsed;
 
   if (!findCategoryById(deps.db, id)) {
-    return err(new NotFoundError('PRODUCT_NOT_FOUND', 'Kategori tidak ditemukan.'));
+    return err(new NotFoundError('CATEGORY_NOT_FOUND', 'Kategori tidak ditemukan.'));
   }
 
   const duplicate = findCategoryByName(deps.db, parsed.value.name);
@@ -75,7 +75,7 @@ export { updateCategoryCommand as updateCategory };
 
 export function deleteCategoryCommand(deps: AppDeps, id: string): Result<void> {
   if (!findCategoryById(deps.db, id)) {
-    return err(new NotFoundError('PRODUCT_NOT_FOUND', 'Kategori tidak ditemukan.'));
+    return err(new NotFoundError('CATEGORY_NOT_FOUND', 'Kategori tidak ditemukan.'));
   }
 
   if (countProductsInCategory(deps.db, id) > 0) {

@@ -3,6 +3,7 @@ import { describe, expect, it } from '@jest/globals';
 import {
   canDeleteProduct,
   createProduct,
+  listProductRows,
   deleteProduct,
   setProductActive,
   updateProduct,
@@ -204,6 +205,86 @@ describe('product service', () => {
     const result = deleteProduct(deps, 'missing');
     expect(result.ok).toBe(false);
     if (!result.ok) expect(result.error.code).toBe('PRODUCT_NOT_FOUND');
+  });
+
+  it('filters products by status, category, search, and low stock', () => {
+    const { deps } = setup();
+    const category = createCategory(deps, { name: 'Sembako' });
+    if (!category.ok) throw category.error;
+
+    createProduct(deps, {
+      ...baseProduct,
+      name: 'Gula Pasir',
+      sku: 'GULA-1',
+      categoryId: category.value.id,
+      stockMilli: 1000,
+      minStockMilli: 2000,
+    });
+    createProduct(deps, {
+      ...baseProduct,
+      name: 'Kopi Bubuk',
+      sku: null,
+      trackStock: false,
+      stockMilli: 0,
+      minStockMilli: 0,
+      isActive: false,
+    });
+
+    const active = listProductRows(
+      deps.db,
+      { search: '', categoryId: null, status: 'active', lowStockOnly: false },
+      50,
+    );
+    expect(active.map((row) => row.name)).toEqual(['Gula Pasir']);
+
+    const all = listProductRows(
+      deps.db,
+      { search: '', categoryId: null, status: 'all', lowStockOnly: false },
+      50,
+    );
+    expect(all).toHaveLength(2);
+
+    const byCategory = listProductRows(
+      deps.db,
+      { search: '', categoryId: category.value.id, status: 'all', lowStockOnly: false },
+      50,
+    );
+    expect(byCategory.map((row) => row.name)).toEqual(['Gula Pasir']);
+    expect(byCategory[0]?.categoryName).toBe('Sembako');
+
+    const bySearch = listProductRows(
+      deps.db,
+      { search: 'kopi', categoryId: null, status: 'all', lowStockOnly: false },
+      50,
+    );
+    expect(bySearch.map((row) => row.name)).toEqual(['Kopi Bubuk']);
+
+    const low = listProductRows(
+      deps.db,
+      { search: '', categoryId: null, status: 'all', lowStockOnly: true },
+      50,
+    );
+    expect(low.map((row) => row.name)).toEqual(['Gula Pasir']);
+
+    const paginated = listProductRows(
+      deps.db,
+      { search: '', categoryId: null, status: 'all', lowStockOnly: false },
+      1,
+      1,
+    );
+    expect(paginated).toHaveLength(1);
+  });
+
+  it('escapes LIKE wildcards in product search', () => {
+    const { deps } = setup();
+    createProduct(deps, baseProduct);
+
+    const wildcard = listProductRows(
+      deps.db,
+      { search: '%', categoryId: null, status: 'all', lowStockOnly: false },
+      50,
+    );
+    expect(wildcard).toEqual([]);
   });
 
   it('touches last_write_at on writes', () => {

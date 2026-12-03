@@ -1,5 +1,5 @@
 import { Pressable, Text, View } from 'react-native';
-import { CheckCircle2, Circle, X } from 'lucide-react-native';
+import { Circle, X } from 'lucide-react-native';
 import { useCSSVariable } from 'uniwind';
 
 import { Card } from '@/ui/components/card';
@@ -50,13 +50,13 @@ export function ChecklistCard({ onAddProduct, onSetMinStock, onDismiss }: Checkl
       </Pressable>
 
       <View className="min-h-12 flex-row items-center gap-2 opacity-50">
-        <CheckCircle2 size={22} strokeWidth={2} color={muted} />
+        <Circle size={22} strokeWidth={2} color={muted} />
         <Text className="flex-1 text-body text-foreground">Transaksi pertama</Text>
         <Text className="text-caption text-foreground-muted">M2</Text>
       </View>
 
       <View className="min-h-12 flex-row items-center gap-2 opacity-50">
-        <CheckCircle2 size={22} strokeWidth={2} color={muted} />
+        <Circle size={22} strokeWidth={2} color={muted} />
         <Text className="flex-1 text-body text-foreground">Backup pertama</Text>
         <Text className="text-caption text-foreground-muted">M4</Text>
       </View>

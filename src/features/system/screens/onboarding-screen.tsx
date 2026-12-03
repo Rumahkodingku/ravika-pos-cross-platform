@@ -83,6 +83,14 @@ export function OnboardingScreen() {
     }
   };
 
+  if (!bootstrap.data) {
+    return (
+      <ScrollScreen header={<Header title="Atur Usaha" />}>
+        <Text className="text-body text-foreground-muted">Memuat pengaturan...</Text>
+      </ScrollScreen>
+    );
+  }
+
   return (
     <ScrollScreen
       header={<Header title="Atur Usaha" />}
@@ -117,14 +125,16 @@ export function OnboardingScreen() {
               >
                 Selesai
               </Button>
-              <Button
-                testID="onboarding.skip.button"
-                variant="ghost"
-                onPress={() => void finish(false)}
-                loading={complete.isPending}
-              >
-                {pinEnabled ? 'Lewati PIN' : 'Selesai tanpa PIN'}
-              </Button>
+              {pinEnabled ? (
+                <Button
+                  testID="onboarding.skip.button"
+                  variant="ghost"
+                  onPress={() => void finish(false)}
+                  loading={complete.isPending}
+                >
+                  Lewati PIN
+                </Button>
+              ) : null}
               <Button variant="secondary" onPress={() => setStep(2)}>
                 Kembali
               </Button>
@@ -184,7 +194,10 @@ export function OnboardingScreen() {
             label="Aktifkan PIN"
             description="4–6 digit angka"
             value={pinEnabled}
-            onValueChange={setPinEnabled}
+            onValueChange={(value) => {
+              setPinEnabled(value);
+              setError(null);
+            }}
             testID="onboarding.pin.toggle"
           />
           {pinEnabled ? (

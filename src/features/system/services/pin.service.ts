@@ -4,7 +4,7 @@ import type { Result } from '@/core/domain/result';
 import { base64ToBytes, bytesToBase64 } from '@/core/utils/base64';
 import { touchDataChanged } from '@/db/settings';
 import { runInTransaction } from '@/db/transaction';
-import type { AppDeps, AppDatabase, AppTransaction } from '@/db/types';
+import type { AppDeps, AppDatabase } from '@/db/types';
 import type { PinState } from '@/features/catalog/types';
 import {
   PIN_ALGO_VERSION,
@@ -24,35 +24,29 @@ function invalidPin(message = INVALID_PIN_MESSAGE) {
   return err(new AuthError('AUTH_PIN_INVALID', message));
 }
 
-function enablePinState(
-  deps: AppDeps,
-  pin: string,
-  now: string,
-  tx: AppTransaction,
-): void {
-  const salt = deps.randomBytes(PIN_SALT_BYTES);
-  writePinState(
-    tx,
-    {
-      enabled: true,
-      hash: bytesToBase64(hashPin(pin, salt)),
-      salt: bytesToBase64(salt),
-      iterations: PIN_ITERATIONS,
-      algoVersion: PIN_ALGO_VERSION,
-      failedAttempts: 0,
-      lockUntil: null,
-    },
-    now,
-  );
-  touchDataChanged(tx, now);
-}
-
 export function enablePin(deps: AppDeps, pin: string): Result<void> {
   if (!validatePinFormat(pin)) return invalidPin();
 
   const now = deps.clock.now().toISOString();
+  const salt = deps.randomBytes(PIN_SALT_BYTES);
+  const hash = bytesToBase64(hashPin(pin, salt));
+  const encodedSalt = bytesToBase64(salt);
+
   return runInTransaction(deps.db, (tx) => {
-    enablePinState(deps, pin, now, tx);
+    writePinState(
+      tx,
+      {
+        enabled: true,
+        hash,
+        salt: encodedSalt,
+        iterations: PIN_ITERATIONS,
+        algoVersion: PIN_ALGO_VERSION,
+        failedAttempts: 0,
+        lockUntil: null,
+      },
+      now,
+    );
+    touchDataChanged(tx, now);
     return ok(undefined);
   });
 }
