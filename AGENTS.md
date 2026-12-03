@@ -1,41 +1,118 @@
-This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
+# AGENTS.md — RAVIKA POS
 
-## Expo has changed — do not trust your training data
+Offline-first Android POS for Indonesian UMKM. Expo + SQLite, single owner, single device. MVP is **P0 only**.
 
-Expo ships breaking changes every SDK release. APIs you remember are likely renamed, moved, or removed. Before writing any code that touches an Expo, EAS, or React Native API:
+## Read first
 
-1. Read the major version of the `expo` package in `package.json`.
-2. Fetch the matching versioned docs: `https://docs.expo.dev/versions/v<major>.0.0/`
-3. For anything else, fetch https://docs.expo.dev/llms.txt — an index of all Expo docs with corrections to common LLM misconceptions. Follow its links to the specific page you need; never answer from memory.
+Sources of truth, in order:
+
+1. `docs/PRD.md` — behavior, scope, business rules, acceptance criteria.
+2. `docs/ARCHITECTURE.md` — stack, folder structure, data rules.
+3. `docs/DESIGN_SYSTEM.md` — colors, typography, components.
+4. `docs/ROADMAP.md` — execution order and exit gates.
+
+If docs conflict with config/scripts, trust config/scripts and flag the drift. Do not implement P1/P2/P3 before v1.0. Salon/F&B are P2.
+
+## Current state
+
+- Expo SDK **57**, React Native **0.86**, React **19.2.3**, Expo Router, Uniwind + Tailwind 4.
+- Only `src/app/_layout.tsx`, `src/app/index.tsx`, `src/global.css` exist. `index.tsx` is a placeholder.
+- **Not installed yet:** SQLite, Drizzle, Zustand, TanStack Query, Zod, RHF, Jest, ESLint config, EAS config.
+- Planned stack is in `docs/ARCHITECTURE.md`; do not scaffold all of it blindly. Follow `M0-E1`.
+- Package manager is **npm** (`package-lock.json`, no `bun.lock`). Do not use bun/yarn/pnpm.
+- Target Node.js **22.13+**.
+- Current milestone: **M0 Foundation**. Start at `M0-E1` in `docs/ROADMAP.md`.
 
 ## Commands
 
-Use `bunx` instead of `npx` if the project uses bun (`bun.lock` present).
-
 ```bash
-npx expo install <package>  # ALWAYS use instead of npm/yarn/pnpm/bun add — resolves SDK-compatible versions
-npx expo start              # start the dev server
-npx expo lint               # lint
-npx tsc --noEmit            # typecheck
-npx expo-doctor             # diagnose dependency and config issues
-npx expo install --fix      # fix incompatible package versions
+npm ci                       # install from lockfile
+npx expo install <package>   # Expo/RN/native packages — resolves SDK 57 versions
+npm install <package>        # pure-JS packages only
+npx expo start               # dev server
+npx expo start --android     # Android
+npx tsc --noEmit             # typecheck (current check)
+npx expo-doctor              # dependency/config health
+npx expo install --fix       # fix incompatible Expo package versions
 ```
 
-Run lint and typecheck before declaring any task done.
+- `npm run lint`, `npm run typecheck`, `npm test` **do not exist yet**. `M0-E1`/`M0-E5` add them. Do not claim they passed.
+- After M0, run `npm run check` before declaring work done.
+- EAS: `npx eas-cli@latest <command>`. No bare `eas`.
+- No iOS/web target in P0.
 
-## Navigation & Routing
+## Expo 57 rule
 
-- Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
-- Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
-- Docs: https://docs.expo.dev/router/introduction.md
+Do not trust memory for Expo/RN APIs. Check the installed major version (`expo@57`) and fetch:
 
-## Building with EAS
+- <https://docs.expo.dev/versions/v57.0.0/>
+- <https://docs.expo.dev/llms.txt>
 
-Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.
-Docs: https://docs.expo.dev/eas/index.md
+Expo Go only has bundled native modules. A new library with native code needs a development build. `ios/` and `android/` do not exist; this is Continuous Native Generation — never create or edit them by hand.
 
-## Rules
+## Architecture rules
 
-- If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
-- Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
-- Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+- Routes live only in `src/app/`. Every file there is a route; keep components/hooks/utils outside.
+- Planned feature-first layout: `src/features/*`, `src/db`, `src/ui`, `src/core`. Follow `docs/ARCHITECTURE.md`.
+- Data flow: screen → hook → service → repository → SQLite. **No SQL or Drizzle in components/routes.**
+- State: Zustand for cart/session/UI; TanStack Query for database reads. SQLite is the source of truth.
+- Money is **integer rupiah**; qty is **integer milli** (1/1000). No floats for money/qty.
+- IDs are UUID v4. Timestamps are ISO UTC; `business_date` is local `YYYY-MM-DD`.
+- Transactions are immutable; corrections go through returns.
+- Migrations: `npx drizzle-kit generate`; never `drizzle-kit push` on the app database.
+- Drizzle Expo driver is synchronous. Do not use it for heavy reports; use async `db.$client` read models.
+- Never `await` inside a `db.transaction` callback.
+- Backup/restore is P0-critical. Do not defer or simplify it.
+- `Result` for expected business failures; exceptions for bugs. See `docs/ARCHITECTURE.md`.
+
+## Scope guard
+
+- Implement P0 only, in `M0 → M6` order. Current = M0.
+- Do not add P1/P2/P3 features, salon/F&B, printer, camera, cloud, QRIS gateway, multi-user, or multi-outlet during MVP.
+- P0 freeze starts after M2. Any scope change requires a docs update and approval.
+- Drizzle stable `0.45.4` is planned, not installed. Verify it against Expo SDK 57 before wiring it. If incompatible, use ADR-015 fallback and record the decision.
+- Do not add a dependency, color, font, or UI pattern without updating the relevant doc/ADR.
+
+## UI rules
+
+- Visual direction: **Swiss Retail**. Primary `#0066EE`, white surfaces, black text, canvas `#F7F9FC`.
+- System font only. Four weights: 400/500/600/700.
+- Touch targets ≥44dp; primary controls 48dp.
+- Tokens live in `src/global.css`; never hardcode hex in components.
+- Light **and dark mode** are P0. Receipts stay white/black regardless of theme.
+- Primary button uses white text. Never black text on `#0066EE`.
+- Numbers use tabular figures and right-align in tables.
+- Icons: Lucide, 24px, stroke 2. No emoji.
+- Logo: full-color on light backgrounds; white variant on dark/primary. Do not recolor, stretch, rotate, or add shadow.
+- `assets/logo.png` has large transparent padding; use the trimmed variants from `M0-E7`.
+
+## Repo gotchas
+
+- Keep `withUniwindConfig` as the **outermost** Metro wrapper.
+- `global.css` is imported in `src/app/_layout.tsx`; keep it there, not in route components.
+- Uniwind typing file `src/uniwind-types.d.ts` is generated by Metro and does not exist yet. Start the dev server before trusting `className` type errors.
+- When Drizzle is added: add `sql` to Metro `sourceExts` and `inline-import` for `.sql`; do not break the Uniwind wrapper.
+- `app.json` is still scaffold: scheme `acme`, orientation `default`, name/slug `ravika-pos-cross-platform`. Do not treat it as final; M0 changes it to RAVIKA POS settings.
+- Do not add native directories. Configure native behavior in `app.json`/`app.config.ts` and config plugins.
+- No network calls for P0 features. No telemetry.
+- No test suite yet. `M0-E5` adds Jest/RNTL/better-sqlite3 and Maestro flows.
+
+## Verification
+
+Before declaring any task done, at minimum:
+
+```bash
+npx tsc --noEmit
+npx expo-doctor
+```
+
+Once M0 scripts exist, also run:
+
+```bash
+npm run lint
+npm run typecheck
+npm run db:check
+npm test
+```
+
+For UI work, check light/dark and font scale 1.3 on an Android device/emulator. For schema/query/error/token changes, update the matching docs.
