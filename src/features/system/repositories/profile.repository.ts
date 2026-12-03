@@ -2,7 +2,7 @@ import { eq } from 'drizzle-orm';
 
 import { businessProfile } from '@/db/schema';
 import type { AppTransaction, Executor } from '@/db/types';
-import type { BusinessProfile } from '@/features/catalog/types';
+import type { BusinessProfile } from '../types';
 
 export function getBusinessProfile(db: Executor): BusinessProfile | null {
   return db.select().from(businessProfile).where(eq(businessProfile.id, 1)).get() ?? null;

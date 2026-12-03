@@ -27,7 +27,9 @@ export function ProductRow({ product, onPress }: ProductRowProps) {
           {product.name}
         </Text>
         <Text className="text-caption text-foreground-muted" numberOfLines={1}>
-          {[product.sku, product.categoryName].filter(Boolean).join(' · ') || 'Tanpa SKU'}
+          {product.sku
+            ? `${product.sku} · ${product.categoryName ?? 'Tanpa kategori'}`
+            : (product.categoryName ?? 'Tanpa kategori')}
         </Text>
         <View className="flex-row flex-wrap gap-1">
           {!product.isActive ? <Badge label="Nonaktif" /> : null}

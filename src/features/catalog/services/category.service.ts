@@ -19,7 +19,7 @@ import {
 import type { CategoryRow } from '../repositories/category.repository';
 
 const categoryCommandSchema = z.object({
-  name: z.string().trim().min(1, 'Nama kategori wajib diisi.').max(100, 'Nama maksimal 100 karakter.'),
+  name: z.string().trim().min(1, 'Nama kategori wajib diisi.').max(50, 'Nama maksimal 50 karakter.'),
 });
 
 export type CategoryInput = z.infer<typeof categoryCommandSchema>;

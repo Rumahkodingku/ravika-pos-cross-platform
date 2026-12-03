@@ -200,6 +200,31 @@ describe('product service', () => {
     expect(canDeleteProduct(deps.db, created.value.id)).toBe(false);
   });
 
+  it('rejects deleting a product referenced by a transaction', () => {
+    const { deps, sqlite } = setup();
+    const created = createProduct(deps, baseProduct);
+    if (!created.ok) throw created.error;
+
+    sqlite
+      .prepare(
+        `INSERT INTO transactions (id, number, business_date, created_at, subtotal, discount_amount, total, payment_method)
+         VALUES ('t1', 'TRX-1', '2026-12-03', '2026-12-03T02:00:00.000Z', 15000, 0, 15000, 'cash')`,
+      )
+      .run();
+    sqlite
+      .prepare(
+        `INSERT INTO transaction_items
+         (id, transaction_id, product_id, product_name, unit, qty_milli, unit_price, line_subtotal, discount_share, line_total, unit_cost, line_cost)
+         VALUES ('ti1', 't1', ?, 'Gula Pasir', 'pcs', 1000, 15000, 15000, 0, 15000, 10000, 10000)`,
+      )
+      .run(created.value.id);
+
+    const result = deleteProduct(deps, created.value.id);
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.error.code).toBe('PRODUCT_IN_USE');
+    expect(canDeleteProduct(deps.db, created.value.id)).toBe(false);
+  });
+
   it('returns PRODUCT_NOT_FOUND for missing products', () => {
     const { deps } = setup();
     const result = deleteProduct(deps, 'missing');
@@ -259,6 +284,13 @@ describe('product service', () => {
     );
     expect(bySearch.map((row) => row.name)).toEqual(['Kopi Bubuk']);
 
+    const bySku = listProductRows(
+      deps.db,
+      { search: 'gula-1', categoryId: null, status: 'all', lowStockOnly: false },
+      50,
+    );
+    expect(bySku.map((row) => row.name)).toEqual(['Gula Pasir']);
+
     const low = listProductRows(
       deps.db,
       { search: '', categoryId: null, status: 'all', lowStockOnly: true },
@@ -309,6 +341,12 @@ describe('category service', () => {
 
     expect(deleteCategory(deps, created.value.id).ok).toBe(true);
     expect(listCategories(deps.db, 50)).toEqual([]);
+  });
+
+  it('rejects category names over 50 characters', () => {
+    const { deps } = setup();
+    const result = createCategory(deps, { name: 'x'.repeat(51) });
+    expect(result.ok).toBe(false);
   });
 
   it('rejects duplicate names case-insensitively', () => {

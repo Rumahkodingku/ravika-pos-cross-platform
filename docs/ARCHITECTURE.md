@@ -1355,6 +1355,7 @@ export type AppDeps = {
   db: AppDatabase;
   clock: Clock;
   ids: IdGenerator;
+  randomBytes: (length: number) => Uint8Array;
 };
 ```
 
@@ -1363,6 +1364,7 @@ export type AppDeps = {
 - Service tidak boleh mengimpor singleton database langsung.
 - Service tidak boleh memanggil `new Date()` langsung. Gunakan `deps.clock.now()`.
 - Service tidak boleh memanggil `randomUUID()` langsung. Gunakan `deps.ids.newId()`.
+- Salt/byte acak memakai `deps.randomBytes(length)` agar domain tetap bisa diuji.
 
 ### 9.4 Repository vs Read Model
 

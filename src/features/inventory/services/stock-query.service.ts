@@ -1,7 +1,7 @@
 import { asRupiah } from '@/core/domain/money';
 import { isLowStock, stockValue } from '@/core/domain/stock';
 import type { AppDatabase } from '@/db/types';
-import type { CriticalStockRow, StockMovementRow, StockSummary } from '@/features/catalog/types';
+import type { CriticalStockRow, StockMovementRow, StockSummary } from '../types';
 import {
   listCriticalStock,
   listStockMovements,

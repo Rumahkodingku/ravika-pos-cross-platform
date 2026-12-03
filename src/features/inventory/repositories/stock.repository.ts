@@ -1,26 +1,16 @@
-import { and, asc, count, desc, eq, lt, lte, ne } from 'drizzle-orm';
+import { and, asc, desc, eq, lt, lte } from 'drizzle-orm';
+
+import { deleteInitialStockMovements, insertStockMovementRow } from '@/db/stock-ledger';
+import type { NewStockMovement } from '@/db/stock-ledger';
 
 import { products, stockMovements } from '@/db/schema';
 import type { AppTransaction, Executor } from '@/db/types';
 import type { CriticalStockRow, StockMovementRow } from '../types';
 
-export type NewStockMovement = {
-  id: string;
-  productId: string;
-  type: 'initial' | 'adjustment_in' | 'adjustment_out';
-  qtyChangeMilli: number;
-  stockBeforeMilli: number;
-  stockAfterMilli: number;
-  referenceType: 'adjustment' | null;
-  referenceId: string | null;
-  reason: string;
-  note: string | null;
-  businessDate: string;
-  createdAt: string;
-};
+export type { NewStockMovement };
 
 export function insertStockMovement(tx: AppTransaction, input: NewStockMovement): void {
-  tx.insert(stockMovements).values(input).run();
+  insertStockMovementRow(tx, input);
 }
 
 export function listStockMovements(
@@ -88,18 +78,6 @@ export function listTrackedStockForValue(
     .all();
 }
 
-export function countNonInitialMovements(db: Executor, productId: string): number {
-  return (
-    db
-      .select({ value: count() })
-      .from(stockMovements)
-      .where(and(eq(stockMovements.productId, productId), ne(stockMovements.type, 'initial')))
-      .get()?.value ?? 0
-  );
-}
-
 export function deleteInitialMovements(tx: AppTransaction, productId: string): void {
-  tx.delete(stockMovements)
-    .where(and(eq(stockMovements.productId, productId), eq(stockMovements.type, 'initial')))
-    .run();
+  deleteInitialStockMovements(tx, productId);
 }

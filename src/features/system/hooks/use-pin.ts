@@ -9,6 +9,7 @@ import {
   changePin,
   disablePin,
   enablePin,
+  getPinLockState,
   verifyPin,
 } from '../services/pin.service';
 
@@ -49,6 +50,13 @@ export function useChangePin() {
       void queryClient.invalidateQueries({ queryKey: queryKeys.settings.app });
     },
   });
+}
+
+export function usePinLockState() {
+  const { db } = useDatabase();
+  return db
+    ? getPinLockState(db, new Date())
+    : { locked: false, retryAfterSeconds: 0, failedAttempts: 0 };
 }
 
 export function useVerifyPin() {

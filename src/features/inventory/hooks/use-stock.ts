@@ -4,6 +4,7 @@ import { queryKeys } from '@/core/query/query-keys';
 import { unwrapResult } from '@/core/query/unwrap-result';
 import { createAppDeps } from '@/core/utils/app-deps';
 import { useDatabase } from '@/providers/database-provider';
+import { findStockProduct } from '@/db/product-lookup';
 import {
   getCriticalStock,
   getStockMovements,
@@ -13,6 +14,16 @@ import { adjustStock } from '../services/stock.service';
 import type { AdjustStockInput } from '../services/stock.service';
 
 const PAGE_SIZE = 50;
+
+export function useStockProduct(id: string) {
+  const { db } = useDatabase();
+
+  return useQuery({
+    queryKey: queryKeys.stock.product(id),
+    queryFn: () => unwrapResult(() => findStockProduct(db!, id)),
+    enabled: Boolean(db && id),
+  });
+}
 
 export function useStockSummary() {
   const { db } = useDatabase();
@@ -61,6 +72,7 @@ export function useAdjustStock() {
         queryKey: queryKeys.products.detail(variables.productId),
       });
       void queryClient.invalidateQueries({ queryKey: queryKeys.products.all });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.stock.product(variables.productId) });
       void queryClient.invalidateQueries({
         queryKey: queryKeys.stock.movements(variables.productId),
       });

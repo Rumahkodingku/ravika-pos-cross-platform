@@ -7,7 +7,7 @@ import { Package, Plus } from 'lucide-react-native';
 import { formatIDRValue } from '@/core/domain/money';
 import { formatQty, asQtyMilli, formatSignedQty } from '@/core/domain/quantity';
 import { useDebouncedValue } from '@/core/utils/use-debounced-value';
-import { useCriticalStock, useStockSummary } from '@/features/inventory/hooks/use-stock';
+import { useCriticalStock, useStockSummary } from '@/features/inventory';
 import { useCategories } from '../hooks/use-categories';
 import { useProducts } from '../hooks/use-products';
 import type { ProductFilters, ProductStatusFilter } from '../types';

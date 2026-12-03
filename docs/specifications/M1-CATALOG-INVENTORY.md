@@ -1472,7 +1472,7 @@ Input/kondisi yang tidak tercakup test task tunggal dan paling mungkin merusak:
 Milestone: M1 Catalog & Inventory
 Status: In Review — automated gates pass, device/Maestro pending
 Epic selesai: M1-E1..E7 implemented
-Test: 22 suites / 104 tests; npm run check; expo-doctor 21/21; expo export Android
+Test: 22 suites / 107 tests; npm run check; expo-doctor 21/21; expo export Android
 Device: pending (emulator rebooted, M1 preview build queued)
 Build ID: pending
 Schema version: 4 migrations (0002 M1 schema, 0003 custom indexes)

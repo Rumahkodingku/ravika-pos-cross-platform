@@ -6,7 +6,7 @@ import { validateCommand } from '@/core/domain/validation';
 import { touchDataChanged } from '@/db/settings';
 import { runInTransaction } from '@/db/transaction';
 import type { AppDeps } from '@/db/types';
-import type { BusinessProfile } from '@/features/catalog/types';
+import type { BusinessProfile } from '../types';
 import { businessTypes } from './onboarding.service';
 import { upsertBusinessProfile } from '../repositories/profile.repository';
 
@@ -19,7 +19,7 @@ const profileSchema = z.object({
     .string()
     .trim()
     .min(1, 'Footer struk wajib diisi.')
-    .max(100, 'Footer maksimal 100 karakter.'),
+    .max(200, 'Footer maksimal 200 karakter.'),
 });
 
 export type ProfileInput = z.infer<typeof profileSchema>;

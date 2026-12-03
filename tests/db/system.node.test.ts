@@ -8,6 +8,7 @@ import {
 import { updateProfile } from '@/features/system/services/profile.service';
 import {
   changePin,
+  clearExpiredPinLock,
   disablePin,
   enablePin,
   getPinLockState,
@@ -183,6 +184,11 @@ describe('pin service', () => {
     const stillLocked = verifyPin(deps, '1234', new Date('2026-12-03T02:00:10.000Z'));
     expect(stillLocked.ok).toBe(false);
     if (!stillLocked.ok) expect(stillLocked.error.code).toBe('AUTH_PIN_LOCKED');
+
+    clearExpiredPinLock(deps.db, new Date('2026-12-03T02:00:31.000Z'));
+    expect(
+      getPinLockState(deps.db, new Date('2026-12-03T02:00:31.000Z')).failedAttempts,
+    ).toBe(0);
 
     const afterCooldown = verifyPin(deps, '1234', new Date('2026-12-03T02:00:31.000Z'));
     expect(afterCooldown.ok).toBe(true);

@@ -774,6 +774,8 @@ Route adalah referensi implementasi. Nama file final boleh berbeda selama peta l
 | PROD-018 | Menghapus atau menonaktifkan produk TIDAK BOLEH menghapus item transaksi lama.                                                                            | P0        |
 | PROD-019 | Field stok pada form edit produk bersifat read-only. Perubahan stok hanya lewat penyesuaian stok.                                                         | P0        |
 
+Catatan PROD-015: jika produk dihapus dan hanya memiliki mutasi `initial`, semua mutasi `initial` milik produk ikut dihapus dalam transaksi yang sama. Tidak boleh ada ledger yatim.
+
 **Aturan Produk**
 
 1. Produk aktif dengan stok 0 tetap tampil di kasir.

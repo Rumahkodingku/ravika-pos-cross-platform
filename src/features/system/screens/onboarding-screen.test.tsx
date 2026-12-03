@@ -21,6 +21,7 @@ jest.mock('../hooks/use-settings', () => ({
 
 jest.mock('expo-router', () => ({
   useRouter: () => ({ push: jest.fn(), back: jest.fn() }),
+  Redirect: () => null,
 }));
 
 async function press(element: Parameters<typeof fireEvent.press>[0]) {

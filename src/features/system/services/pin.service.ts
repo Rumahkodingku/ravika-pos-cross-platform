@@ -5,7 +5,7 @@ import { base64ToBytes, bytesToBase64 } from '@/core/utils/base64';
 import { touchDataChanged } from '@/db/settings';
 import { runInTransaction } from '@/db/transaction';
 import type { AppDeps, AppDatabase } from '@/db/types';
-import type { PinState } from '@/features/catalog/types';
+import type { PinState } from '../types';
 import {
   PIN_ALGO_VERSION,
   PIN_ITERATIONS,
@@ -148,6 +148,9 @@ export function getPinLockState(
 ): { locked: boolean; retryAfterSeconds: number; failedAttempts: number } {
   const state = readPinState(db);
   const lockUntilMs = state.lockUntil ? Date.parse(state.lockUntil) : 0;
+  if (lockUntilMs > 0 && lockUntilMs <= now.getTime()) {
+    return { locked: false, retryAfterSeconds: 0, failedAttempts: 0 };
+  }
   if (lockUntilMs > now.getTime()) {
     return {
       locked: true,
@@ -156,4 +159,12 @@ export function getPinLockState(
     };
   }
   return { locked: false, retryAfterSeconds: 0, failedAttempts: state.failedAttempts };
+}
+
+export function clearExpiredPinLock(db: AppDatabase, now: Date): void {
+  const state = readPinState(db);
+  const lockUntilMs = state.lockUntil ? Date.parse(state.lockUntil) : 0;
+  if (lockUntilMs > 0 && lockUntilMs <= now.getTime()) {
+    clearPinFailures(db, now.toISOString());
+  }
 }

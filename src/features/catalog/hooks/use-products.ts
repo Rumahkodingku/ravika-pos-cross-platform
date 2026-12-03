@@ -61,6 +61,7 @@ function useProductInvalidation() {
   const queryClient = useQueryClient();
   return {
     products: () => queryClient.invalidateQueries({ queryKey: queryKeys.products.all }),
+    categories: () => queryClient.invalidateQueries({ queryKey: queryKeys.categories.all }),
     stock: () => {
       void queryClient.invalidateQueries({ queryKey: queryKeys.stock.summary });
       void queryClient.invalidateQueries({ queryKey: queryKeys.stock.critical() });
@@ -77,6 +78,7 @@ export function useCreateProduct() {
       unwrapResult(() => createProduct(createAppDeps(db!), input)),
     onSuccess: () => {
       void invalidation.products();
+      void invalidation.categories();
       invalidation.stock();
     },
   });
@@ -93,6 +95,7 @@ export function useUpdateProduct() {
     onSuccess: (_data, variables) => {
       void queryClient.invalidateQueries({ queryKey: queryKeys.products.detail(variables.id) });
       void invalidation.products();
+      void invalidation.categories();
       invalidation.stock();
     },
   });
@@ -107,6 +110,7 @@ export function useSetProductActive() {
       unwrapResult(() => setProductActive(createAppDeps(db!), id, isActive)),
     onSuccess: () => {
       void invalidation.products();
+      void invalidation.categories();
       invalidation.stock();
     },
   });
@@ -120,6 +124,7 @@ export function useDeleteProduct() {
     mutationFn: (id: string) => unwrapResult(() => deleteProduct(createAppDeps(db!), id)),
     onSuccess: () => {
       void invalidation.products();
+      void invalidation.categories();
       invalidation.stock();
     },
   });

@@ -27,6 +27,7 @@ appId: com.ravika.pos
 - tapOn:
     id: "product.form.sell-price"
 - inputText: "15000"
+- hideKeyboard
 - scrollUntilVisible:
     element:
       id: "product.form.stock-initial"

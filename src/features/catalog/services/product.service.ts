@@ -20,7 +20,7 @@ import {
   setProductActive,
   updateProduct,
 } from '../repositories/product.repository';
-import { countNonInitialMovements, deleteInitialMovements, insertStockMovement } from '@/features/inventory/repositories/stock.repository';
+import { deleteInitialStockMovements, insertStockMovementRow } from '@/db/stock-ledger';
 import type { ProductFilters, ProductListRow } from '../types';
 
 const productCommandSchema = z.object({
@@ -71,7 +71,7 @@ export function createProduct(deps: AppDeps, input: ProductInput): Result<{ id: 
     insertProduct(tx, { id, ...product, createdAt: now, updatedAt: now });
 
     if (product.trackStock && product.stockMilli > 0) {
-      insertStockMovement(tx, {
+      insertStockMovementRow(tx, {
         id: deps.ids.newId(),
         productId: id,
         type: 'initial',
@@ -146,7 +146,11 @@ export { setProductActiveCommand as setProductActive };
 export function canDeleteProduct(db: AppDatabase, id: string): boolean {
   if (!findProductById(db, id)) return false;
   const history = countProductHistory(db, id);
-  return history.transactions === 0 && history.returns === 0 && countNonInitialMovements(db, id) === 0;
+  return (
+    history.transactions === 0 &&
+    history.returns === 0 &&
+    history.nonInitialMovements === 0
+  );
 }
 
 export function deleteProductCommand(deps: AppDeps, id: string): Result<void> {
@@ -154,13 +158,17 @@ export function deleteProductCommand(deps: AppDeps, id: string): Result<void> {
   if (!existing) return err(new NotFoundError('PRODUCT_NOT_FOUND', 'Produk tidak ditemukan.'));
 
   const history = countProductHistory(deps.db, id);
-  if (history.transactions > 0 || history.returns > 0 || countNonInitialMovements(deps.db, id) > 0) {
+  if (
+    history.transactions > 0 ||
+    history.returns > 0 ||
+    history.nonInitialMovements > 0
+  ) {
     return err(new ConflictError('PRODUCT_IN_USE', 'Produk sudah punya riwayat.'));
   }
 
   const now = deps.clock.now().toISOString();
   return runInTransaction(deps.db, (tx) => {
-    deleteInitialMovements(tx, id);
+    deleteInitialStockMovements(tx, id);
     deleteProduct(tx, id);
     touchDataChanged(tx, now);
     return ok(undefined);

@@ -7,7 +7,7 @@ import { bytesToBase64 } from '@/core/utils/base64';
 import { setSetting, touchDataChanged } from '@/db/settings';
 import { runInTransaction } from '@/db/transaction';
 import type { AppDeps } from '@/db/types';
-import type { BusinessProfile } from '@/features/catalog/types';
+import type { BusinessProfile } from '../types';
 import {
   PIN_ALGO_VERSION,
   PIN_ITERATIONS,

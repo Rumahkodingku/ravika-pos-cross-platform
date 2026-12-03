@@ -1,26 +1,33 @@
 import { useEffect, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
+import { Redirect } from 'expo-router';
 
 import { AuthError } from '@/core/domain/errors';
 import { useBusinessProfile, useResetData } from '../hooks/use-settings';
+import { usePinLockState, useVerifyPin } from '../hooks/use-pin';
+import { clearExpiredPinLock } from '../services/pin.service';
 import { useDatabase } from '@/providers/database-provider';
-import { getPinLockState } from '../services/pin.service';
-import { useVerifyPin } from '../hooks/use-pin';
 import { PinKeypad } from '../components/pin-keypad';
 import { BrandLockup } from '@/ui/components/brand-lockup';
 import { ConfirmDialog } from '@/ui/components/confirm-dialog';
+import { useSessionStore } from '@/stores/session-store';
 import { Screen } from '@/ui/components/screen';
 
 export function PinLockScreen() {
+  const pinEnabled = useSessionStore((state) => state.pinEnabled);
+  const isLocked = useSessionStore((state) => state.isLocked);
   const profile = useBusinessProfile();
   const verify = useVerifyPin();
   const reset = useResetData();
+  const lockState = usePinLockState();
   const { db } = useDatabase();
   const [error, setError] = useState<string | null>(null);
-  const [countdown, setCountdown] = useState(() =>
-    db ? getPinLockState(db, new Date()).retryAfterSeconds : 0,
-  );
+  const [countdown, setCountdown] = useState(lockState.retryAfterSeconds);
   const [forgotOpen, setForgotOpen] = useState(false);
+
+  useEffect(() => {
+    if (db) clearExpiredPinLock(db, new Date());
+  }, [db]);
 
   useEffect(() => {
     if (countdown <= 0) return;
@@ -41,6 +48,8 @@ export function PinLockScreen() {
       }
     }
   };
+
+  if (!pinEnabled || !isLocked) return <Redirect href="/" />;
 
   return (
     <Screen edges={['top', 'bottom', 'left', 'right']}>

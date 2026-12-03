@@ -1,6 +1,6 @@
 import { getSetting, setSetting } from '@/db/settings';
 import type { Executor } from '@/db/types';
-import type { PinState } from '@/features/catalog/types';
+import type { PinState } from '../types';
 import { PIN_ALGO_VERSION, PIN_ITERATIONS } from '../domain/pin';
 
 export function readPinState(db: Executor): PinState {

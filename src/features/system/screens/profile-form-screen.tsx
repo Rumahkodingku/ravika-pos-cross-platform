@@ -24,7 +24,7 @@ const profileFormSchema = z.object({
     .string()
     .trim()
     .min(1, 'Footer struk wajib diisi.')
-    .max(100, 'Footer maksimal 100 karakter.'),
+    .max(200, 'Footer maksimal 200 karakter.'),
 });
 
 type ProfileFormValues = z.infer<typeof profileFormSchema>;
@@ -166,7 +166,7 @@ export function ProfileFormScreen() {
             onChangeText={field.onChange}
             onBlur={field.onBlur}
             error={fieldState.error?.message}
-            maxLength={100}
+            maxLength={200}
             helper="Dipakai di struk M2."
           />
         )}

@@ -10,7 +10,7 @@ import { touchDataChanged } from '@/db/settings';
 import { products } from '@/db/schema';
 import { runInTransaction } from '@/db/transaction';
 import type { AppDeps } from '@/db/types';
-import { findProductById } from '@/features/catalog/repositories/product.repository';
+import { findStockProduct } from '@/db/product-lookup';
 import type { AdjustmentReason } from '../types';
 import { insertStockMovement } from '../repositories/stock.repository';
 
@@ -51,7 +51,7 @@ export function adjustStock(deps: AppDeps, input: AdjustStockInput): Result<Adju
   const parsed = validateCommand(adjustStockSchema, input);
   if (!parsed.ok) return parsed;
 
-  const product = findProductById(deps.db, parsed.value.productId);
+  const product = findStockProduct(deps.db, parsed.value.productId);
   if (!product) return err(new NotFoundError('PRODUCT_NOT_FOUND', 'Produk tidak ditemukan.'));
   if (!product.trackStock) {
     return err(new ValidationError({ productId: 'Produk ini tidak melacak stok.' }));

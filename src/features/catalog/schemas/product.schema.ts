@@ -1,8 +1,10 @@
 import { z } from 'zod';
 
+import { parseQtyInput } from '@/core/domain/quantity';
+
 const digits = (message: string) => z.string().regex(/^\d+$/, message);
-const optionalDigits = z.string().refine((value) => value === '' || /^\d+$/.test(value), {
-  message: 'Isi dengan angka.',
+const optionalQuantity = z.string().refine((value) => value === '' || parseQtyInput(value) !== null, {
+  message: 'Qty tidak valid. Maksimal 3 desimal.',
 });
 
 export const productFormSchema = z.object({
@@ -13,8 +15,8 @@ export const productFormSchema = z.object({
   costPrice: digits('Harga modal wajib diisi angka.'),
   unit: z.string().trim().min(1, 'Satuan wajib diisi.').max(20, 'Satuan maksimal 20 karakter.'),
   trackStock: z.boolean(),
-  stockInitial: optionalDigits,
-  minStock: optionalDigits,
+  stockInitial: optionalQuantity,
+  minStock: optionalQuantity,
   isFavorite: z.boolean(),
   isActive: z.boolean(),
 });

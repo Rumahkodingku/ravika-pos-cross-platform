@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Text, View } from 'react-native';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -52,6 +52,7 @@ export function ProductFormScreen() {
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [discardOpen, setDiscardOpen] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+  const hydratedProductId = useRef<string | null>(null);
 
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(productFormSchema),
@@ -61,7 +62,8 @@ export function ProductFormScreen() {
   const unit = useWatch({ control: form.control, name: 'unit' });
 
   useEffect(() => {
-    if (!product.data) return;
+    if (!product.data || hydratedProductId.current === product.data.id) return;
+    hydratedProductId.current = product.data.id;
     form.reset({
       name: product.data.name,
       sku: product.data.sku ?? '',

@@ -50,7 +50,7 @@ export function CategoryScreen() {
     setError(null);
     const trimmed = name.trim();
     if (!trimmed) return setError('Nama kategori wajib diisi.');
-    if (trimmed.length > 100) return setError('Nama maksimal 100 karakter.');
+    if (trimmed.length > 50) return setError('Nama maksimal 50 karakter.');
 
     try {
       if (editing) await update.mutateAsync({ id: editing.id, name: trimmed });
@@ -139,7 +139,7 @@ export function CategoryScreen() {
               value={name}
               onChangeText={setName}
               error={error ?? undefined}
-              maxLength={100}
+              maxLength={50}
               autoFocus
             />
             <View className="flex-row justify-end gap-2">

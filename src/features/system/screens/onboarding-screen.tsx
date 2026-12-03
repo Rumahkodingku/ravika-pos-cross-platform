@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Text, View } from 'react-native';
+import { Redirect } from 'expo-router';
 
 import { AppError, ValidationError } from '@/core/domain/errors';
 import { useBootstrap, useCompleteOnboarding, useSaveOnboardingStep } from '../hooks/use-settings';
 import { businessTypes } from '../services/onboarding.service';
+import { useSessionStore } from '@/stores/session-store';
 import { Button } from '@/ui/components/button';
 import { Header } from '@/ui/components/header';
 import { Input } from '@/ui/components/input';
@@ -21,6 +23,7 @@ const businessOptions = [
 ];
 
 export function OnboardingScreen() {
+  const onboardingCompleted = useSessionStore((state) => state.onboardingCompleted);
   const bootstrap = useBootstrap();
   const saveStep = useSaveOnboardingStep();
   const complete = useCompleteOnboarding();
@@ -95,6 +98,8 @@ export function OnboardingScreen() {
     }
   };
 
+  if (onboardingCompleted) return <Redirect href="/" />;
+
   if (!bootstrap.data) {
     return (
       <ScrollScreen header={<Header title="Atur Usaha" />}>
@@ -137,16 +142,14 @@ export function OnboardingScreen() {
               >
                 Selesai
               </Button>
-              {pinEnabled ? (
-                <Button
-                  testID="onboarding.skip.button"
-                  variant="ghost"
-                  onPress={() => void finish(false)}
-                  loading={complete.isPending}
-                >
-                  Lewati PIN
-                </Button>
-              ) : null}
+              <Button
+                testID="onboarding.skip.button"
+                variant="ghost"
+                onPress={() => void finish(false)}
+                loading={complete.isPending}
+              >
+                Lewati PIN
+              </Button>
               <Button variant="secondary" onPress={() => setStep(2)}>
                 Kembali
               </Button>

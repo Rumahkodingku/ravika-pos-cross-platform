@@ -1,4 +1,4 @@
-import type { BootstrapState } from '@/features/catalog/types';
+import type { BootstrapState } from '../types';
 import { getSetting, setSetting, touchDataChanged } from '@/db/settings';
 import type { AppTransaction, Executor } from '@/db/types';
 import { getBusinessProfile } from './profile.repository';

@@ -86,7 +86,9 @@ export function listProducts(
   const term = filters.search.trim();
   if (term) {
     const pattern = `%${escapeLike(term)}%`;
-    conditions.push(sql`${products.name} LIKE ${pattern} ESCAPE '\\'`);
+    conditions.push(
+      sql`(${products.name} LIKE ${pattern} ESCAPE '\\' OR ${products.sku} LIKE ${pattern} ESCAPE '\\')`,
+    );
   }
 
   return db
@@ -112,7 +114,14 @@ export function countProductHistory(db: Executor, productId: string) {
     db.select({ value: count() }).from(returnItems).where(eq(returnItems.productId, productId)).get()
       ?.value ?? 0;
 
-  return { transactions, returns: returned };
+  const nonInitialMovements =
+    db
+      .select({ value: count() })
+      .from(stockMovements)
+      .where(and(eq(stockMovements.productId, productId), ne(stockMovements.type, 'initial')))
+      .get()?.value ?? 0;
+
+  return { transactions, returns: returned, nonInitialMovements };
 }
 
 export function hasOnlyInitialMovements(db: Executor, productId: string): boolean {

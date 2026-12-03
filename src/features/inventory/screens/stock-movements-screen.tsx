@@ -3,8 +3,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { FlashList } from '@shopify/flash-list';
 import { History } from 'lucide-react-native';
 
-import { useProduct } from '@/features/catalog/hooks/use-products';
-import { useStockMovements } from '../hooks/use-stock';
+import { useStockMovements, useStockProduct } from '../hooks/use-stock';
 import { StockMovementRow } from '../components/stock-movement-row';
 import { EmptyState } from '@/ui/components/empty-state';
 import { ErrorState } from '@/ui/components/error-state';
@@ -14,7 +13,7 @@ import { Screen } from '@/ui/components/screen';
 export function StockMovementsScreen() {
   const params = useLocalSearchParams<{ id: string }>();
   const productId = typeof params.id === 'string' ? params.id : '';
-  const product = useProduct(productId);
+  const product = useStockProduct(productId);
   const movements = useStockMovements(productId);
   const rows = movements.data?.pages.flat() ?? [];
 

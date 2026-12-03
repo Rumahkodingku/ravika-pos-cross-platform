@@ -75,18 +75,26 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
   const resetDatabase = useCallback(async () => {
     setStatus('loading');
     setError(null);
+    queryClient.clear();
     manager.close();
     setDb(null);
     setClient(null);
 
     try {
+      const snapshots = new Directory(Paths.document, 'backups', 'auto');
+      if (snapshots.exists) snapshots.delete();
+    } catch (caught) {
+      logger.error('Gagal menghapus snapshot otomatis', caught);
+      const appError = new AppError('DB_INIT_FAILED', 'Snapshot gagal dihapus. Data lama dipertahankan.', {
+        cause: caught,
+      });
+      setError(appError);
+      setStatus('fatal');
+      throw appError;
+    }
+
+    try {
       await SQLite.deleteDatabaseAsync('ravika.db');
-      try {
-        const snapshots = new Directory(Paths.document, 'backups', 'auto');
-        if (snapshots.exists) snapshots.delete();
-      } catch (caught) {
-        logger.warn('Gagal menghapus snapshot otomatis', caught);
-      }
     } catch (caught) {
       logger.error('Gagal menghapus database', caught);
       const appError = new AppError('DB_INIT_FAILED', 'Data gagal dihapus.', { cause: caught });
@@ -95,7 +103,6 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
       throw appError;
     }
 
-    queryClient.clear();
     useSessionStore.getState().reset();
     setStats(initialStats);
     await initialize();

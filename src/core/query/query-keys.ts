@@ -11,6 +11,7 @@ export const queryKeys = {
     all: ['categories'] as const,
   },
   stock: {
+    product: (id: string) => ['stock', 'product', id] as const,
     summary: ['stock', 'summary'] as const,
     critical: (limit = 5) => ['stock', 'critical', limit] as const,
     movements: (productId: string) => ['stock', 'movements', productId] as const,

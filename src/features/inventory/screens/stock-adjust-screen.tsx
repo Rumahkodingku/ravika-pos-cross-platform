@@ -6,8 +6,7 @@ import { ArrowDownLeft, ArrowUpRight } from 'lucide-react-native';
 
 import { AppError, ValidationError } from '@/core/domain/errors';
 import { formatSignedQty, parseQtyInput } from '@/core/domain/quantity';
-import { useProduct } from '@/features/catalog/hooks/use-products';
-import { useAdjustStock } from '../hooks/use-stock';
+import { useAdjustStock, useStockProduct } from '../hooks/use-stock';
 import { ADJUSTMENT_REASONS, ADJUSTMENT_REASON_LABELS } from '../services/stock.service';
 import type { AdjustmentReason } from '../types';
 import { Button } from '@/ui/components/button';
@@ -24,7 +23,7 @@ export function StockAdjustScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<{ id: string }>();
   const productId = typeof params.id === 'string' ? params.id : '';
-  const product = useProduct(productId);
+  const product = useStockProduct(productId);
   const adjust = useAdjustStock();
   const [direction, setDirection] = useState<'in' | 'out'>('in');
   const [qty, setQty] = useState('');

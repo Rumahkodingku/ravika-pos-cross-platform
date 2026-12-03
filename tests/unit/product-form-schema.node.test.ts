@@ -26,10 +26,14 @@ describe('product form schema', () => {
     expect(productFormSchema.safeParse({ ...valid, sku: 'x'.repeat(51) }).success).toBe(false);
   });
 
-  it('rejects non-numeric prices and quantities', () => {
+  it('rejects non-numeric prices and invalid quantities', () => {
     expect(productFormSchema.safeParse({ ...valid, sellPrice: '15.000' }).success).toBe(false);
     expect(productFormSchema.safeParse({ ...valid, sellPrice: '-1' }).success).toBe(false);
-    expect(productFormSchema.safeParse({ ...valid, stockInitial: '1,5' }).success).toBe(false);
+    expect(productFormSchema.safeParse({ ...valid, stockInitial: '1,2345' }).success).toBe(false);
+  });
+
+  it('accepts decimal stock quantities', () => {
+    expect(productFormSchema.safeParse({ ...valid, stockInitial: '1,5', minStock: '0,5' }).success).toBe(true);
   });
 
   it('allows empty initial and minimum stock', () => {
