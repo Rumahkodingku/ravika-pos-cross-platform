@@ -329,6 +329,7 @@ npx expo install \
   expo-crypto \
   expo-splash-screen \
   expo-constants \
+  expo-dev-client \
   expo-updates \
   react-native-svg \
   react-native-reanimated \
@@ -1382,6 +1383,8 @@ Setiap item WAJIB punya bukti. Jangan menandai Done tanpa bukti.
 | Permission | Tidak ada kamera, lokasi, kontak, atau mikrofon |
 | Backup OS | `android.allowBackup: false`; tidak ada cloud backup otomatis |
 | Seed policy | Seed hanya instalasi baru; test `seed-policy.node.test.ts` lulus |
+| Review fixes | allowBackup false, cleanup retry, seed gate, safe-area bawah, 10 token gallery + receipt type |
+| CI review fix | GitHub Actions run 47061249406 pass |
 | Drizzle | Stable `0.45.4` berjalan; migration dan seed sukses di device |
 
 Catatan: M0 lulus di emulator Android 17. Device matrix fisik (Android 9 2GB, Android 14, Android 7 smoke) tetap menjadi gate M5. Pemilik menyetujui emulator sebagai bukti M0.
