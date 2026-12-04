@@ -18,11 +18,12 @@ If docs conflict with config/scripts, trust config/scripts and flag the drift. D
 - Expo SDK **57**, React Native **0.86.3**, React **19.2.3**, Expo Router, Uniwind + Tailwind 4.
 - M0 Foundation implemented: app shell, 5 tabs, SQLite + Drizzle, design tokens, base UI, `/dev/ui`, Jest, CI, brand assets.
 - M1 Catalog & Inventory implemented on `feat/m1-catalog-inventory`: full 12-table P0 schema + relations/indexes/constraints, onboarding 3 langkah, profil, PIN PBKDF2 + lock/cooldown, kategori, produk, stok awal/adjustment, ledger, stok kritis, nilai stok, settings, reset data.
-- M1 automated gate: 22 suites / 107 tests, `npm run check`, `expo-doctor` 21/21, Android export bundle. Maestro/device demo is the remaining gate before M1 Done.
+- M1 Done: 22 suites / 107 tests, `npm run check`, `expo-doctor` 21/21, Android export, CI run 47238184830 green.
+- M1 device gate: release APK 0.2.0 (versionCode 2, `allowBackup=false`) on Pixel_7 Android 17; Maestro onboarding/product/pin/filter/settings/smoke + reset flows passed; dark mode and font scale 1.3 checked. PR #1 is open.
 - Installed: SQLite, Drizzle, Zustand, TanStack Query, Zod, RHF, Jest, ESLint, EAS config.
 - Package manager is **npm** (`package-lock.json`, no `bun.lock`). Do not use bun/yarn/pnpm.
 - Target Node.js **22.13+**. `.nvmrc` is 22. `~/.local/bin/node` can shadow nvm; prepend the nvm bin path when Node 22 is required.
-- Current milestone: **M1 Catalog & Inventory — In Review**. Next: **M2 POS & Returns**. Device matrix fisik tetap di M5.
+- Current milestone: **M1 Done**. Next: **M2 POS & Returns**. Device matrix fisik tetap di M5.
 
 ## Commands
 

@@ -247,14 +247,14 @@ Roadmap WAJIB dimulai dari **M0 Foundation**. Tidak ada fitur bisnis yang boleh 
 
 ### 3.1 Status Tracking
 
-**Current milestone:** M1 Catalog & Inventory — In Review.
+**Current milestone:** M1 Catalog & Inventory — Done. Next: M2 POS & Returns.
 
 Update tabel ini setiap akhir milestone. Jangan menandai Done tanpa exit gate.
 
 | Milestone               | Status  | Mulai | Selesai | Catatan |
 | ----------------------- | ------- | ----- | ------- | ------- |
 | M0 Foundation           | Done | 3 Des 2026 | 3 Des 2026 | Gate lokal + CI hijau; device matrix fisik di M5 |
-| M1 Catalog & Inventory  | In Review | 3 Des 2026 | — | Implementasi + test otomatis hijau; Maestro/device gate menyusul |
+| M1 Catalog & Inventory  | Done | 3 Des 2026 | 4 Des 2026 | PR #1, CI 47238184830 hijau; Maestro + device gate lulus |
 | M2 POS & Returns        | Planned | —     | —       | —       |
 | M3 Finance & Reports    | Planned | —     | —       | —       |
 | M4 Backup & Reliability | Planned | —     | —       | —       |
@@ -678,18 +678,18 @@ Total baseline: **13–19 minggu**. Dengan buffer: **15–22 minggu**.
 
 #### M1 Exit Gate
 
-- [ ] Onboarding selesai.
-- [ ] PIN lock/unlock/cooldown.
-- [ ] Tambah/edit/nonaktif produk.
-- [ ] Kategori CRUD dengan aturan hapus.
-- [ ] Stok awal dan penyesuaian.
-- [ ] Ledger stok konsisten.
-- [ ] Stok kritis tampil.
-- [ ] Light/dark lulus.
-- [ ] Font scale 1.3 lulus.
-- [ ] `npm run check` lulus.
-- [ ] Demo produk + stok di device.
-- [ ] Tidak ada fitur kasir/transaksi.
+- [x] Onboarding selesai.
+- [x] PIN lock/unlock/cooldown.
+- [x] Tambah/edit/nonaktif produk.
+- [x] Kategori CRUD dengan aturan hapus.
+- [x] Stok awal dan penyesuaian.
+- [x] Ledger stok konsisten.
+- [x] Stok kritis tampil.
+- [x] Light/dark lulus.
+- [x] Font scale 1.3 lulus.
+- [x] `npm run check` lulus.
+- [x] Demo produk + stok di device.
+- [x] Tidak ada fitur kasir/transaksi.
 
 ---
 

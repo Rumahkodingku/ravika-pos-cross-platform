@@ -4,7 +4,7 @@
 | ----------------- | ----------------------------------------------------------------------------------------------------- |
 | Nama Dokumen      | Spesifikasi Teknis M1 — Catalog & Inventory                                                           |
 | Versi             | 1.0                                                                                                   |
-| Status            | Implemented — In Review                                                                               |
+| Status            | Done — verified on device and CI                                                                    |
 | Tanggal           | 3 Desember 2026                                                                                       |
 | Milestone         | M1 Catalog & Inventory                                                                                |
 | Target Rilis      | v0.2 Catalog                                                                                          |
@@ -1470,14 +1470,15 @@ Input/kondisi yang tidak tercakup test task tunggal dan paling mungkin merusak:
 
 ```text
 Milestone: M1 Catalog & Inventory
-Status: In Review — automated gates pass, device/Maestro pending
+Status: Done — automated, device, and CI gates pass
 Epic selesai: M1-E1..E7 implemented
-Test: 22 suites / 107 tests; npm run check; expo-doctor 21/21; expo export Android
-Device: pending (emulator rebooted, M1 preview build queued)
-Build ID: pending
+Test: 22 suites / 107 tests; npm run check; expo-doctor 21/21; expo export Android; CI 47238184830
+Device: Pixel_7 Android 17 (3 GB), release APK 0.2.0 versionCode 2, allowBackup=false
+Build ID: local release APK from HEAD 9039a0c (x86_64); EAS preview canceled after version bump
 Schema version: 4 migrations (0002 M1 schema, 0003 custom indexes)
-Yang belum: Maestro device run, light/dark + font scale 1.3 device check
-Risiko: query LIKE untuk 10k produk baru diukur di M4; read model stok masih sync
+Maestro: onboarding, product, pin, filter, settings, smoke, settings-reset, lock-screen-reset passed
+UI check: light/dark and font scale 1.3 on device
+Risiko: query LIKE untuk 10k produk diukur di M4; read model stok masih sync
 Next: M2 POS & Returns
 ```
 
