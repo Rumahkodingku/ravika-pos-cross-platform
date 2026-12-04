@@ -1,12 +1,15 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import type * as SQLite from 'expo-sqlite';
+import { Directory, Paths } from 'expo-file-system';
+import * as SQLite from 'expo-sqlite';
 
 import { DatabaseManager } from '@/db/database-manager';
 import type { DatabaseStats } from '@/db/database-manager';
 import type { AppDatabase } from '@/db/types';
 import { AppError } from '@/core/domain/errors';
+import { queryClient } from '@/core/query/query-client';
 import { logger } from '@/core/utils/logger';
+import { useSessionStore } from '@/stores/session-store';
 
 type DatabaseStatus = 'loading' | 'ready' | 'fatal';
 
@@ -18,6 +21,7 @@ type DatabaseState = {
   stats: DatabaseStats;
   dbEpoch: number;
   retry: () => void;
+  resetDatabase: () => Promise<void>;
 };
 
 const initialStats: DatabaseStats = { schemaVersion: 0, expenseCategories: 0 };
@@ -68,9 +72,54 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
     };
   }, [initialize, manager]);
 
+  const resetDatabase = useCallback(async () => {
+    setStatus('loading');
+    setError(null);
+    queryClient.clear();
+    manager.close();
+    setDb(null);
+    setClient(null);
+
+    try {
+      const snapshots = new Directory(Paths.document, 'backups', 'auto');
+      if (snapshots.exists) snapshots.delete();
+    } catch (caught) {
+      logger.error('Gagal menghapus snapshot otomatis', caught);
+      const appError = new AppError('DB_INIT_FAILED', 'Snapshot gagal dihapus. Data lama dipertahankan.', {
+        cause: caught,
+      });
+      setError(appError);
+      setStatus('fatal');
+      throw appError;
+    }
+
+    try {
+      await SQLite.deleteDatabaseAsync('ravika.db');
+    } catch (caught) {
+      logger.error('Gagal menghapus database', caught);
+      const appError = new AppError('DB_INIT_FAILED', 'Data gagal dihapus.', { cause: caught });
+      setError(appError);
+      setStatus('fatal');
+      throw appError;
+    }
+
+    useSessionStore.getState().reset();
+    setStats(initialStats);
+    await initialize();
+  }, [initialize, manager]);
+
   return (
     <DatabaseContext.Provider
-      value={{ status, error, db, client, stats, dbEpoch, retry: () => void initialize() }}
+      value={{
+        status,
+        error,
+        db,
+        client,
+        stats,
+        dbEpoch,
+        retry: () => void initialize(),
+        resetDatabase,
+      }}
     >
       {children}
     </DatabaseContext.Provider>

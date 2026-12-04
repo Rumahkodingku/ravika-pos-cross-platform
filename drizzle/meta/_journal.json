@@ -15,6 +15,20 @@
       "when": 1796264948365,
       "tag": "0001_m0_expense_categories_index",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796286486577,
+      "tag": "0002_lonely_chat",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1796286491813,
+      "tag": "0003_m1_catalog_indexes",
+      "breakpoints": true
     }
   ]
 }

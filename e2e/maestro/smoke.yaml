@@ -2,12 +2,25 @@ appId: com.ravika.pos
 ---
 - launchApp:
     clearState: true
-- assertVisible: "Beranda"
+- tapOn:
+    id: "onboarding.name.input"
+- inputText: "Toko RAVIKA"
+- hideKeyboard
+- tapOn:
+    id: "onboarding.next.button"
+- tapOn:
+    id: "onboarding.business-type.select"
+- tapOn: "Retail / toko"
+- tapOn:
+    id: "onboarding.next.button"
+- tapOn:
+    id: "onboarding.skip.button"
+- assertVisible: "Toko RAVIKA"
 - tapOn: "Kasir"
 - assertVisible: "Kasir"
 - tapOn: "Produk"
-- assertVisible: "Produk"
+- assertVisible: "Nilai stok"
 - tapOn: "Laporan"
 - assertVisible: "Laporan"
 - tapOn: "Lainnya"
-- assertVisible: "Lainnya"
+- assertVisible: "Pengaturan"

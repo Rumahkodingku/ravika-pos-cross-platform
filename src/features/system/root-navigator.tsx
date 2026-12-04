@@ -7,6 +7,8 @@ import { useDatabase } from '@/providers/database-provider';
 import { useAppGuard } from './hooks/use-app-guard';
 import { FatalErrorScreen } from './screens/fatal-error-screen';
 import { LoadingScreen } from './screens/loading-screen';
+import { OnboardingScreen } from './screens/onboarding-screen';
+import { PinLockScreen } from './screens/pin-lock-screen';
 
 export function RootNavigator() {
   const { error, retry } = useDatabase();
@@ -25,9 +27,17 @@ export function RootNavigator() {
         <LoadingScreen />
       ) : guard === 'fatal' ? (
         <FatalErrorScreen error={error} onRetry={retry} />
+      ) : guard === 'onboarding' ? (
+        <OnboardingScreen />
+      ) : guard === 'locked' ? (
+        <PinLockScreen />
       ) : (
         <Stack screenOptions={{ headerShown: false }}>
           <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="produk/baru" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="produk/[id]" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="produk/kategori" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="produk/[id]/stok" options={{ presentation: 'modal' }} />
           <Stack.Screen name="dev/ui" options={{ presentation: 'modal' }} />
         </Stack>
       )}

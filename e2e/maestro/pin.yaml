@@ -1,0 +1,56 @@
+appId: com.ravika.pos
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "onboarding.name.input"
+- inputText: "Toko RAVIKA"
+- hideKeyboard
+- tapOn:
+    id: "onboarding.next.button"
+- tapOn:
+    id: "onboarding.business-type.select"
+- tapOn: "Retail / toko"
+- tapOn:
+    id: "onboarding.next.button"
+- tapOn:
+    id: "onboarding.pin.toggle"
+- scrollUntilVisible:
+    element:
+      id: "onboarding.pin.input"
+    direction: DOWN
+- tapOn:
+    id: "onboarding.pin.input"
+- inputText: "1234"
+- tapOn:
+    id: "onboarding.pin-confirm.input"
+- inputText: "1234"
+- hideKeyboard
+- tapOn:
+    id: "onboarding.finish.button"
+- assertVisible: "Toko RAVIKA"
+- stopApp
+- launchApp
+- assertVisible: "Masukkan PIN"
+- tapOn:
+    id: "pin.keypad.0"
+- tapOn:
+    id: "pin.keypad.0"
+- tapOn:
+    id: "pin.keypad.0"
+- tapOn:
+    id: "pin.keypad.0"
+- tapOn:
+    id: "pin.submit"
+- assertVisible: "PIN salah."
+- tapOn:
+    id: "pin.keypad.1"
+- tapOn:
+    id: "pin.keypad.2"
+- tapOn:
+    id: "pin.keypad.3"
+- tapOn:
+    id: "pin.keypad.4"
+- tapOn:
+    id: "pin.submit"
+- assertVisible: "Toko RAVIKA"

@@ -7,8 +7,11 @@ import type * as schema from './schema';
 export type AppDatabase = BaseSQLiteDatabase<'sync', unknown, typeof schema>;
 export type AppTransaction = Parameters<Parameters<AppDatabase['transaction']>[0]>[0];
 
+export type Executor = AppDatabase | AppTransaction;
+
 export type AppDeps = {
   db: AppDatabase;
   clock: Clock;
   ids: IdGenerator;
+  randomBytes: (length: number) => Uint8Array;
 };

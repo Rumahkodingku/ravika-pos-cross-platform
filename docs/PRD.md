@@ -768,11 +768,13 @@ Route adalah referensi implementasi. Nama file final boleh berbeda selama peta l
 | PROD-012 | Stok minimum default 0 dan tidak boleh negatif.                                                                                                           | P0        |
 | PROD-013 | Produk BOLEH ditandai favorit. Favorit tampil di kasir.                                                                                                   | P0        |
 | PROD-014 | Produk BOLEH dinonaktifkan dan diaktifkan kembali.                                                                                                        | P0        |
-| PROD-015 | Produk BOLEH dihapus permanen hanya jika tidak memiliki transaksi, retur, atau mutasi stok. Jika memiliki salah satunya, produk hanya bisa dinonaktifkan. | P0        |
+| PROD-015 | Produk BOLEH dihapus permanen hanya jika tidak memiliki transaksi, retur, atau mutasi stok selain mutasi `initial`. Mutasi `initial` ikut dihapus dalam transaksi yang sama. Jika memiliki transaksi, retur, atau mutasi lain, produk hanya bisa dinonaktifkan. | P0        |
 | PROD-016 | MVP TIDAK BOLEH menyimpan foto produk.                                                                                                                    | P0        |
 | PROD-017 | Perubahan harga jual TIDAK BOLEH mengubah transaksi lama.                                                                                                 | P0        |
 | PROD-018 | Menghapus atau menonaktifkan produk TIDAK BOLEH menghapus item transaksi lama.                                                                            | P0        |
 | PROD-019 | Field stok pada form edit produk bersifat read-only. Perubahan stok hanya lewat penyesuaian stok.                                                         | P0        |
+
+Catatan PROD-015: jika produk dihapus dan hanya memiliki mutasi `initial`, semua mutasi `initial` milik produk ikut dihapus dalam transaksi yang sama. Tidak boleh ada ledger yatim.
 
 **Aturan Produk**
 
@@ -814,7 +816,7 @@ Route adalah referensi implementasi. Nama file final boleh berbeda selama peta l
 | INV-002 | Retur WAJIB membuat mutasi stok masuk untuk produk yang dilacak.                                        | P0        |
 | INV-003 | Pemilik WAJIB bisa melakukan penyesuaian stok masuk atau keluar.                                        | P0        |
 | INV-004 | Penyesuaian stok WAJIB memiliki qty > 0, alasan, dan catatan opsional.                                  | P0        |
-| INV-005 | Alasan penyesuaian: stok awal, restock, rusak, hilang, koreksi, stok opname, lainnya.                   | P0        |
+| INV-005 | Alasan penyesuaian manual: restock, rusak, hilang, koreksi, stok opname, lainnya. `stok awal` khusus mutasi `initial` saat produk dibuat, bukan pilihan adjustment manual. | P0        |
 | INV-006 | Setiap mutasi WAJIB menyimpan stok sebelum, perubahan, stok sesudah, referensi, dan waktu.              | P0        |
 | INV-007 | Riwayat mutasi WAJIB bisa dilihat per produk.                                                           | P0        |
 | INV-008 | Daftar stok kritis WAJIB menampilkan produk aktif dengan `track_stock = true` dan stok <= stok minimum. | P0        |

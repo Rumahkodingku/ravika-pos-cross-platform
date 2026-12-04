@@ -8,6 +8,7 @@ module.exports = {
       transform: {
         '^.+\\.[jt]sx?$': ['babel-jest', { presets: ['babel-preset-expo'] }],
       },
+      transformIgnorePatterns: ['/node_modules/(?!@noble/)'],
     },
     {
       displayName: 'native',
