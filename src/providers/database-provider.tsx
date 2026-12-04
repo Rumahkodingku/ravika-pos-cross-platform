@@ -9,6 +9,7 @@ import type { AppDatabase } from '@/db/types';
 import { AppError } from '@/core/domain/errors';
 import { queryClient } from '@/core/query/query-client';
 import { logger } from '@/core/utils/logger';
+import { useCartStore } from '@/stores/cart-store';
 import { useSessionStore } from '@/stores/session-store';
 
 type DatabaseStatus = 'loading' | 'ready' | 'fatal';
@@ -76,6 +77,7 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
     setStatus('loading');
     setError(null);
     queryClient.clear();
+    useCartStore.getState().clear();
     manager.close();
     setDb(null);
     setClient(null);

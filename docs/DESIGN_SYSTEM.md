@@ -1910,7 +1910,7 @@ Isi:
 - Dialogs.
 - Toasts.
 - Empty/error/loading.
-- ProductCard, CartLine, PaymentMethodCard.
+- ProductCard, CartLine, CartSummaryBar, PaymentMethodCard, CashKeypad, TransactionRow, ReceiptTemplate.
 - Light/dark toggle.
 - Font scale test.
 
@@ -1932,10 +1932,10 @@ Contoh:
 
 - `pos.product.123`
 - `pos.cart.open`
-- `pos.pay.button`
-- `pos.cash.confirm`
+- `pos.payment.confirm`
+- `pos.cash.keypad.5`
 - `product.form.save`
-- `return.qty.input`
+- `return.qty.<transactionItemId>`
 - `close.actual-cash.input`
 - `backup.create.button`
 - `dev.theme.toggle`

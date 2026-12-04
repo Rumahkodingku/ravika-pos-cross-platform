@@ -247,7 +247,7 @@ Roadmap WAJIB dimulai dari **M0 Foundation**. Tidak ada fitur bisnis yang boleh 
 
 ### 3.1 Status Tracking
 
-**Current milestone:** M1 Catalog & Inventory — Done. Next: M2 POS & Returns.
+**Current milestone:** M2 POS & Returns — In Review. Next: device/Maestro gate, then M3 Finance & Reports.
 
 Update tabel ini setiap akhir milestone. Jangan menandai Done tanpa exit gate.
 
@@ -255,7 +255,7 @@ Update tabel ini setiap akhir milestone. Jangan menandai Done tanpa exit gate.
 | ----------------------- | ------- | ----- | ------- | ------- |
 | M0 Foundation           | Done | 3 Des 2026 | 3 Des 2026 | Gate lokal + CI hijau; device matrix fisik di M5 |
 | M1 Catalog & Inventory  | Done | 3 Des 2026 | 4 Des 2026 | PR #1, CI 47238184830 hijau; Maestro + device gate lulus |
-| M2 POS & Returns        | Planned | —     | —       | —       |
+| M2 POS & Returns        | In Review | 4 Des 2026 | — | Kode + 40 suite/180 test, `npm run check`, `expo-doctor`, export hijau; Maestro flows siap, device gate belum dijalankan |
 | M3 Finance & Reports    | Planned | —     | —       | —       |
 | M4 Backup & Reliability | Planned | —     | —       | —       |
 | M5 QA & Pilot           | Planned | —     | —       | —       |

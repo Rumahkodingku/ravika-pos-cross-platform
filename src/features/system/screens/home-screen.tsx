@@ -24,7 +24,8 @@ export function HomeScreen() {
             Selamat datang{profile.data?.name ? ` di ${profile.data.name}` : ''}
           </Text>
           <Text className="text-body-sm text-foreground-muted">
-            Kelola produk dan stok dari tab Produk. Data tersimpan di perangkat ini.
+            Kelola produk dan stok dari tab Produk, lalu mulai berjualan dari tab Kasir. Data
+            tersimpan di perangkat ini.
           </Text>
         </Card>
 
@@ -32,18 +33,19 @@ export function HomeScreen() {
           <ChecklistCard
             onAddProduct={() => router.push('/produk/baru')}
             onSetMinStock={() => router.push('/produk')}
+            onFirstTransaction={() => router.push('/kasir')}
             onDismiss={() => dismissChecklist.mutate()}
           />
         ) : null}
 
         <View className="flex-row gap-3">
           <Card className="flex-1 gap-1">
-            <Text className="text-caption text-foreground-muted">Langkah M1</Text>
-            <Text className="text-body-sm text-foreground">Katalog & stok</Text>
+            <Text className="text-caption text-foreground-muted">Kasir</Text>
+            <Text className="text-body-sm text-foreground">Siap berjualan</Text>
           </Card>
           <Card className="flex-1 gap-1">
             <Text className="text-caption text-foreground-muted">Berikutnya</Text>
-            <Text className="text-body-sm text-foreground">Kasir di M2</Text>
+            <Text className="text-body-sm text-foreground">Laporan di M3</Text>
           </Card>
         </View>
       </ScrollView>

@@ -1,0 +1,24 @@
+appId: com.ravika.pos
+---
+- runFlow: m2-setup.yaml
+- tapOn: "Gula Pasir"
+- tapOn:
+    id: "pos.cart.open"
+- tapOn:
+    id: "pos.cart.discount.toggle"
+- tapOn:
+    id: "pos.cart.discount.percent"
+- tapOn:
+    id: "pos.cart.discount.value"
+- inputText: "10"
+- hideKeyboard
+- assertVisible: "-Rp1.500"
+- tapOn:
+    id: "pos.cart.checkout"
+- tapOn:
+    id: "pos.payment.qris"
+- tapOn:
+    id: "pos.payment.confirm"
+- assertVisible: "Struk"
+- assertVisible: "Diskon"
+- assertVisible: "Rp13.500"

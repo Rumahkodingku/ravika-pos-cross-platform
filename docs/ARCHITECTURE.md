@@ -701,14 +701,11 @@ Kontrak:
 
 ```ts
 // features/inventory/index.ts
-export {
-  applySaleStock,
-  applyReturnStock,
-  adjustStock,
-} from './services/stock.service';
+export { applySaleStock, applyReturnStock } from './services/sales-stock.service';
+export { adjustStock } from './services/stock.service';
 ```
 
-`sales` memanggil `applySaleStock(tx, items)` dan `applyReturnStock(tx, items)` di dalam transaksi yang sama. `inventory` menulis `stock_movements` dan mengubah `products.stock_milli`.
+`sales` memanggil `applySaleStock(tx, items)` dan `applyReturnStock(tx, items)` di dalam transaksi yang sama. `inventory` menulis `stock_movements` dan mengubah `products.stock_milli`. Kedua fungsi menerima `AppTransaction`, tidak membuka transaksi sendiri, dan tidak memanggil `touchDataChanged`; `sales` memanggil `touchDataChanged` sekali per checkout/retur.
 
 Tidak ada event bus, pub/sub, atau queue. Semua sinkron dalam transaksi.
 
@@ -1503,6 +1500,11 @@ export const queryKeys = {
     detail: (id: string) => ['products', 'detail', id] as const,
   },
 
+  pos: {
+    products: (filters: PosProductFilters) => ['pos', 'products', filters] as const,
+    categories: ['pos', 'categories'] as const,
+  },
+
   categories: {
     all: ['categories'] as const,
   },
@@ -1516,6 +1518,11 @@ export const queryKeys = {
   returns: {
     byTransaction: (transactionId: string) =>
       ['returns', 'transaction', transactionId] as const,
+    detail: (id: string) => ['returns', 'detail', id] as const,
+  },
+
+  receipts: {
+    profile: ['receipts', 'profile'] as const,
   },
 
   stock: {
@@ -1560,19 +1567,19 @@ Aturan:
 
 | Mutasi                 | Invalidasi                                                                                                                                           |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Produk dibuat          | `products.all`, `reports.stock`, `dashboard`                                                                                                         |
-| Produk diubah          | `products.detail`, `products.list`, `categories`, `reports.stock`, `dashboard`                                                                       |
-| Produk dinonaktifkan   | `products.all`, `dashboard`, `reports.stock`                                                                                                         |
-| Kategori dibuat/diubah | `categories.all`, `products.all`                                                                                                                     |
-| Kategori dihapus       | `categories.all`, `products.all`                                                                                                                     |
-| Checkout               | `products.all`, `transactions.all`, `dashboard`, `reports.summary`, `reports.products`, `reports.stock`, `dailyClose(today)`                         |
-| Retur                  | `transactions.detail`, `transactions.list`, `products.all`, `dashboard`, `reports.summary`, `reports.products`, `reports.stock`, `dailyClose(today)` |
-| Penyesuaian stok       | `products.detail`, `products.list`, `stock.movements`, `stock.report`, `dashboard`, `reports.stock`                                                  |
+| Produk dibuat          | `products.all`, `pos.products`, `pos.categories`, `reports.stock`, `dashboard`                                                                       |
+| Produk diubah          | `products.detail`, `products.list`, `pos.products`, `categories`, `reports.stock`, `dashboard`                                                       |
+| Produk dinonaktifkan   | `products.all`, `pos.products`, `pos.categories`, `dashboard`, `reports.stock`                                                                       |
+| Kategori dibuat/diubah | `categories.all`, `pos.products`, `pos.categories`, `products.all`                                                                                   |
+| Kategori dihapus       | `categories.all`, `pos.products`, `pos.categories`, `products.all`                                                                                   |
+| Checkout               | `products.all`, `pos.products`, `stock.summary`, `stock.critical`, `stock.product`, `stock.movements`, `transactions.all`                             |
+| Retur                  | `transactions.detail`, `transactions.all`, `returns.byTransaction`, `returns.detail`, `products.all`, `pos.products`, `stock.summary`, `stock.critical`, `stock.product`, `stock.movements` |
+| Penyesuaian stok       | `products.detail`, `products.list`, `pos.products`, `stock.movements`, `stock.report`, `dashboard`, `reports.stock`                                  |
 | Pengeluaran dibuat     | `expenses.list`, `dashboard`, `reports.expenses`, `reports.summary`, `dailyClose(date)`                                                              |
 | Pengeluaran diubah     | `expenses.list`, `dashboard`, `reports.expenses`, `reports.summary`, `dailyClose(date)`                                                              |
 | Pengeluaran dihapus    | `expenses.list`, `dashboard`, `reports.expenses`, `reports.summary`, `dailyClose(date)`                                                              |
 | Tutup buku disimpan    | `dailyClose(date)`, `dashboard`                                                                                                                      |
-| Profil usaha diubah    | `settings.profile`                                                                                                                                   |
+| Profil usaha diubah    | `settings.profile`, `receipts.profile`                                                                                                               |
 | PIN diubah             | `settings.app`                                                                                                                                       |
 | Backup manual selesai  | `settings.backup`                                                                                                                                    |
 | Restore selesai        | `queryClient.clear()`                                                                                                                                |
@@ -1949,8 +1956,11 @@ Aturan:
 | `/laporan/produk`                  | Penjualan produk     | `reports`   |
 | `/laporan/stok`                    | Laporan stok         | `reports`   |
 | `/laporan/pengeluaran`             | Laporan pengeluaran  | `reports`   |
+| `/transaksi`                       | Riwayat transaksi    | `sales`     |
 | `/transaksi/[id]`                  | Detail transaksi     | `sales`     |
 | `/transaksi/[id]/retur`            | Retur                | `sales`     |
+| `/kasir/struk/[id]`                | Struk penjualan      | `sales`     |
+| `/retur/[id]/struk`                | Struk retur          | `sales`     |
 | `/pengeluaran`                     | Daftar pengeluaran   | `finance`   |
 | `/pengeluaran/baru`                | Form pengeluaran     | `finance`   |
 | `/pengeluaran/[id]`                | Edit pengeluaran     | `finance`   |
@@ -2172,6 +2182,8 @@ export type ErrorCode =
   | 'CART_EMPTY'
   | 'DISCOUNT_EXCEEDED'
   | 'CASH_INSUFFICIENT'
+  | 'TRANSACTION_NOT_FOUND'
+  | 'RETURN_NOT_FOUND'
   | 'RETURN_QTY_EXCEEDED'
   | 'RETURN_ALREADY_COMPLETE'
   | 'RETURN_REFUND_EXCEEDED'
@@ -2243,6 +2255,8 @@ Service WAJIB mengembalikan `Result` untuk kegagalan bisnis yang normal. Jangan 
 | `CART_EMPTY`              | Keranjang masih kosong.                        | Checkout kosong            |
 | `DISCOUNT_EXCEEDED`       | Diskon melebihi subtotal.                      | Diskon invalid             |
 | `CASH_INSUFFICIENT`       | Uang diterima kurang dari total.               | Pembayaran tunai           |
+| `TRANSACTION_NOT_FOUND`   | Transaksi tidak ditemukan.                     | Detail/struk transaksi     |
+| `RETURN_NOT_FOUND`        | Retur tidak ditemukan.                         | Detail/struk retur         |
 | `RETURN_QTY_EXCEEDED`     | Qty retur melebihi sisa.                       | Retur                      |
 | `RETURN_ALREADY_COMPLETE` | Transaksi sudah diretur penuh.                 | Retur                      |
 | `RETURN_REFUND_EXCEEDED`  | Refund melebihi nilai item.                    | Retur                      |
@@ -2576,6 +2590,8 @@ const uri = await captureRef(receiptRef, {
   format: 'png',
   quality: 1,
   result: 'tmpfile',
+  width: 720,
+  height: Math.round((720 * layout.height) / layout.width),
 });
 ```
 
@@ -2585,7 +2601,8 @@ Aturan:
 - Untuk struk ulang, render hidden view dengan lebar tetap.
 - Gunakan `collapsable={false}`.
 - Tunggu layout selesai sebelum capture.
-- Background putih, padding cukup.
+- Ukur lebar/tinggi preview via `onLayout`; PNG memakai lebar 720 dan tinggi proporsional.
+- Background putih, padding 24.
 - Jangan mencampur font scaling ekstrem ke gambar struk; gunakan layout tetap.
 - Share PNG dengan `expo-sharing`.
 - Share teks dengan `Share.share`.

@@ -37,6 +37,7 @@ function useSettingsInvalidation() {
   return () => {
     void queryClient.invalidateQueries({ queryKey: queryKeys.settings.app });
     void queryClient.invalidateQueries({ queryKey: queryKeys.settings.profile });
+    void queryClient.invalidateQueries({ queryKey: queryKeys.receipts.profile });
   };
 }
 
