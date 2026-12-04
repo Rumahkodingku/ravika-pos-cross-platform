@@ -31,6 +31,8 @@ export function useCreateCategory() {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: queryKeys.categories.all });
       void queryClient.invalidateQueries({ queryKey: queryKeys.products.all });
+      void queryClient.invalidateQueries({ queryKey: ['pos', 'products'] });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.pos.categories });
     },
   });
 }
@@ -45,6 +47,8 @@ export function useUpdateCategory() {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: queryKeys.categories.all });
       void queryClient.invalidateQueries({ queryKey: queryKeys.products.all });
+      void queryClient.invalidateQueries({ queryKey: ['pos', 'products'] });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.pos.categories });
     },
   });
 }
@@ -59,6 +63,8 @@ export function useDeleteCategory() {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: queryKeys.categories.all });
       void queryClient.invalidateQueries({ queryKey: queryKeys.products.all });
+      void queryClient.invalidateQueries({ queryKey: ['pos', 'products'] });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.pos.categories });
     },
   });
 }

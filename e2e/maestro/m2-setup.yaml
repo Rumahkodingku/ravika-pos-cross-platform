@@ -1,0 +1,67 @@
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "onboarding.name.input"
+- inputText: "Toko RAVIKA"
+- hideKeyboard
+- tapOn:
+    id: "onboarding.next.button"
+- tapOn:
+    id: "onboarding.business-type.select"
+- tapOn: "Retail / toko"
+- tapOn:
+    id: "onboarding.next.button"
+- tapOn:
+    id: "onboarding.skip.button"
+- tapOn: "Produk"
+- tapOn:
+    id: "product.list.add"
+- tapOn:
+    id: "product.form.name"
+- inputText: "Gula Pasir"
+- tapOn:
+    id: "product.form.sku"
+- inputText: "GULA-1"
+- tapOn:
+    id: "product.form.sell-price"
+- inputText: "15000"
+- tapOn:
+    id: "product.form.unit"
+- eraseText
+- inputText: "kg"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "product.form.stock-initial"
+    direction: DOWN
+- tapOn:
+    id: "product.form.stock-initial"
+- inputText: "10"
+- hideKeyboard
+- tapOn:
+    id: "product.form.save"
+- assertVisible: "Gula Pasir"
+- tapOn:
+    id: "product.list.add"
+- tapOn:
+    id: "product.form.name"
+- inputText: "Kopi Bubuk"
+- tapOn:
+    id: "product.form.sku"
+- inputText: "KOPI-1"
+- tapOn:
+    id: "product.form.sell-price"
+- inputText: "20000"
+- scrollUntilVisible:
+    element:
+      id: "product.form.stock-initial"
+    direction: DOWN
+- tapOn:
+    id: "product.form.stock-initial"
+- inputText: "10"
+- hideKeyboard
+- tapOn:
+    id: "product.form.save"
+- assertVisible: "Kopi Bubuk"
+- tapOn: "Kasir"
+- assertVisible: "Kasir"

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Modal, Pressable, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Info, KeyRound, RotateCcw, ShieldAlert, UserRound } from 'lucide-react-native';
+import { History, Info, KeyRound, RotateCcw, ShieldAlert, UserRound } from 'lucide-react-native';
 import { useCSSVariable } from 'uniwind';
 
 import { AuthError } from '@/core/domain/errors';
@@ -25,6 +25,13 @@ export function SettingsHubScreen() {
     <Screen edges={['left', 'right']}>
       <Header title="Pengaturan" />
       <View className="mt-4">
+        <ListItem
+          testID="settings.transactions.row"
+          title="Riwayat Transaksi"
+          subtitle="Lihat transaksi, struk, dan retur"
+          leading={<History size={24} strokeWidth={2} color={muted} />}
+          onPress={() => router.push('/transaksi')}
+        />
         <ListItem
           testID="settings.profile.row"
           title="Profil Usaha"
@@ -95,7 +102,7 @@ function ResetDataSection({ pinEnabled }: { pinEnabled: boolean }) {
       <ConfirmDialog
         visible={confirmOpen}
         title="Hapus semua data?"
-        body="Semua produk, stok, dan pengaturan di perangkat ini akan dihapus permanen. Backup manual belum tersedia di M1."
+        body="Semua produk, stok, dan pengaturan di perangkat ini akan dihapus permanen. Backup manual belum tersedia di M4."
         confirmLabel="Lanjut"
         destructive
         requireText="HAPUS"

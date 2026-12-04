@@ -1,0 +1,33 @@
+appId: com.ravika.pos
+---
+- runFlow: m2-setup.yaml
+- tapOn: "Produk"
+- tapOn: "Gula Pasir"
+- scrollUntilVisible:
+    element: "Sesuaikan stok"
+    direction: DOWN
+- tapOn: "Sesuaikan stok"
+- tapOn:
+    id: "stock.adjust.direction-out"
+- tapOn:
+    id: "stock.adjust.qty"
+- inputText: "9"
+- hideKeyboard
+- tapOn:
+    id: "stock.adjust.save"
+- back
+- tapOn: "Kasir"
+- tapOn: "Gula Pasir"
+- tapOn: "Gula Pasir"
+- tapOn:
+    id: "pos.cart.checkout"
+- tapOn:
+    id: "pos.payment.cash"
+- tapOn:
+    id: "pos.cash.50000"
+- tapOn:
+    id: "pos.payment.confirm"
+- assertVisible: "Struk"
+- tapOn:
+    id: "receipt.close"
+- assertVisible: "Stok -1 kg"

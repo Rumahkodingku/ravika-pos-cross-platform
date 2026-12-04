@@ -7,10 +7,16 @@ import { Card } from '@/ui/components/card';
 type ChecklistCardProps = {
   onAddProduct: () => void;
   onSetMinStock: () => void;
+  onFirstTransaction: () => void;
   onDismiss: () => void;
 };
 
-export function ChecklistCard({ onAddProduct, onSetMinStock, onDismiss }: ChecklistCardProps) {
+export function ChecklistCard({
+  onAddProduct,
+  onSetMinStock,
+  onFirstTransaction,
+  onDismiss,
+}: ChecklistCardProps) {
   const [muted, primary] = useCSSVariable([
     '--color-foreground-disabled',
     '--color-primary',
@@ -49,11 +55,14 @@ export function ChecklistCard({ onAddProduct, onSetMinStock, onDismiss }: Checkl
         <Text className="flex-1 text-body text-foreground">Atur stok minimum</Text>
       </Pressable>
 
-      <View className="min-h-12 flex-row items-center gap-2 opacity-50">
-        <Circle size={22} strokeWidth={2} color={muted} />
+      <Pressable
+        accessibilityRole="button"
+        onPress={onFirstTransaction}
+        className="min-h-12 flex-row items-center gap-2"
+      >
+        <Circle size={22} strokeWidth={2} color={primary} />
         <Text className="flex-1 text-body text-foreground">Transaksi pertama</Text>
-        <Text className="text-caption text-foreground-muted">M2</Text>
-      </View>
+      </Pressable>
 
       <View className="min-h-12 flex-row items-center gap-2 opacity-50">
         <Circle size={22} strokeWidth={2} color={muted} />

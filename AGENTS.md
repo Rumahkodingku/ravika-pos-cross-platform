@@ -19,11 +19,13 @@ If docs conflict with config/scripts, trust config/scripts and flag the drift. D
 - M0 Foundation implemented: app shell, 5 tabs, SQLite + Drizzle, design tokens, base UI, `/dev/ui`, Jest, CI, brand assets.
 - M1 Catalog & Inventory implemented on `feat/m1-catalog-inventory`: full 12-table P0 schema + relations/indexes/constraints, onboarding 3 langkah, profil, PIN PBKDF2 + lock/cooldown, kategori, produk, stok awal/adjustment, ledger, stok kritis, nilai stok, settings, reset data.
 - M1 Done: 22 suites / 107 tests, `npm run check`, `expo-doctor` 21/21, Android export, CI run 47238184830 green.
-- M1 device gate: release APK 0.2.0 (versionCode 2, `allowBackup=false`) on Pixel_7 Android 17; Maestro onboarding/product/pin/filter/settings/smoke + reset flows passed; dark mode and font scale 1.3 checked. PR #1 is open.
+- M1 device gate: release APK 0.2.0 (versionCode 2, `allowBackup=false`) on Pixel_7 Android 17; Maestro onboarding/product/pin/filter/settings/smoke + reset flows passed; dark mode and font scale 1.3 checked. PR #1 merged to `main` (`1b2a4a8`).
+- M2 POS & Returns implemented on `feat/m2-pos-returns`: POS grid/search/category/favorite, cart with decimal qty and transaction discount, cash keypad + QRIS/transfer, atomic checkout, stock ledger sale/return, receipt PNG/text, transaction history/detail, partial/full/repeated returns with exact last refund, and M2 Maestro flows.
+- M2 verification: 40 suites / 180 tests, `npm run check`, `expo-doctor` 21/21, Android export. Device/Maestro gate pending because no emulator/device is attached.
 - Installed: SQLite, Drizzle, Zustand, TanStack Query, Zod, RHF, Jest, ESLint, EAS config.
 - Package manager is **npm** (`package-lock.json`, no `bun.lock`). Do not use bun/yarn/pnpm.
 - Target Node.js **22.13+**. `.nvmrc` is 22. `~/.local/bin/node` can shadow nvm; prepend the nvm bin path when Node 22 is required.
-- Current milestone: **M1 Done**. Next: **M2 POS & Returns**. Device matrix fisik tetap di M5.
+- Current milestone: **M2 In Review**. Next: run M2 Maestro + device gate, then **M3 Finance & Reports**. Device matrix fisik tetap di M5.
 
 ## Commands
 
@@ -68,10 +70,14 @@ Expo Go only has bundled native modules. A new library with native code needs a 
 - Never `await` inside a `db.transaction` callback.
 - Backup/restore is P0-critical. Do not defer or simplify it.
 - `Result` for expected business failures; exceptions for bugs. See `docs/ARCHITECTURE.md`.
+- M2 has no schema migration. `applySaleStock`/`applyReturnStock` are the only `sales → inventory` contract; they run inside the caller transaction.
+- Cart lives in `src/stores/cart-store.ts` (Zustand, in-memory). Reset data must clear it; force close drops it.
+- Checkout and return are atomic. UI guards double submit with a ref plus disabled button; services do not add idempotency columns.
+- Receipts capture at width 720 via `react-native-view-shot`; text share uses `Share.share`. Never show cost on receipts.
 
 ## Scope guard
 
-- Implement P0 only, in `M0 → M6` order. Current = M0.
+- Implement P0 only, in `M0 → M6` order. Current = M2.
 - Do not add P1/P2/P3 features, salon/F&B, printer, camera, cloud, QRIS gateway, multi-user, or multi-outlet during MVP.
 - P0 freeze starts after M2. Any scope change requires a docs update and approval.
 - Drizzle stable `0.45.4` is installed and migrations pass locally. Runtime confirmation on device is part of the M0 gate; if it fails, use ADR-015 fallback and record the decision.
@@ -89,6 +95,7 @@ Expo Go only has bundled native modules. A new library with native code needs a 
 - Icons: Lucide, 24px, stroke 2. No emoji.
 - Logo: full-color on light backgrounds; white variant on dark/primary. Do not recolor, stretch, rotate, or add shadow.
 - `assets/logo.png` has large transparent padding; use the trimmed variants from `M0-E7`.
+- M2 routes: `/transaksi`, `/transaksi/[id]`, `/transaksi/[id]/retur`, `/kasir/struk/[id]`, `/retur/[id]/struk`. Routes only re-export screens.
 
 ## Repo gotchas
 

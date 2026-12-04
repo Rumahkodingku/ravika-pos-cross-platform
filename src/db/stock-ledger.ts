@@ -6,11 +6,11 @@ import type { AppTransaction } from './types';
 export type NewStockMovement = {
   id: string;
   productId: string;
-  type: 'initial' | 'adjustment_in' | 'adjustment_out';
+  type: 'initial' | 'adjustment_in' | 'adjustment_out' | 'sale' | 'return';
   qtyChangeMilli: number;
   stockBeforeMilli: number;
   stockAfterMilli: number;
-  referenceType: 'adjustment' | null;
+  referenceType: 'adjustment' | 'transaction' | 'return' | null;
   referenceId: string | null;
   reason: string;
   note: string | null;

@@ -1,0 +1,43 @@
+appId: com.ravika.pos
+---
+- runFlow: m2-setup.yaml
+- tapOn: "Gula Pasir"
+- tapOn: "Gula Pasir"
+- tapOn:
+    id: "pos.cart.checkout"
+- tapOn:
+    id: "pos.payment.qris"
+- tapOn:
+    id: "pos.payment.confirm"
+- assertVisible: "Struk"
+- tapOn:
+    id: "receipt.close"
+- tapOn:
+    id: "pos.history.button"
+- tapOn: "TRX-"
+- tapOn:
+    id: "transaction.detail.return"
+- tapOn:
+    text: "Qty retur dalam kg"
+    index: 0
+- inputText: "1"
+- hideKeyboard
+- tapOn:
+    id: "return.confirm"
+- assertVisible: "Struk Retur"
+- tapOn:
+    id: "return.receipt.close"
+- assertVisible: "Retur sebagian"
+- tapOn:
+    id: "transaction.detail.return"
+- tapOn:
+    text: "Qty retur dalam kg"
+    index: 0
+- inputText: "1"
+- hideKeyboard
+- tapOn:
+    id: "return.confirm"
+- assertVisible: "Struk Retur"
+- tapOn:
+    id: "return.receipt.close"
+- assertVisible: "Retur penuh"

@@ -62,6 +62,10 @@ function useProductInvalidation() {
   return {
     products: () => queryClient.invalidateQueries({ queryKey: queryKeys.products.all }),
     categories: () => queryClient.invalidateQueries({ queryKey: queryKeys.categories.all }),
+    pos: () => {
+      void queryClient.invalidateQueries({ queryKey: ['pos', 'products'] });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.pos.categories });
+    },
     stock: () => {
       void queryClient.invalidateQueries({ queryKey: queryKeys.stock.summary });
       void queryClient.invalidateQueries({ queryKey: queryKeys.stock.critical() });
@@ -79,6 +83,7 @@ export function useCreateProduct() {
     onSuccess: () => {
       void invalidation.products();
       void invalidation.categories();
+      invalidation.pos();
       invalidation.stock();
     },
   });
@@ -96,6 +101,7 @@ export function useUpdateProduct() {
       void queryClient.invalidateQueries({ queryKey: queryKeys.products.detail(variables.id) });
       void invalidation.products();
       void invalidation.categories();
+      invalidation.pos();
       invalidation.stock();
     },
   });
@@ -111,6 +117,7 @@ export function useSetProductActive() {
     onSuccess: () => {
       void invalidation.products();
       void invalidation.categories();
+      invalidation.pos();
       invalidation.stock();
     },
   });
@@ -125,6 +132,7 @@ export function useDeleteProduct() {
     onSuccess: () => {
       void invalidation.products();
       void invalidation.categories();
+      invalidation.pos();
       invalidation.stock();
     },
   });

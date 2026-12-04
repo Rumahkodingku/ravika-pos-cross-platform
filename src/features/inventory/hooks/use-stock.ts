@@ -72,6 +72,7 @@ export function useAdjustStock() {
         queryKey: queryKeys.products.detail(variables.productId),
       });
       void queryClient.invalidateQueries({ queryKey: queryKeys.products.all });
+      void queryClient.invalidateQueries({ queryKey: ['pos', 'products'] });
       void queryClient.invalidateQueries({ queryKey: queryKeys.stock.product(variables.productId) });
       void queryClient.invalidateQueries({
         queryKey: queryKeys.stock.movements(variables.productId),

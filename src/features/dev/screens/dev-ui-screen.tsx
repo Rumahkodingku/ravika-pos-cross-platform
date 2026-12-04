@@ -14,6 +14,8 @@ import {
 
 import { useDatabase } from '@/providers/database-provider';
 import { cn } from '@/core/utils/cn';
+import { asRupiah } from '@/core/domain/money';
+import { asQtyMilli } from '@/core/domain/quantity';
 import { Badge } from '@/ui/components/badge';
 import { BrandLockup } from '@/ui/components/brand-lockup';
 import { Button } from '@/ui/components/button';
@@ -34,7 +36,15 @@ import { ConfirmDialog } from '@/ui/components/confirm-dialog';
 import { PinKeypad } from '@/features/system/components/pin-keypad';
 import { ProductRow } from '@/features/catalog/components/product-row';
 import { StockMovementRow } from '@/features/inventory/components/stock-movement-row';
+import { CartLine } from '@/features/sales/components/cart-line';
+import { CartSummaryBar } from '@/features/sales/components/cart-summary-bar';
+import { CashKeypad } from '@/features/sales/components/cash-keypad';
+import { PaymentMethodCard } from '@/features/sales/components/payment-method-card';
+import { PosProductCard } from '@/features/sales/components/pos-product-card';
+import { ReceiptTemplate } from '@/features/sales/components/receipt-template';
+import { TransactionRow } from '@/features/sales/components/transaction-row';
 import type { ProductListRow } from '@/features/catalog/types';
+import type { CartLine as CartLineData, PosProduct, SaleReceiptData, TransactionListRow } from '@/features/sales/types';
 
 export function DevUiScreen() {
   const previewDevUi = Constants.expoConfig?.extra?.devUi === true;
@@ -145,6 +155,84 @@ const sampleProduct: ProductListRow = {
   updatedAt: '2026-12-03T00:00:00.000Z',
 };
 
+const samplePosProduct: PosProduct = {
+  id: 'demo-pos-product',
+  name: 'Gula Pasir',
+  sku: 'GULA-1',
+  categoryId: null,
+  categoryName: 'Sembako',
+  sellPrice: 15000,
+  unit: 'kg',
+  trackStock: true,
+  stockMilli: 1500,
+  minStockMilli: 2000,
+  isFavorite: true,
+};
+
+const sampleCartLine: CartLineData = {
+  productId: 'demo-cart-product',
+  name: 'Gula Pasir',
+  sku: 'GULA-1',
+  unit: 'kg',
+  unitPrice: asRupiah(15000),
+  qtyMilli: asQtyMilli(500),
+  trackStock: true,
+  stockAtAddMilli: 1500,
+};
+
+const sampleTransactionRow: TransactionListRow = {
+  id: 'demo-transaction',
+  number: 'TRX-20261203-0001',
+  businessDate: '2026-12-03',
+  createdAt: '2026-12-03T02:00:00.000Z',
+  total: 25000,
+  paymentMethod: 'qris',
+  status: 'partially_returned',
+  itemCount: 2,
+};
+
+const sampleReceipt: SaleReceiptData = {
+  profile: {
+    name: 'Toko Ravi',
+    address: 'Jl. Melati 1',
+    phone: '08123456789',
+    receiptFooter: 'Terima kasih',
+  },
+  transaction: {
+    id: 'demo-receipt',
+    number: 'TRX-20261203-0001',
+    businessDate: '2026-12-03',
+    createdAt: '2026-12-03T02:00:00.000Z',
+    subtotal: 30000,
+    discountType: 'nominal',
+    discountValue: 5000,
+    discountAmount: 5000,
+    total: 25000,
+    paymentMethod: 'cash',
+    cashReceived: 50000,
+    changeAmount: 25000,
+    status: 'paid',
+    itemCount: 1,
+    items: [
+      {
+        id: 'demo-item',
+        productId: 'demo-pos-product',
+        productName: 'Gula Pasir',
+        sku: 'GULA-1',
+        unit: 'kg',
+        qtyMilli: 2000,
+        unitPrice: 15000,
+        lineSubtotal: 30000,
+        discountShare: 5000,
+        lineTotal: 25000,
+        returnedQtyMilli: 0,
+        refundedAmount: 0,
+      },
+    ],
+    returns: [],
+  },
+};
+
 const sampleMovement = {
   id: 'demo-movement',
   type: 'adjustment_in' as const,
@@ -161,6 +249,8 @@ function DevUiContent() {
   const { stats } = useDatabase();
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [selectValue, setSelectValue] = useState<string | null>('retail');
+  const [paymentMethod, setPaymentMethod] = useState<'cash' | 'qris' | 'transfer' | null>('cash');
+  const [cashText, setCashText] = useState('50000');
   const scheme = useColorScheme();
   const dark = scheme === 'dark';
 
@@ -360,6 +450,39 @@ function DevUiContent() {
           />
           <View className="rounded-lg border border-border p-4">
             <PinKeypad onSubmit={() => undefined} onForgot={() => undefined} />
+          </View>
+        </Section>
+
+        <Section title="M2 POS">
+          <View className="flex-row gap-3">
+            <View className="flex-1">
+              <PosProductCard product={samplePosProduct} onPress={() => undefined} />
+            </View>
+            <View className="flex-1" />
+          </View>
+          <CartLine
+            line={sampleCartLine}
+            onQtyChange={() => undefined}
+            onRemove={() => undefined}
+          />
+          <View className="overflow-hidden rounded-md border border-border">
+            <CartSummaryBar
+              itemCount={2}
+              total={45000}
+              onOpenCart={() => undefined}
+              onCheckout={() => undefined}
+            />
+          </View>
+          <PaymentMethodCard value={paymentMethod} onChange={setPaymentMethod} />
+          <CashKeypad value={cashText} onChange={setCashText} total={45000} />
+          <View className="overflow-hidden rounded-md border border-border">
+            <TransactionRow transaction={sampleTransactionRow} onPress={() => undefined} />
+          </View>
+        </Section>
+
+        <Section title="Struk">
+          <View className="overflow-hidden rounded-lg border border-receipt-border">
+            <ReceiptTemplate kind="sale" data={sampleReceipt} />
           </View>
         </Section>
 

@@ -1,0 +1,14 @@
+appId: com.ravika.pos
+---
+- runFlow: m2-setup.yaml
+- tapOn: "Kopi Bubuk"
+- tapOn:
+    id: "pos.cart.checkout"
+- tapOn:
+    id: "pos.payment.qris"
+- assertVisible: "Konfirmasi pembayaran sudah diterima."
+- tapOn:
+    id: "pos.payment.confirm"
+- assertVisible: "Struk"
+- assertVisible: "QRIS"
+- assertVisible: "Rp20.000"

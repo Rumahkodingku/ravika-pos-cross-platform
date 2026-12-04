@@ -34,6 +34,11 @@ export function RootNavigator() {
       ) : (
         <Stack screenOptions={{ headerShown: false }}>
           <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="transaksi" />
+          <Stack.Screen name="transaksi/[id]" />
+          <Stack.Screen name="transaksi/[id]/retur" />
+          <Stack.Screen name="kasir/struk/[id]" />
+          <Stack.Screen name="retur/[id]/struk" />
           <Stack.Screen name="produk/baru" options={{ presentation: 'modal' }} />
           <Stack.Screen name="produk/[id]" options={{ presentation: 'modal' }} />
           <Stack.Screen name="produk/kategori" options={{ presentation: 'modal' }} />

@@ -1,4 +1,4 @@
-import { format, isValid, parse } from 'date-fns';
+import { format, isValid, parse, subDays } from 'date-fns';
 import { id } from 'date-fns/locale';
 
 import type { Clock } from './clock';
@@ -8,6 +8,14 @@ export type BusinessDate = string & { readonly [businessDateBrand]: true };
 
 export function nowBusinessDate(clock: Clock): BusinessDate {
   return format(clock.now(), 'yyyy-MM-dd') as BusinessDate;
+}
+
+export function businessDateDaysAgo(clock: Clock, days: number): BusinessDate {
+  return format(subDays(clock.now(), days), 'yyyy-MM-dd') as BusinessDate;
+}
+
+export function dateKeyFromBusinessDate(date: BusinessDate): string {
+  return date.replaceAll('-', '');
 }
 
 export function formatDateID(iso: string): string {

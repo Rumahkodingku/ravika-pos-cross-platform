@@ -603,7 +603,8 @@ Aturan di bagian ini berlaku untuk seluruh modul.
 | Mutasi Stok          | Riwayat mutasi produk            | `/produk/[id]/mutasi`                    |
 | Laporan              | Hub laporan                      | `/laporan`                               |
 | Ringkasan            | Laporan ringkasan periode        | `/laporan/ringkasan`                     |
-| Riwayat Transaksi    | Daftar transaksi                 | `/laporan/transaksi`                     |
+| Riwayat Transaksi    | Daftar transaksi (M2)            | `/transaksi`                             |
+| Riwayat Transaksi    | Laporan transaksi (M3)           | `/laporan/transaksi`                     |
 | Penjualan Produk     | Laporan per produk               | `/laporan/produk`                        |
 | Laporan Stok         | Posisi dan nilai stok            | `/laporan/stok`                          |
 | Laporan Pengeluaran  | Rekap pengeluaran                | `/laporan/pengeluaran`                   |
@@ -880,6 +881,8 @@ Catatan PROD-015: jika produk dihapus dan hanya memiliki mutasi `initial`, semua
 | RET-015 | Refund item terakhir WAJIB menghabiskan sisa nilai refundable secara tepat agar tidak ada selisih pembulatan.                  | P0        |
 | RET-016 | Retur TIDAK BOLEH dilakukan pada transaksi yang sudah `fully_returned`.                                                        | P0        |
 | RET-017 | Struk retur WAJIB memuat nama usaha, nomor retur, nomor transaksi asal, tanggal, item, qty, refund, metode refund, dan footer. | P0        |
+
+**Catatan implementasi M2:** alasan retur disimpan di `returns.reason`; `returns.note` selalu `null`. Baris item struk penjualan menampilkan qty × harga satuan sebelum diskon. Diskon transaksi tampil sebagai satu baris agregat. Porsi diskon per item tetap disimpan di `transaction_items.discount_share` dan terlihat di detail transaksi.
 
 **Algoritma Refund**
 
