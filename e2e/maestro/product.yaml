@@ -27,7 +27,11 @@ appId: com.ravika.pos
 - tapOn:
     id: "product.form.sell-price"
 - inputText: "15000"
-- hideKeyboard
+- back
+- swipe:
+    start: 50%, 45%
+    end: 50%, 15%
+    duration: 400
 - scrollUntilVisible:
     element:
       id: "product.form.stock-initial"
@@ -35,12 +39,16 @@ appId: com.ravika.pos
 - tapOn:
     id: "product.form.stock-initial"
 - inputText: "10"
-- hideKeyboard
+- back
 - tapOn:
     id: "product.form.save"
 - assertVisible: "Gula Pasir"
 - assertVisible: "Rp15.000"
 - tapOn: "Gula Pasir"
+- swipe:
+    start: 50%, 45%
+    end: 50%, 15%
+    duration: 400
 - scrollUntilVisible:
     element: "Sesuaikan stok"
     direction: DOWN
@@ -48,7 +56,7 @@ appId: com.ravika.pos
 - tapOn:
     id: "stock.adjust.qty"
 - inputText: "5"
-- hideKeyboard
+- back
 - tapOn:
     id: "stock.adjust.save"
 - assertVisible: "Ubah Produk"

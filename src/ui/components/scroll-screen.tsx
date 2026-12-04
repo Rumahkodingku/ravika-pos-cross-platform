@@ -21,6 +21,7 @@ export function ScrollScreen({ children, header, footer, contentClassName }: Scr
       >
         <ScrollView
           keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="on-drag"
           contentContainerClassName={cn('gap-4 p-4 pb-8', contentClassName)}
         >
           {children}

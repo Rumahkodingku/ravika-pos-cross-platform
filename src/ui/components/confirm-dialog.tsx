@@ -51,6 +51,7 @@ export function ConfirmDialog({
                 Ketik <Text className="font-semibold text-foreground">{requireText}</Text> untuk konfirmasi.
               </Text>
               <TextInput
+                testID="confirm.require-text"
                 accessibilityLabel={`Ketik ${requireText}`}
                 value={text}
                 onChangeText={setText}
@@ -64,6 +65,7 @@ export function ConfirmDialog({
           ) : null}
           <View className="mt-5 flex-row justify-end gap-2">
             <Pressable
+              testID="confirm.cancel"
               accessibilityRole="button"
               onPress={() => {
                 setText('');
@@ -74,6 +76,7 @@ export function ConfirmDialog({
               <Text className="text-body font-semibold text-foreground-secondary">{cancelLabel}</Text>
             </Pressable>
             <Pressable
+              testID="confirm.confirm"
               accessibilityRole="button"
               accessibilityState={{ disabled: !canConfirm }}
               disabled={!canConfirm}
