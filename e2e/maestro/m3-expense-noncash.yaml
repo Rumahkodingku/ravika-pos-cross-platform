@@ -1,0 +1,18 @@
+appId: com.ravika.pos
+---
+- runFlow: m2-setup.yaml
+- tapOn: "Beranda"
+- tapOn:
+    id: "dashboard.quick.expense"
+- tapOn:
+    id: "expense.list.add"
+- tapOn:
+    id: "expense.form.amount"
+- inputText: "15000"
+- tapOn:
+    id: "expense.form.method.non_cash"
+- hideKeyboard
+- tapOn:
+    id: "expense.form.save"
+- assertVisible: "Non-tunai"
+- assertVisible: "Rp15.000"

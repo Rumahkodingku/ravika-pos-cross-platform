@@ -43,6 +43,21 @@ export function RootNavigator() {
           <Stack.Screen name="produk/[id]" options={{ presentation: 'modal' }} />
           <Stack.Screen name="produk/kategori" options={{ presentation: 'modal' }} />
           <Stack.Screen name="produk/[id]/stok" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="pengeluaran" />
+          <Stack.Screen name="pengeluaran/baru" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="pengeluaran/[id]" options={{ presentation: 'modal' }} />
+          <Stack.Screen
+            name="pengaturan/kategori-pengeluaran"
+            options={{ presentation: 'modal' }}
+          />
+          <Stack.Screen name="tutup-buku" />
+          <Stack.Screen name="tutup-buku/riwayat" />
+          <Stack.Screen name="tutup-buku/ringkasan/[date]" />
+          <Stack.Screen name="laporan/ringkasan" />
+          <Stack.Screen name="laporan/transaksi" />
+          <Stack.Screen name="laporan/produk" />
+          <Stack.Screen name="laporan/stok" />
+          <Stack.Screen name="laporan/pengeluaran" />
           <Stack.Screen name="dev/ui" options={{ presentation: 'modal' }} />
         </Stack>
       )}

@@ -69,6 +69,8 @@ function useProductInvalidation() {
     stock: () => {
       void queryClient.invalidateQueries({ queryKey: queryKeys.stock.summary });
       void queryClient.invalidateQueries({ queryKey: queryKeys.stock.critical() });
+      void queryClient.invalidateQueries({ queryKey: ['dashboard'] });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.reports.all });
     },
   };
 }

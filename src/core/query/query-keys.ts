@@ -1,4 +1,9 @@
 import type { ProductFilters } from '@/features/catalog/types';
+import type { DateRange } from '@/core/domain/date-range';
+import type {
+  ExpenseListFilters,
+} from '@/features/finance/types';
+import type { ReportTransactionFilters } from '@/features/reports/types';
 import type {
   PosProductFilters,
   TransactionFilters,
@@ -39,5 +44,26 @@ export const queryKeys = {
   settings: {
     profile: ['settings', 'profile'] as const,
     app: ['settings', 'app'] as const,
+  },
+  dashboard: (date: string) => ['dashboard', date] as const,
+  expenses: {
+    all: ['expenses'] as const,
+    list: (filters: ExpenseListFilters) => ['expenses', 'list', filters] as const,
+    detail: (id: string) => ['expenses', 'detail', id] as const,
+    categories: ['expenses', 'categories'] as const,
+  },
+  dailyClose: {
+    detail: (date: string) => ['daily-close', 'detail', date] as const,
+    history: ['daily-close', 'history'] as const,
+    recap: (date: string) => ['daily-close', 'recap', date] as const,
+  },
+  reports: {
+    all: ['reports'] as const,
+    summary: (range: DateRange) => ['reports', 'summary', range] as const,
+    transactions: (filters: ReportTransactionFilters) =>
+      ['reports', 'transactions', filters] as const,
+    products: (range: DateRange) => ['reports', 'products', range] as const,
+    stock: (date: string) => ['reports', 'stock', date] as const,
+    expenses: (range: DateRange) => ['reports', 'expenses', range] as const,
   },
 } as const;

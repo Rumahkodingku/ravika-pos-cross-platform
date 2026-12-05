@@ -1,5 +1,4 @@
 export { FatalErrorScreen } from './screens/fatal-error-screen';
-export { HomeScreen } from './screens/home-screen';
 export { LoadingScreen } from './screens/loading-screen';
 export { OnboardingScreen } from './screens/onboarding-screen';
 export { PinLockScreen } from './screens/pin-lock-screen';

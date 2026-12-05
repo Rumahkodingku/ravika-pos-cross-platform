@@ -674,7 +674,7 @@ Route adalah referensi implementasi. Nama file final boleh berbeda selama peta l
 
 | ID       | Requirement                                                                                                                | Prioritas |
 | -------- | -------------------------------------------------------------------------------------------------------------------------- | --------- |
-| DASH-001 | Beranda WAJIB menampilkan ringkasan hari ini: omzet bersih, jumlah transaksi, laba kotor, pengeluaran, dan kas seharusnya. | P0        |
+| DASH-001 | Beranda WAJIB menampilkan ringkasan hari ini: penjualan neto, jumlah transaksi, laba kotor, pengeluaran, dan kas seharusnya. | P0        |
 | DASH-002 | Beranda WAJIB menampilkan maksimal 5 produk aktif dengan stok kritis.                                                      | P0        |
 | DASH-003 | Beranda WAJIB menampilkan maksimal 3 produk terlaris hari ini berdasarkan qty terjual.                                     | P0        |
 | DASH-004 | Beranda WAJIB memiliki aksi cepat: Kasir, Tambah Produk, Pengeluaran, Tutup Buku.                                          | P0        |
@@ -685,7 +685,7 @@ Route adalah referensi implementasi. Nama file final boleh berbeda selama peta l
 
 **Aturan Dashboard**
 
-1. Omzet bersih hari ini = penjualan hari ini setelah diskon dikurangi retur hari ini.
+1. Penjualan neto hari ini = penjualan hari ini setelah diskon dikurangi retur hari ini. Label card Beranda memakai “Penjualan neto”; istilah “Omzet bersih” hanya dipakai di laporan.
 2. Laba kotor hari ini = penjualan neto hari ini dikurangi HPP neto hari ini.
 3. Pengeluaran hari ini mencakup tunai dan non-tunai.
 4. Kas seharusnya memakai rumus BR-023 dan kas awal BR-024.
@@ -919,7 +919,7 @@ Untuk setiap item transaksi:
 | EXP-007 | Nominal WAJIB > 0.                                                                                                                                                           | P0        |
 | EXP-008 | Tanggal TIDAK BOLEH di masa depan.                                                                                                                                           | P0        |
 | EXP-009 | Kategori bawaan: Pembelian stok, Operasional, Prive, Lainnya.                                                                                                                | P0        |
-| EXP-010 | Pemilik WAJIB bisa menambah kategori pengeluaran.                                                                                                                            | P0        |
+| EXP-010 | Pemilik WAJIB bisa menambah kategori pengeluaran. Empat kategori default TIDAK BOLEH dihapus dan BOLEH diubah namanya.                                                     | P0        |
 | EXP-011 | Kategori pengeluaran yang masih dipakai — termasuk oleh pengeluaran yang sudah dihapus — TIDAK BOLEH dihapus.                                                                | P0        |
 | EXP-012 | Pengeluaran tunai WAJIB mengurangi kas seharusnya.                                                                                                                           | P0        |
 | EXP-013 | Pengeluaran non-tunai TIDAK BOLEH mengurangi kas tunai.                                                                                                                      | P0        |
@@ -952,7 +952,7 @@ Untuk setiap item transaksi:
 | CLOSE-008 | Selisih WAJIB dihitung sebagai kas fisik - kas seharusnya.                                                                                                                                                          | P0        |
 | CLOSE-009 | Snapshot WAJIB menyimpan seluruh komponen, selisih, catatan, dan waktu tutup.                                                                                                                                       | P0        |
 | CLOSE-010 | Tutup ulang pada tanggal yang sama WAJIB meminta konfirmasi dan menimpa snapshot aktif.                                                                                                                             | P0        |
-| CLOSE-011 | Jika ada transaksi atau retur yang dibuat setelah `closed_at`, atau pengeluaran yang dibuat/diubah/dihapus setelah `closed_at` pada tanggal tersebut, snapshot WAJIB ditandai usang.                                | P0        |
+| CLOSE-011 | Jika ada transaksi atau retur yang dibuat setelah `closed_at`, atau pengeluaran yang dibuat/diubah/dihapus setelah `closed_at` pada tanggal tersebut, snapshot WAJIB ditandai usang. Status usang dihitung per tanggal dari timestamp mutasi, bukan dari `last_write_at` global. | P0        |
 | CLOSE-012 | Riwayat tutup buku WAJIB menampilkan tanggal, kas seharusnya, kas fisik, selisih, dan status.                                                                                                                       | P0        |
 | CLOSE-013 | Rekap tutup buku WAJIB bisa dibagikan sebagai PNG dan teks.                                                                                                                                                         | P0        |
 | CLOSE-014 | Tutup buku TIDAK BOLEH mengunci transaksi atau mengubah data transaksi.                                                                                                                                             | P0        |
@@ -995,7 +995,7 @@ selisih        = kas_fisik - kas_seharusnya
 | RPT-004 | Laporan Penjualan Produk WAJIB menampilkan qty terjual, qty retur, qty neto, penjualan neto, HPP, dan laba kotor per produk.                                                                                                                                                             | P0        |
 | RPT-005 | Laporan Stok WAJIB menampilkan posisi stok pada akhir tanggal terpilih untuk semua produk yang sudah ada pada tanggal tersebut dan dilacak, termasuk produk nonaktif, beserta stok minimum, status kritis, harga modal, dan nilai stok. Status kritis hanya ditandai untuk produk aktif. | P0        |
 | RPT-006 | Laporan Pengeluaran WAJIB menampilkan total dan rincian per kategori serta metode. Pengeluaran yang sudah dihapus TIDAK BOLEH dihitung.                                                                                                                                                  | P0        |
-| RPT-007 | Semua laporan WAJIB memiliki filter: hari ini, 7 hari terakhir, bulan ini, dan rentang kustom.                                                                                                                                                                                           | P0        |
+| RPT-007 | Semua laporan WAJIB memiliki filter: hari ini, 7 hari terakhir, bulan ini, dan rentang kustom. Laporan stok memakai satu tanggal posisi, bukan rentang agregat: hari ini, 7 hari lalu, awal bulan, atau tanggal kustom.                                                                      | P0        |
 | RPT-008 | Rentang tanggal bersifat inklusif dan memakai tanggal lokal.                                                                                                                                                                                                                             | P0        |
 | RPT-009 | Laporan WAJIB menampilkan peringatan HPP tidak lengkap jika ada item terjual dengan harga modal 0.                                                                                                                                                                                       | P0        |
 | RPT-010 | Laporan produk WAJIB mengurangi qty dan nilai retur pada tanggal retur, bukan tanggal transaksi asal.                                                                                                                                                                                    | P0        |

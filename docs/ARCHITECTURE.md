@@ -1001,6 +1001,7 @@ Gunakan `db.query` untuk load relasi sederhana. Gunakan `db.select` untuk proyek
 | `expense_categories` | `name` unik `COLLATE NOCASE`        | Cegah kategori duplikat  |
 | `transactions`       | `number` unik                       | Cari nomor               |
 | `transactions`       | `(business_date, created_at)`       | Riwayat dan laporan      |
+| `transactions`       | `(business_date, payment_method)`   | Tutup buku dan arus kas |
 | `transactions`       | `payment_method`                    | Rekap kas                |
 | `transactions`       | `status`                            | Filter retur             |
 | `transaction_items`  | `transaction_id`                    | Detail transaksi         |
@@ -1013,8 +1014,12 @@ Gunakan `db.query` untuk load relasi sederhana. Gunakan `db.select` untuk proyek
 | `return_items`       | `product_id`                        | Laporan produk           |
 | `stock_movements`    | `(product_id, created_at)`          | Mutasi produk            |
 | `stock_movements`    | `(business_date, type)`             | Laporan stok per tanggal |
+| `stock_movements`    | `(business_date, product_id)`       | Delta stok setelah tanggal |
 | `expenses`           | `(business_date, category_id)`      | Laporan pengeluaran      |
 | `expenses`           | `payment_method`                    | Kas                      |
+| `expenses`           | `(business_date, deleted_at)`       | Daftar dan agregat pengeluaran |
+| `expenses`           | `(business_date, payment_method, deleted_at)` | Kas tunai/non-tunai |
+| `products`           | `created_at`                        | Stok historis            |
 | `daily_closes`       | `business_date` unik                | Satu snapshot per hari   |
 
 Index parsial dan case-insensitive yang tidak bisa dimodelkan Drizzle ditambahkan lewat custom migration:
@@ -1232,6 +1237,8 @@ Aturan read model:
 7. Jangan memanggil read model di dalam render loop.
 8. Ukur dengan `EXPLAIN QUERY PLAN` jika query baru.
 9. Untuk laporan > 2 detik, pecah query atau tambah index.
+
+M3 memakai tiga read model: `reports.ts` (summary/transaksi/produk/pengeluaran), `stock.ts` (stok per tanggal), dan `dashboard.ts` (ringkasan Beranda). Migration `0004_m3_finance_indexes.sql` menaikkan schema version menjadi 5 dan hanya menambah index. Dashboard boleh bergantung pada `system` untuk profil/bootstrap/checklist read-only; `finance` boleh bergantung pada `system` untuk profil rekap tutup buku.
 
 ### 8.12 Query Performance Rules
 
@@ -1526,19 +1533,27 @@ export const queryKeys = {
   },
 
   stock: {
+    product: (id: string) => ['stock', 'product', id] as const,
     summary: ['stock', 'summary'] as const,
     critical: (limit = 5) => ['stock', 'critical', limit] as const,
     movements: (productId: string) => ['stock', 'movements', productId] as const,
-    report: (date: BusinessDate) => ['stock', 'report', date] as const,
   },
 
   expenses: {
-    list: (filters: ExpenseFilters) => ['expenses', 'list', filters] as const,
+    all: ['expenses'] as const,
+    list: (filters: ExpenseListFilters) => ['expenses', 'list', filters] as const,
+    detail: (id: string) => ['expenses', 'detail', id] as const,
+    categories: ['expenses', 'categories'] as const,
   },
 
-  dailyClose: (date: BusinessDate) => ['daily-close', date] as const,
+  dailyClose: {
+    detail: (date: BusinessDate) => ['daily-close', 'detail', date] as const,
+    history: ['daily-close', 'history'] as const,
+    recap: (date: BusinessDate) => ['daily-close', 'recap', date] as const,
+  },
 
   reports: {
+    all: ['reports'] as const,
     summary: (range: DateRange) => ['reports', 'summary', range] as const,
     products: (range: DateRange) => ['reports', 'products', range] as const,
     stock: (date: BusinessDate) => ['reports', 'stock', date] as const,
@@ -1571,14 +1586,15 @@ Aturan:
 | Produk diubah          | `products.detail`, `products.list`, `pos.products`, `categories`, `reports.stock`, `dashboard`                                                       |
 | Produk dinonaktifkan   | `products.all`, `pos.products`, `pos.categories`, `dashboard`, `reports.stock`                                                                       |
 | Kategori dibuat/diubah | `categories.all`, `pos.products`, `pos.categories`, `products.all`                                                                                   |
+| Kategori pengeluaran dibuat/diubah/dihapus | `expenses.categories`, `expenses.all`, `reports.all`, `dashboard`                                                                         |
 | Kategori dihapus       | `categories.all`, `pos.products`, `pos.categories`, `products.all`                                                                                   |
-| Checkout               | `products.all`, `pos.products`, `stock.summary`, `stock.critical`, `stock.product`, `stock.movements`, `transactions.all`                             |
-| Retur                  | `transactions.detail`, `transactions.all`, `returns.byTransaction`, `returns.detail`, `products.all`, `pos.products`, `stock.summary`, `stock.critical`, `stock.product`, `stock.movements` |
-| Penyesuaian stok       | `products.detail`, `products.list`, `pos.products`, `stock.movements`, `stock.report`, `dashboard`, `reports.stock`                                  |
-| Pengeluaran dibuat     | `expenses.list`, `dashboard`, `reports.expenses`, `reports.summary`, `dailyClose(date)`                                                              |
-| Pengeluaran diubah     | `expenses.list`, `dashboard`, `reports.expenses`, `reports.summary`, `dailyClose(date)`                                                              |
-| Pengeluaran dihapus    | `expenses.list`, `dashboard`, `reports.expenses`, `reports.summary`, `dailyClose(date)`                                                              |
-| Tutup buku disimpan    | `dailyClose(date)`, `dashboard`                                                                                                                      |
+| Checkout               | `products.all`, `pos.products`, `stock.summary`, `stock.critical`, `stock.product`, `stock.movements`, `transactions.all`, `dashboard`, `reports.all`, `daily-close` |
+| Retur                  | `transactions.detail`, `transactions.all`, `returns.byTransaction`, `returns.detail`, `products.all`, `pos.products`, `stock.summary`, `stock.critical`, `stock.product`, `stock.movements`, `dashboard`, `reports.all`, `daily-close` |
+| Penyesuaian stok       | `products.detail`, `products.list`, `pos.products`, `stock.movements`, `dashboard`, `reports.stock`                                  |
+| Pengeluaran dibuat     | `expenses.all`, `expenses.categories`, `daily-close`, `dashboard`, `reports.all`                                                                      |
+| Pengeluaran diubah     | `expenses.all`, `expenses.categories`, `daily-close`, `dashboard`, `reports.all`                                                                      |
+| Pengeluaran dihapus    | `expenses.all`, `expenses.categories`, `daily-close`, `dashboard`, `reports.all`                                                                      |
+| Tutup buku disimpan    | `daily-close`, `dashboard`, `reports.all`                                                                                                            |
 | Profil usaha diubah    | `settings.profile`, `receipts.profile`                                                                                                               |
 | PIN diubah             | `settings.app`                                                                                                                                       |
 | Backup manual selesai  | `settings.backup`                                                                                                                                    |
@@ -1966,6 +1982,7 @@ Aturan:
 | `/pengeluaran/[id]`                | Edit pengeluaran     | `finance`   |
 | `/tutup-buku`                      | Tutup buku           | `finance`   |
 | `/tutup-buku/riwayat`              | Riwayat tutup buku   | `finance`   |
+| `/tutup-buku/ringkasan/[date]`     | Rekap tutup buku     | `finance`   |
 | `/pengaturan`                      | Pengaturan           | `system`    |
 | `/pengaturan/profil`               | Profil usaha         | `system`    |
 | `/pengaturan/pin`                  | PIN                  | `system`    |
@@ -2188,8 +2205,14 @@ export type ErrorCode =
   | 'RETURN_ALREADY_COMPLETE'
   | 'RETURN_REFUND_EXCEEDED'
   | 'EXPENSE_INVALID_DATE'
+  | 'EXPENSE_NOT_FOUND'
+  | 'EXPENSE_DATE_LOCKED'
+  | 'EXPENSE_CATEGORY_NOT_FOUND'
+  | 'EXPENSE_CATEGORY_DUPLICATE'
+  | 'EXPENSE_CATEGORY_DEFAULT'
   | 'CLOSE_DATE_INVALID'
   | 'CLOSE_NOT_FOUND'
+  | 'CLOSE_EXPECTED_NEGATIVE'
   | 'AUTH_PIN_INVALID'
   | 'AUTH_PIN_LOCKED'
   | 'BACKUP_INVALID'
@@ -2261,7 +2284,14 @@ Service WAJIB mengembalikan `Result` untuk kegagalan bisnis yang normal. Jangan 
 | `RETURN_ALREADY_COMPLETE` | Transaksi sudah diretur penuh.                 | Retur                      |
 | `RETURN_REFUND_EXCEEDED`  | Refund melebihi nilai item.                    | Retur                      |
 | `EXPENSE_INVALID_DATE`    | Tanggal pengeluaran tidak valid.               | Expense                    |
+| `EXPENSE_NOT_FOUND`       | Pengeluaran tidak ditemukan.                    | Detail/ubah/hapus expense  |
+| `EXPENSE_DATE_LOCKED`     | Tanggal sudah tercakup tutup buku.              | Ubah tanggal expense       |
+| `EXPENSE_CATEGORY_NOT_FOUND` | Kategori pengeluaran tidak ditemukan.        | Expense                    |
+| `EXPENSE_CATEGORY_DUPLICATE` | Nama kategori sudah dipakai.                 | Kategori pengeluaran       |
+| `EXPENSE_CATEGORY_DEFAULT` | Kategori default tidak bisa dihapus.           | Hapus kategori             |
 | `CLOSE_DATE_INVALID`      | Tanggal tutup buku tidak valid.                | Close                      |
+| `CLOSE_NOT_FOUND`         | Tutup buku tidak ditemukan.                    | Rekap                      |
+| `CLOSE_EXPECTED_NEGATIVE` | Kas seharusnya negatif. Periksa kas awal.      | Close                      |
 | `AUTH_PIN_INVALID`        | PIN salah.                                     | PIN                        |
 | `AUTH_PIN_LOCKED`         | Terlalu banyak percobaan. Coba lagi nanti.     | PIN                        |
 | `BACKUP_INVALID`          | File backup tidak valid.                       | Restore                    |
@@ -3545,7 +3575,7 @@ const productsKey = queryKeys.products.list({
 
 ### 26.8 Error Code List
 
-`VALIDATION_FAILED`, `PRODUCT_NOT_FOUND`, `PRODUCT_INACTIVE`, `SKU_DUPLICATE`, `CATEGORY_IN_USE`, `EXPENSE_CATEGORY_IN_USE`, `PRODUCT_IN_USE`, `CART_EMPTY`, `DISCOUNT_EXCEEDED`, `CASH_INSUFFICIENT`, `RETURN_QTY_EXCEEDED`, `RETURN_ALREADY_COMPLETE`, `RETURN_REFUND_EXCEEDED`, `EXPENSE_INVALID_DATE`, `CLOSE_DATE_INVALID`, `CLOSE_NOT_FOUND`, `AUTH_PIN_INVALID`, `AUTH_PIN_LOCKED`, `BACKUP_INVALID`, `BACKUP_TOO_LARGE`, `BACKUP_SCHEMA_NEWER`, `BACKUP_INTEGRITY_FAILED`, `RESTORE_FAILED`, `DB_INIT_FAILED`, `DB_WRITE_FAILED`, `UNKNOWN`.
+`VALIDATION_FAILED`, `PRODUCT_NOT_FOUND`, `PRODUCT_INACTIVE`, `SKU_DUPLICATE`, `CATEGORY_IN_USE`, `EXPENSE_CATEGORY_IN_USE`, `PRODUCT_IN_USE`, `CART_EMPTY`, `DISCOUNT_EXCEEDED`, `CASH_INSUFFICIENT`, `RETURN_QTY_EXCEEDED`, `RETURN_ALREADY_COMPLETE`, `RETURN_REFUND_EXCEEDED`, `EXPENSE_INVALID_DATE`, `EXPENSE_NOT_FOUND`, `EXPENSE_DATE_LOCKED`, `EXPENSE_CATEGORY_NOT_FOUND`, `EXPENSE_CATEGORY_DUPLICATE`, `EXPENSE_CATEGORY_DEFAULT`, `CLOSE_DATE_INVALID`, `CLOSE_NOT_FOUND`, `CLOSE_EXPECTED_NEGATIVE`, `AUTH_PIN_INVALID`, `AUTH_PIN_LOCKED`, `BACKUP_INVALID`, `BACKUP_TOO_LARGE`, `BACKUP_SCHEMA_NEWER`, `BACKUP_INTEGRITY_FAILED`, `RESTORE_FAILED`, `DB_INIT_FAILED`, `DB_WRITE_FAILED`, `UNKNOWN`.
 
 ### 26.9 Glossary
 

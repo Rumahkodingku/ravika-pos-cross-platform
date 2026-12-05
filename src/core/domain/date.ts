@@ -6,6 +6,10 @@ import type { Clock } from './clock';
 declare const businessDateBrand: unique symbol;
 export type BusinessDate = string & { readonly [businessDateBrand]: true };
 
+export function asBusinessDate(value: string): BusinessDate {
+  return value as BusinessDate;
+}
+
 export function nowBusinessDate(clock: Clock): BusinessDate {
   return format(clock.now(), 'yyyy-MM-dd') as BusinessDate;
 }
@@ -24,6 +28,14 @@ export function formatDateID(iso: string): string {
 
 export function formatDateTimeID(iso: string): string {
   return format(new Date(iso), 'dd MMM yyyy, HH:mm', { locale: id });
+}
+
+export function formatBusinessDateID(date: string): string {
+  return format(parse(date, 'yyyy-MM-dd', new Date()), 'dd MMM yyyy', { locale: id });
+}
+
+export function formatBusinessDateLongID(date: string): string {
+  return format(parse(date, 'yyyy-MM-dd', new Date()), 'EEEE, dd MMMM yyyy', { locale: id });
 }
 
 export function isValidBusinessDate(value: string): boolean {

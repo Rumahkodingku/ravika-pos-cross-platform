@@ -30,6 +30,7 @@ export const products = sqliteTable(
     index('products_name_idx').on(table.name),
     index('products_category_idx').on(table.categoryId),
     index('products_active_favorite_idx').on(table.isActive, table.isFavorite),
+    index('products_created_at_idx').on(table.createdAt),
     check('products_sell_price_nonnegative', sql`${table.sellPrice} >= 0`),
     check('products_cost_price_nonnegative', sql`${table.costPrice} >= 0`),
     check('products_min_stock_nonnegative', sql`${table.minStockMilli} >= 0`),

@@ -4,7 +4,7 @@ const config: ExpoConfig = {
   name: 'RAVIKA POS',
   slug: 'ravika-pos',
   scheme: 'ravikapos',
-  version: '0.3.0',
+  version: '0.4.0',
   orientation: 'portrait',
   userInterfaceStyle: 'automatic',
   platforms: ['android'],
@@ -12,7 +12,7 @@ const config: ExpoConfig = {
   backgroundColor: '#F7F9FC',
   android: {
     package: 'com.ravika.pos',
-    versionCode: 3,
+    versionCode: 4,
     allowBackup: false,
     permissions: [],
     blockedPermissions: [

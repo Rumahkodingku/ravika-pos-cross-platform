@@ -1,0 +1,15 @@
+appId: com.ravika.pos
+---
+- runFlow: m2-cash-sale.yaml
+- tapOn: "Laporan"
+- tapOn:
+    id: "report.hub.products"
+- assertVisible: "Gula Pasir"
+- assertVisible: "Neto 2"
+- tapOn: "Kembali"
+- tapOn:
+    id: "report.hub.stock"
+- assertVisible: "Gula Pasir"
+- assertVisible: "8 pcs"
+- tapOn:
+    id: "report.range.7d"

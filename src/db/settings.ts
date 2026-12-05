@@ -15,6 +15,7 @@ export type AppSettingKey =
   | 'pin_algo_version'
   | 'pin_failed_attempts'
   | 'pin_lock_until'
+  | 'last_closed_business_date'
   | 'last_write_at';
 
 export function getSetting<T>(db: Executor, key: AppSettingKey): T | null {

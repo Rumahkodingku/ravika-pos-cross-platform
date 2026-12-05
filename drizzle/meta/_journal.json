@@ -29,6 +29,13 @@
       "when": 1796286491813,
       "tag": "0003_m1_catalog_indexes",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1796435820275,
+      "tag": "0004_m3_finance_indexes",
+      "breakpoints": true
     }
   ]
 }

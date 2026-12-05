@@ -1,0 +1,34 @@
+appId: com.ravika.pos
+---
+- runFlow: m3-close.yaml
+- tapOn:
+    id: "close.receipt.close"
+- tapOn: "Kasir"
+- tapOn: "Gula Pasir"
+- tapOn: "Gula Pasir"
+- tapOn:
+    id: "pos.cart.checkout"
+- tapOn:
+    id: "pos.payment.cash"
+- tapOn:
+    id: "pos.cash.50000"
+- scrollUntilVisible:
+    element:
+      id: "pos.payment.confirm"
+    direction: DOWN
+- tapOn:
+    id: "pos.payment.confirm"
+- tapOn:
+    id: "receipt.close"
+- tapOn: "Beranda"
+- scrollUntilVisible:
+    element: "Perlu tutup ulang"
+    direction: DOWN
+- tapOn:
+    id: "dashboard.close.cta"
+- tapOn:
+    id: "close.save"
+- tapOn:
+    id: "confirm.confirm"
+- assertVisible: "Rekap Tutup Buku"
+- assertVisible: "Rp60.000"

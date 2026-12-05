@@ -1400,7 +1400,27 @@ Aturan:
 - “Lupa PIN?” sebagai link.
 - Cooldown 30 detik ditampilkan jelas.
 
-### 7.28 State Matrix
+### 7.28 M3 Finance Components
+
+| Komponen | Aturan |
+| --- | --- |
+| `DatePickerSheet` | Kalender internal, single/range, disable future, tombol Terapkan/Batal. Padding layar 16. |
+| `DateRangeChips` | Hari ini, 7 hari, Bulan ini, Custom. Custom membuka DatePickerSheet. |
+| `DashboardMetricCard` | Label caption muted, nilai amount-md tabular, ikon 18, padding 16, gap 8. |
+| `ExpenseRow` | Tanggal, kategori, catatan 1 baris, badge metode, nominal kanan. Min height 72. |
+| `CloseSummary` | Baris komponen kas, angka rata kanan, total bold, padding 16. |
+| `CloseRecapDocument` | Putih/hitam, padding 24, lebar PNG 720, tetap putih di dark mode. |
+| `HppWarning` | Card warning-soft, ikon 20, gap 12, padding 16. |
+| `ReportRow` | Label/value, nilai tabular kanan, divider 1px, total bold. |
+
+Aturan M3:
+
+- Layar laporan memakai padding 16 dan gap 12–16.
+- Filter dan kartu ringkasan tidak menempel pada list; beri padding 16 dan gap 12.
+- Tombol kas fisik dan simpan minimal 48; input kas fisik 56.
+- Jangan memakai margin negatif untuk merapatkan komponen.
+
+### 7.29 State Matrix
 
 | Komponen          | Default | Pressed | Focused | Disabled | Loading | Error | Selected |
 | ----------------- | ------- | ------- | ------- | -------- | ------- | ----- | -------- |
@@ -1415,6 +1435,10 @@ Aturan:
 | PaymentMethodCard | ya      | ya      | ya      | ya       | tidak   | tidak | ya       |
 | Tab               | ya      | ya      | ya      | tidak    | tidak   | tidak | ya       |
 | Badge             | ya      | tidak   | tidak   | tidak    | tidak   | tidak | tidak    |
+| DatePickerSheet   | ya      | ya      | ya      | ya       | tidak   | tidak | ya       |
+| DateRangeChips    | ya      | ya      | ya      | ya       | tidak   | tidak | ya       |
+| DashboardMetricCard | ya    | tidak   | tidak   | tidak    | tidak   | tidak | tidak    |
+| ExpenseRow        | ya      | ya      | tidak   | tidak    | tidak   | tidak | tidak    |
 | Toast             | ya      | tidak   | tidak   | tidak    | tidak   | ya    | tidak    |
 
 ---
@@ -2116,9 +2140,9 @@ Aturan:
 | Actions    | Button, IconButton, LinkButton                                                                                       |
 | Inputs     | Input, SearchInput, CurrencyInput, QuantityInput, Select, Checkbox, SwitchRow, FormField, FormSection, FormActions |
 | Display    | Card, ListItem, Badge, Chip, EmptyState, ErrorState, Skeleton                                                        |
-| Navigation | TabBar, SegmentedControl, DateRangeChips, Sheet, Dialog                                                              |
+| Navigation | TabBar, SegmentedControl, DateRangeChips, DatePickerSheet, Sheet, Dialog                                            |
 | Feedback   | Toast, LoadingOverlay, ConfirmDialog                                                                                 |
-| Domain     | ProductRow, CategoryRow, StockMovementRow, ChecklistCard, CartLine, CartSummaryBar, PaymentMethodCard, CashKeypad, StockBadge, CloseSummary, Receipt, PinKeypad |
+| Domain     | ProductRow, CategoryRow, StockMovementRow, ChecklistCard, CartLine, CartSummaryBar, PaymentMethodCard, CashKeypad, StockBadge, CloseSummary, CloseRecapDocument, ExpenseRow, ExpenseCategoryRow, DashboardMetricCard, QuickActions, CloseStatusCard, CriticalStockList, TopProductsList, HppWarning, Receipt, PinKeypad |
 | Dev        | TokenSwatch, ComponentSection, ThemeToggle                                                                           |
 
 ### 15.3 Token Reference

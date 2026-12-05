@@ -25,7 +25,9 @@ If docs conflict with config/scripts, trust config/scripts and flag the drift. D
 - Installed: SQLite, Drizzle, Zustand, TanStack Query, Zod, RHF, Jest, ESLint, EAS config.
 - Package manager is **npm** (`package-lock.json`, no `bun.lock`). Do not use bun/yarn/pnpm.
 - Target Node.js **22.13+**. `.nvmrc` is 22. `~/.local/bin/node` can shadow nvm; prepend the nvm bin path when Node 22 is required.
-- Current milestone: **M2 Done**. Next: **M3 Finance & Reports**. Device matrix fisik tetap di M5.
+- M3 Finance & Reports implemented on `main` after `feat/m3-finance-reports`: expense CRUD/categories/date lock, daily close snapshot/reclose/stale/recap share, 5 reports, dashboard, async read models, index migration.
+- M3 verification: 49 suite / 223 test, `npm run check`, `expo-doctor` 21/21, Android export. Maestro M3: 9 flows passed on emulator Android 16/API 36. Laporan 100k 1,6 dtk (manual `RUN_REPORT_PERF=1`). Release APK 0.4.0 (`versionCode` 4); dark mode and font scale 1.3 checked.
+- Current milestone: **M3 Done**. Next: **M4 Backup & Reliability**. Device matrix fisik tetap di M5.
 
 ## Commands
 
@@ -71,15 +73,20 @@ Expo Go only has bundled native modules. A new library with native code needs a 
 - Backup/restore is P0-critical. Do not defer or simplify it.
 - `Result` for expected business failures; exceptions for bugs. See `docs/ARCHITECTURE.md`.
 - M2 has no schema migration. `applySaleStock`/`applyReturnStock` are the only `sales → inventory` contract; they run inside the caller transaction.
+- M3 schema version is 5. `0004_m3_finance_indexes.sql` is index-only; no table/column changes.
+- Reports/dashboard read models are async `db.$client` in `src/db/read-models/*`; CRUD/close stay on Drizzle sync. Do not use sync Drizzle for heavy report aggregates.
+- Close stale is per `business_date` from transaction/return/expense timestamps after `closed_at`; never use global `last_write_at`.
+- Expense `business_date` is locked once either the old or new date has a close snapshot, but amount/category/method/note remain editable and make the close stale.
+- Expected cash negative returns `CLOSE_EXPECTED_NEGATIVE`; do not clamp to 0.
 - Cart lives in `src/stores/cart-store.ts` (Zustand, in-memory). Reset data must clear it; force close drops it.
 - Checkout and return are atomic. UI guards double submit with a ref plus disabled button; services do not add idempotency columns.
 - Receipts capture at width 720 via `react-native-view-shot`; text share uses `Share.share`. Never show cost on receipts.
 
 ## Scope guard
 
-- Implement P0 only, in `M0 → M6` order. Current = M2.
+- Implement P0 only, in `M0 → M6` order. Current = M3 Done.
 - Do not add P1/P2/P3 features, salon/F&B, printer, camera, cloud, QRIS gateway, multi-user, or multi-outlet during MVP.
-- P0 freeze starts after M2. Any scope change requires a docs update and approval.
+- P0 freeze started after M2 and M3 is complete. Any scope change requires a docs update and approval.
 - Drizzle stable `0.45.4` is installed and migrations pass locally. Runtime confirmation on device is part of the M0 gate; if it fails, use ADR-015 fallback and record the decision.
 - Do not add a dependency, color, font, or UI pattern without updating the relevant doc/ADR.
 

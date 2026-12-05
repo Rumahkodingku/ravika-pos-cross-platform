@@ -1,0 +1,24 @@
+appId: com.ravika.pos
+---
+- runFlow: m2-cash-sale.yaml
+- tapOn: "Beranda"
+- assertVisible: "Penjualan neto"
+- assertVisible:
+    id: "dashboard.metric.sales-net"
+- assertVisible:
+    id: "dashboard.metric.transactions"
+- assertVisible:
+    id: "dashboard.metric.gross-profit"
+- assertVisible:
+    id: "dashboard.metric.expenses"
+- assertVisible:
+    id: "dashboard.metric.expected-cash"
+- assertVisible:
+    id: "dashboard.quick.cashier"
+- assertVisible:
+    id: "dashboard.quick.add-product"
+- assertVisible:
+    id: "dashboard.quick.expense"
+- assertVisible:
+    id: "dashboard.quick.close"
+- assertVisible: "Belum tutup buku"

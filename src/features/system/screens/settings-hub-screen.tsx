@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Modal, Pressable, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { History, Info, KeyRound, RotateCcw, ShieldAlert, UserRound } from 'lucide-react-native';
+import { History, Info, KeyRound, RotateCcw, ShieldAlert, UserRound, Wallet } from 'lucide-react-native';
 import { useCSSVariable } from 'uniwind';
 
 import { AuthError } from '@/core/domain/errors';
@@ -38,6 +38,13 @@ export function SettingsHubScreen() {
           subtitle={profile.data?.name ?? 'Nama, jenis usaha, alamat'}
           leading={<UserRound size={24} strokeWidth={2} color={muted} />}
           onPress={() => router.push('/pengaturan/profil')}
+        />
+        <ListItem
+          testID="settings.expense-category.row"
+          title="Kategori Pengeluaran"
+          subtitle="Kelola kategori default dan custom"
+          leading={<Wallet size={24} strokeWidth={2} color={muted} />}
+          onPress={() => router.push('/pengaturan/kategori-pengeluaran')}
         />
         <ListItem
           testID="settings.pin.row"

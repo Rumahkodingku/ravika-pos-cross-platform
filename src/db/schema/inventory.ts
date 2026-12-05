@@ -28,6 +28,10 @@ export const stockMovements = sqliteTable(
   (table) => [
     index('stock_movements_product_created_idx').on(table.productId, table.createdAt),
     index('stock_movements_date_type_idx').on(table.businessDate, table.type),
+    index('stock_movements_business_date_product_idx').on(
+      table.businessDate,
+      table.productId,
+    ),
     check(
       'stock_movements_balance',
       sql`${table.stockAfterMilli} = ${table.stockBeforeMilli} + ${table.qtyChangeMilli}`,

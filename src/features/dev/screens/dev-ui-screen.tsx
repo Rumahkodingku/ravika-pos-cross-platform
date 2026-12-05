@@ -3,14 +3,7 @@ import { useEffect, useState } from 'react';
 import Constants from 'expo-constants';
 import { Appearance, ScrollView, Text, useColorScheme, View } from 'react-native';
 import { Redirect } from 'expo-router';
-import {
-  Check,
-  CircleAlert,
-  Inbox,
-  Plus,
-  Search,
-  TriangleAlert,
-} from 'lucide-react-native';
+import { Check, CircleAlert, Inbox, Plus, Search, TriangleAlert } from 'lucide-react-native';
 
 import { useDatabase } from '@/providers/database-provider';
 import { cn } from '@/core/utils/cn';
@@ -34,6 +27,15 @@ import { SwitchRow } from '@/ui/components/switch-row';
 import { Chip } from '@/ui/components/chip';
 import { ConfirmDialog } from '@/ui/components/confirm-dialog';
 import { PinKeypad } from '@/features/system/components/pin-keypad';
+import { CloseStatusCard } from '@/features/dashboard/components/close-status-card';
+import { DashboardMetricCard } from '@/features/dashboard/components/dashboard-metric-card';
+import { ExpenseRow } from '@/features/finance/components/expense-row';
+import { CloseSummary } from '@/features/finance/components/close-summary';
+import { HppWarning } from '@/features/reports/components/hpp-warning';
+import { DatePickerSheet } from '@/ui/components/date-picker-sheet';
+import { DateRangeChips } from '@/ui/components/date-range-chips';
+import { ReportRow } from '@/ui/components/report-row';
+import type { DateRange, DateRangePreset } from '@/core/domain/date-range';
 import { ProductRow } from '@/features/catalog/components/product-row';
 import { StockMovementRow } from '@/features/inventory/components/stock-movement-row';
 import { CartLine } from '@/features/sales/components/cart-line';
@@ -44,7 +46,12 @@ import { PosProductCard } from '@/features/sales/components/pos-product-card';
 import { ReceiptTemplate } from '@/features/sales/components/receipt-template';
 import { TransactionRow } from '@/features/sales/components/transaction-row';
 import type { ProductListRow } from '@/features/catalog/types';
-import type { CartLine as CartLineData, PosProduct, SaleReceiptData, TransactionListRow } from '@/features/sales/types';
+import type {
+  CartLine as CartLineData,
+  PosProduct,
+  SaleReceiptData,
+  TransactionListRow,
+} from '@/features/sales/types';
 
 export function DevUiScreen() {
   const previewDevUi = Constants.expoConfig?.extra?.devUi === true;
@@ -233,6 +240,18 @@ const sampleReceipt: SaleReceiptData = {
   },
 };
 
+const sampleExpense = {
+  id: 'demo-expense',
+  businessDate: '2026-12-05',
+  categoryId: 'demo-category',
+  categoryName: 'Operasional',
+  amount: 25000,
+  paymentMethod: 'cash' as const,
+  note: 'Gas dan air minum',
+  createdAt: '2026-12-05T02:00:00.000Z',
+  updatedAt: '2026-12-05T02:00:00.000Z',
+};
+
 const sampleMovement = {
   id: 'demo-movement',
   type: 'adjustment_in' as const,
@@ -251,6 +270,9 @@ function DevUiContent() {
   const [selectValue, setSelectValue] = useState<string | null>('retail');
   const [paymentMethod, setPaymentMethod] = useState<'cash' | 'qris' | 'transfer' | null>('cash');
   const [cashText, setCashText] = useState('50000');
+  const [rangePreset, setRangePreset] = useState<DateRangePreset>('month');
+  const [range, setRange] = useState<DateRange>({ from: '2026-12-01', to: '2026-12-05' });
+  const [datePickerOpen, setDatePickerOpen] = useState(false);
   const scheme = useColorScheme();
   const dark = scheme === 'dark';
 
@@ -281,7 +303,9 @@ function DevUiContent() {
           >
             {dark ? 'Ganti ke Light' : 'Ganti ke Dark'}
           </Button>
-          <Text className="text-caption text-foreground-muted">Tema aktif: {scheme ?? 'system'}</Text>
+          <Text className="text-caption text-foreground-muted">
+            Tema aktif: {scheme ?? 'system'}
+          </Text>
         </Section>
 
         <Section title="Warna">
@@ -320,7 +344,9 @@ function DevUiContent() {
           <View className="flex-row flex-wrap gap-3">
             {radii.map(([name, className]) => (
               <View key={name} className="items-center gap-1">
-                <View className={cn('h-12 w-12 border border-border bg-surface-muted', className)} />
+                <View
+                  className={cn('h-12 w-12 border border-border bg-surface-muted', className)}
+                />
                 <Text className="text-caption text-foreground-muted">{name}</Text>
               </View>
             ))}
@@ -486,6 +512,57 @@ function DevUiContent() {
           </View>
         </Section>
 
+        <Section title="M3 Finance">
+          <DateRangeChips
+            preset={rangePreset}
+            range={range}
+            onChange={(preset, next) => {
+              setRangePreset(preset);
+              setRange(next);
+            }}
+          />
+          <Button variant="secondary" onPress={() => setDatePickerOpen(true)}>
+            Buka DatePickerSheet
+          </Button>
+          <DatePickerSheet
+            visible={datePickerOpen}
+            mode="single"
+            initialRange={{ from: '2026-12-05', to: '2026-12-05' }}
+            maxDate="2026-12-05"
+            onClose={() => setDatePickerOpen(false)}
+            onApply={(next) => {
+              setRangePreset('custom');
+              setRange(next);
+              setDatePickerOpen(false);
+            }}
+          />
+          <Card className="gap-0">
+            <ReportRow label="Omzet bersih" value="Rp1.250.000" />
+            <ReportRow label="Retur" value="-Rp50.000" tone="danger" />
+            <ReportRow label="Laba kotor" value="Rp450.000" strong tone="success" divider={false} />
+          </Card>
+          <View className="flex-row gap-3">
+            <DashboardMetricCard label="Penjualan neto" value="Rp750.000" />
+            <DashboardMetricCard label="Transaksi" value="24" />
+          </View>
+          <View className="overflow-hidden rounded-lg border border-border">
+            <ExpenseRow expense={sampleExpense} onPress={() => undefined} />
+          </View>
+          <CloseSummary
+            components={{
+              cashSales: 500000,
+              nonCashSales: 250000,
+              cashRefunds: 50000,
+              nonCashRefunds: 0,
+              cashExpenses: 100000,
+              nonCashExpenses: 20000,
+            }}
+            expectedCash={350000}
+          />
+          <HppWarning />
+          <CloseStatusCard status="closed" actualCash={350000} onPress={() => undefined} />
+        </Section>
+
         <Section title="Header">
           <View className="overflow-hidden rounded-lg border border-border">
             <Header
@@ -493,11 +570,7 @@ function DevUiContent() {
               showBack
               onBack={() => undefined}
               actions={
-                <IconButton
-                  icon={Search}
-                  accessibilityLabel="Cari"
-                  onPress={() => undefined}
-                />
+                <IconButton icon={Search} accessibilityLabel="Cari" onPress={() => undefined} />
               }
             />
           </View>

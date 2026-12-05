@@ -1,0 +1,24 @@
+appId: com.ravika.pos
+---
+- runFlow: m2-cash-sale.yaml
+- tapOn: "Beranda"
+- tapOn:
+    id: "dashboard.quick.close"
+- assertVisible: "Kas seharusnya"
+- assertVisible: "Rp30.000"
+- swipe:
+    start: 50%, 70%
+    end: 50%, 30%
+    duration: 400
+- tapOn:
+    id: "close.actual-cash"
+- inputText: "30000"
+- hideKeyboard
+- tapOn:
+    id: "close.save"
+- assertVisible: "Rekap Tutup Buku"
+- assertVisible: "Pas"
+- assertVisible:
+    id: "close.receipt.share.png"
+- assertVisible:
+    id: "close.receipt.share.text"

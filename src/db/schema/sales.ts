@@ -29,6 +29,10 @@ export const transactions = sqliteTable(
   (table) => [
     uniqueIndex('transactions_number_unique').on(table.number),
     index('transactions_date_created_idx').on(table.businessDate, table.createdAt),
+    index('transactions_business_date_payment_idx').on(
+      table.businessDate,
+      table.paymentMethod,
+    ),
     index('transactions_payment_method_idx').on(table.paymentMethod),
     index('transactions_status_idx').on(table.status),
     check('transactions_subtotal_nonnegative', sql`${table.subtotal} >= 0`),

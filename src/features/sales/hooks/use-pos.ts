@@ -153,6 +153,9 @@ export function useCheckout() {
       void queryClient.invalidateQueries({ queryKey: queryKeys.stock.summary });
       void queryClient.invalidateQueries({ queryKey: ['stock', 'critical'] });
       void queryClient.invalidateQueries({ queryKey: queryKeys.transactions.all });
+      void queryClient.invalidateQueries({ queryKey: ['dashboard'] });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.reports.all });
+      void queryClient.invalidateQueries({ queryKey: ['daily-close'] });
       for (const productId of new Set(input.lines.map((line) => line.productId))) {
         void queryClient.invalidateQueries({ queryKey: queryKeys.stock.product(productId) });
         void queryClient.invalidateQueries({ queryKey: queryKeys.stock.movements(productId) });
@@ -182,6 +185,9 @@ export function useCreateReturn() {
       void queryClient.invalidateQueries({ queryKey: ['pos', 'products'] });
       void queryClient.invalidateQueries({ queryKey: ['stock'] });
       void queryClient.invalidateQueries({ queryKey: queryKeys.transactions.all });
+      void queryClient.invalidateQueries({ queryKey: ['dashboard'] });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.reports.all });
+      void queryClient.invalidateQueries({ queryKey: ['daily-close'] });
     },
   });
 }

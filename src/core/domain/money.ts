@@ -38,6 +38,7 @@ export function formatIDR(value: Rupiah): string {
 }
 
 export function formatIDRValue(value: number): string {
+  if (value === 0) return formatIDR(asRupiah(0));
   return value < 0 ? `-${formatIDR(asRupiah(-value))}` : formatIDR(asRupiah(value));
 }
 

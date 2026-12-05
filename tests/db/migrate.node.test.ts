@@ -54,7 +54,7 @@ describe('M1 migration', () => {
     const count = sqlite
       .prepare('SELECT COUNT(*) AS count FROM __drizzle_migrations')
       .get() as { count: number };
-    expect(count.count).toBe(4);
+    expect(count.count).toBe(5);
   });
 
   it('upgrades an M0 database without losing existing data', () => {

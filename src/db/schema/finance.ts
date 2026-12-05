@@ -25,6 +25,12 @@ export const expenses = sqliteTable(
   (table) => [
     index('expenses_date_category_idx').on(table.businessDate, table.categoryId),
     index('expenses_payment_method_idx').on(table.paymentMethod),
+    index('expenses_business_date_deleted_idx').on(table.businessDate, table.deletedAt),
+    index('expenses_business_date_method_idx').on(
+      table.businessDate,
+      table.paymentMethod,
+      table.deletedAt,
+    ),
     check('expenses_amount_positive', sql`${table.amount} > 0`),
     check(
       'expenses_payment_method_valid',
