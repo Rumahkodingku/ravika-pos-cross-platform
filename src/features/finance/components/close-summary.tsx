@@ -1,6 +1,6 @@
 import { Text } from 'react-native';
 
-import { asRupiah, formatIDR } from '@/core/domain/money';
+import { asRupiah, formatIDR, formatIDRValue } from '@/core/domain/money';
 import type { CloseCashComponents } from '../types';
 import { Card } from '@/ui/components/card';
 import { ReportRow } from '@/ui/components/report-row';
@@ -25,7 +25,7 @@ export function CloseSummary({ components, expectedCash }: CloseSummaryProps) {
       />
       <ReportRow
         label="Kas seharusnya"
-        value={formatIDR(asRupiah(Math.max(0, expectedCash)))}
+        value={formatIDRValue(expectedCash)}
         strong
         tone={expectedCash < 0 ? 'danger' : 'default'}
         divider={false}

@@ -256,7 +256,7 @@ Update tabel ini setiap akhir milestone. Jangan menandai Done tanpa exit gate.
 | M0 Foundation           | Done | 3 Des 2026 | 3 Des 2026 | Gate lokal + CI hijau; device matrix fisik di M5 |
 | M1 Catalog & Inventory  | Done | 3 Des 2026 | 4 Des 2026 | PR #1, CI 47238184830 hijau; Maestro + device gate lulus |
 | M2 POS & Returns        | Done | 4 Des 2026 | 5 Des 2026 | 40 suite/181 test; Maestro 10 flow lulus di emulator Android 16/API 36; PNG share, dark, font 1.3 dicek |
-| M3 Finance & Reports    | Done | 5 Des 2026 | 5 Des 2026 | 49 suite/223 test, Maestro 9 flow, 100k 1,6 dtk, APK 0.4.0 |
+| M3 Finance & Reports    | Done | 5 Des 2026 | 5 Des 2026 | 49 suite/225 test, Maestro 9 flow, 100k 1,6 dtk, APK 0.4.0 |
 | M4 Backup & Reliability | Planned | —     | —       | —       |
 | M5 QA & Pilot           | Planned | —     | —       | —       |
 | M6 Public Release       | Planned | —     | —       | —       |
@@ -1009,7 +1009,7 @@ Total baseline: **13–19 minggu**. Dengan buffer: **15–22 minggu**.
 
 **Bukti M3:**
 
-- 49 suite / 223 test lulus; 1 perf test manual (`RUN_REPORT_PERF=1`).
+- 49 suite / 225 test lulus; 1 perf test manual (`RUN_REPORT_PERF=1`).
 - `npm run check`, `expo-doctor` 21/21, Android export.
 - Maestro 9 flow M3 lulus di emulator Android 16/API 36.
 - Release APK 0.4.0 (`versionCode` 4) dicek; dark mode dan font scale 1.3.

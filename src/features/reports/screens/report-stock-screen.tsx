@@ -7,7 +7,7 @@ import { systemClock } from '@/core/domain/clock';
 import { formatBusinessDateID } from '@/core/domain/date';
 import { resolveStockPointDate } from '@/core/domain/date-range';
 import type { StockPointPreset } from '@/core/domain/date-range';
-import { asRupiah, formatIDR } from '@/core/domain/money';
+import { formatIDRValue } from '@/core/domain/money';
 import { useReportStock } from '../hooks/use-reports';
 import { ReportStockRow } from '../components/report-stock-row';
 import { Card } from '@/ui/components/card';
@@ -68,7 +68,7 @@ export function ReportStockScreen() {
       <Card className="gap-1">
         <Text className="text-caption font-medium text-foreground-muted">Nilai stok</Text>
         <Text className="text-amount-md font-bold tabular-nums text-foreground">
-          {formatIDR(asRupiah(totalValue))}
+          {formatIDRValue(totalValue)}
         </Text>
         <Text className="text-caption text-foreground-muted">
           {totalCount} produk dilacak · posisi {formatBusinessDateID(date)}

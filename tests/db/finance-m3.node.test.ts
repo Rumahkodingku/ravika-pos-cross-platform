@@ -25,13 +25,15 @@ import {
 import { listDailyCloses } from '@/features/finance/repositories/daily-close.repository';
 import { countCategoryUsage } from '@/features/finance/services/expense.service';
 import {
+  getReportExpenses,
   getReportProducts,
   getReportSummary,
   getReportTransactions,
 } from '@/db/read-models/reports';
 import { getReportStock } from '@/db/read-models/stock';
 import { getDashboardData } from '@/db/read-models/dashboard';
-import { transactionItems } from '@/db/schema';
+import { asc } from 'drizzle-orm';
+import { expenses as expenseTable, transactionItems } from '@/db/schema';
 import { createTestDb } from '../helpers/test-db';
 import { createTestDeps } from '../helpers/test-deps';
 import { createTestReadClient } from '../helpers/test-read-client';
@@ -331,6 +333,10 @@ describe('M3 finance database', () => {
       hasIncompleteCost: false,
     });
 
+    const expenses = await getReportExpenses(client, { from: '2026-12-05', to: '2026-12-05' });
+    expect(expenses).toMatchObject({ total: 7_000, cashTotal: 5_000, nonCashTotal: 2_000, count: 2 });
+    expect(expenses.categories[0]).toMatchObject({ categoryName: 'Pembelian stok', total: 7_000 });
+
     const products = await getReportProducts(client, { from: '2026-12-05', to: '2026-12-05' }, 50, 0);
     expect(products.rows).toHaveLength(1);
     expect(products.rows[0]).toMatchObject({
@@ -461,6 +467,42 @@ describe('M3 finance database', () => {
     addExpense(deps, defaultCategoryId, 1_000, 'non_cash');
     const staleHistory = listDailyCloses(deps.db, 50);
     expect(staleHistory[0]?.isStale).toBe(true);
+  });
+
+  it('marks history stale when an older expense is edited after close', () => {
+    const { deps, setNow } = setup();
+    addExpense(deps, defaultCategoryId, 1_000, 'non_cash');
+    setNow('2026-12-05T02:01:00.000Z');
+    const newer = addExpense(deps, defaultCategoryId, 2_000, 'non_cash');
+    setNow('2026-12-05T02:05:00.000Z');
+    expect(
+      saveDailyClose(deps, {
+        businessDate: '2026-12-05',
+        openingCash: 0,
+        actualCash: 0,
+        note: null,
+      }).ok,
+    ).toBe(true);
+
+    const older = deps.db
+      .select({ id: expenseTable.id })
+      .from(expenseTable)
+      .orderBy(asc(expenseTable.createdAt))
+      .get() as { id: string };
+    setNow('2026-12-05T03:00:00.000Z');
+    expect(
+      updateExpense(deps, older.id, {
+        businessDate: '2026-12-05',
+        categoryId: defaultCategoryId,
+        amount: 1_500,
+        paymentMethod: 'non_cash',
+        note: null,
+      }).ok,
+    ).toBe(true);
+
+    const history = listDailyCloses(deps.db, 50);
+    expect(history[0]?.isStale).toBe(true);
+    expect(newer).toBeTruthy();
   });
 
   it('uses the M3 indexes for finance filters', () => {

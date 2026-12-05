@@ -16,13 +16,16 @@ export function ReportExpenseRow({ row }: { row: Row }) {
         </Text>
         <Badge label={`${row.count} transaksi`} variant="neutral" />
       </View>
-      <View className="flex-row justify-between gap-3">
+      <View className="flex-row flex-wrap items-center gap-x-4 gap-y-1">
         <Text className="text-caption text-foreground-muted">
           Tunai {formatIDR(asRupiah(row.cash))}
         </Text>
         <Text className="text-caption text-foreground-muted">
           Non-tunai {formatIDR(asRupiah(row.nonCash))}
         </Text>
+      </View>
+      <View className="flex-row items-center justify-between gap-3 border-t border-border pt-2">
+        <Text className="text-caption text-foreground-muted">Total</Text>
         <Text className="text-body-sm font-semibold tabular-nums text-foreground">
           {formatIDR(asRupiah(row.total))}
         </Text>

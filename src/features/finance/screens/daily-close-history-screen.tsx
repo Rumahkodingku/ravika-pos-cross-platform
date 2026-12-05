@@ -56,7 +56,7 @@ export function DailyCloseHistoryScreen() {
                   </Text>
                   <Badge label={status.label} variant={status.variant} />
                 </View>
-                <View className="flex-row justify-between gap-3">
+                <View className="flex-row flex-wrap justify-between gap-x-4 gap-y-1">
                   <Text className="text-caption text-foreground-muted">
                     Seharusnya {formatIDRValue(item.expectedCash)}
                   </Text>

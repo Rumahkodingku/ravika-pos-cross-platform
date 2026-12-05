@@ -25,6 +25,7 @@ describe('CloseSummary', () => {
 
   it('warns when expected cash is negative', async () => {
     const view = await render(<CloseSummary components={components} expectedCash={-1_000} />);
+    expect(view.getByText('-Rp1.000')).toBeTruthy();
     expect(
       view.getByText('Kas seharusnya negatif. Periksa kas awal dan pengeluaran.'),
     ).toBeTruthy();

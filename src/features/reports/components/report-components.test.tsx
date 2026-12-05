@@ -33,6 +33,27 @@ describe('report components', () => {
     expect(view.getByText('Retur 2')).toBeTruthy();
   });
 
+  it('renders a negative stock value without crashing', async () => {
+    const view = await render(
+      <ReportStockRow
+        row={{
+          id: 'product-negative',
+          name: 'Gula',
+          unit: 'pcs',
+          isActive: true,
+          stockMilli: -500,
+          minStockMilli: 1_000,
+          costPrice: 10_000,
+          stockValue: -5_000,
+          isCritical: true,
+        }}
+      />,
+    );
+
+    expect(view.getByText('-0,5 pcs')).toBeTruthy();
+    expect(view.getByText('Nilai -Rp5.000')).toBeTruthy();
+  });
+
   it('marks critical stock rows', async () => {
     const view = await render(
       <ReportStockRow

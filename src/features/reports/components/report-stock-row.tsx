@@ -1,6 +1,6 @@
 import { Text, View } from 'react-native';
 
-import { asRupiah, formatIDR } from '@/core/domain/money';
+import { asRupiah, formatIDR, formatIDRValue } from '@/core/domain/money';
 import { asQtyMilli, formatQty, formatSignedQty } from '@/core/domain/quantity';
 import type { ReportStockRow as Row } from '../types';
 import { Badge } from '@/ui/components/badge';
@@ -32,7 +32,7 @@ export function ReportStockRow({ row }: { row: Row }) {
           {!row.isActive ? <Badge label="Nonaktif" variant="neutral" /> : null}
         </View>
         <Text className="text-caption tabular-nums text-foreground-secondary">
-          Nilai {formatIDR(asRupiah(row.stockValue))}
+          Nilai {formatIDRValue(row.stockValue)}
         </Text>
       </View>
     </View>

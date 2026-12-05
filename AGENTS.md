@@ -26,7 +26,7 @@ If docs conflict with config/scripts, trust config/scripts and flag the drift. D
 - Package manager is **npm** (`package-lock.json`, no `bun.lock`). Do not use bun/yarn/pnpm.
 - Target Node.js **22.13+**. `.nvmrc` is 22. `~/.local/bin/node` can shadow nvm; prepend the nvm bin path when Node 22 is required.
 - M3 Finance & Reports implemented on `main` after `feat/m3-finance-reports`: expense CRUD/categories/date lock, daily close snapshot/reclose/stale/recap share, 5 reports, dashboard, async read models, index migration.
-- M3 verification: 49 suite / 223 test, `npm run check`, `expo-doctor` 21/21, Android export. Maestro M3: 9 flows passed on emulator Android 16/API 36. Laporan 100k 1,6 dtk (manual `RUN_REPORT_PERF=1`). Release APK 0.4.0 (`versionCode` 4); dark mode and font scale 1.3 checked.
+- M3 verification: 49 suite / 225 test, `npm run check`, `expo-doctor` 21/21, Android export. Maestro M3: 9 flows passed on emulator Android 16/API 36. Laporan 100k 1,6 dtk (manual `RUN_REPORT_PERF=1`). Release APK 0.4.0 (`versionCode` 4); dark mode and font scale 1.3 checked.
 - Current milestone: **M3 Done**. Next: **M4 Backup & Reliability**. Device matrix fisik tetap di M5.
 
 ## Commands

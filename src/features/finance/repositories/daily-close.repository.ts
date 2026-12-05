@@ -207,7 +207,7 @@ export function listDailyCloses(
           SELECT business_date, created_at AS changed_at FROM returns
           UNION ALL
           SELECT business_date,
-            MAX(created_at, updated_at, COALESCE(deleted_at, created_at)) AS changed_at
+            MAX(MAX(created_at, updated_at, COALESCE(deleted_at, created_at))) AS changed_at
           FROM expenses
           GROUP BY business_date
         ) m
