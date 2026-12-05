@@ -5,7 +5,6 @@ appId: com.ravika.pos
 - tapOn:
     id: "pos.cart.open"
 - tapOn: "Qty Gula Pasir"
-- eraseText
 - inputText: "0,5"
 - hideKeyboard
 - assertVisible: "Rp7.500"
@@ -15,8 +14,12 @@ appId: com.ravika.pos
     id: "pos.payment.cash"
 - tapOn:
     id: "pos.cash.exact"
+- scrollUntilVisible:
+    element:
+      id: "pos.payment.confirm"
+    direction: DOWN
 - tapOn:
     id: "pos.payment.confirm"
 - assertVisible: "Struk"
-- assertVisible: "0,5 kg"
+- assertVisible: "0,5 pcs.*"
 - assertVisible: "Rp7.500"

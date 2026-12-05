@@ -13,6 +13,10 @@ appId: com.ravika.pos
 - inputText: "10"
 - hideKeyboard
 - assertVisible: "-Rp1.500"
+- scrollUntilVisible:
+    element:
+      id: "pos.cart.checkout"
+    direction: DOWN
 - tapOn:
     id: "pos.cart.checkout"
 - tapOn:

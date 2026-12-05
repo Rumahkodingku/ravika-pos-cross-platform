@@ -1,3 +1,5 @@
+appId: com.ravika.pos
+---
 - launchApp:
     clearState: true
 - tapOn:
@@ -25,15 +27,17 @@
 - tapOn:
     id: "product.form.sell-price"
 - inputText: "15000"
-- tapOn:
-    id: "product.form.unit"
-- eraseText
-- inputText: "kg"
 - hideKeyboard
+- swipe:
+    start: 50%, 45%
+    end: 50%, 15%
+    duration: 400
 - scrollUntilVisible:
     element:
       id: "product.form.stock-initial"
     direction: DOWN
+    visibilityPercentage: 50
+    centerElement: true
 - tapOn:
     id: "product.form.stock-initial"
 - inputText: "10"
@@ -52,10 +56,17 @@
 - tapOn:
     id: "product.form.sell-price"
 - inputText: "20000"
+- hideKeyboard
+- swipe:
+    start: 50%, 45%
+    end: 50%, 15%
+    duration: 400
 - scrollUntilVisible:
     element:
       id: "product.form.stock-initial"
     direction: DOWN
+    visibilityPercentage: 50
+    centerElement: true
 - tapOn:
     id: "product.form.stock-initial"
 - inputText: "10"

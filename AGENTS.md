@@ -21,11 +21,11 @@ If docs conflict with config/scripts, trust config/scripts and flag the drift. D
 - M1 Done: 22 suites / 107 tests, `npm run check`, `expo-doctor` 21/21, Android export, CI run 47238184830 green.
 - M1 device gate: release APK 0.2.0 (versionCode 2, `allowBackup=false`) on Pixel_7 Android 17; Maestro onboarding/product/pin/filter/settings/smoke + reset flows passed; dark mode and font scale 1.3 checked. PR #1 merged to `main` (`1b2a4a8`).
 - M2 POS & Returns implemented on `feat/m2-pos-returns`: POS grid/search/category/favorite, cart with decimal qty and transaction discount, cash keypad + QRIS/transfer, atomic checkout, stock ledger sale/return, receipt PNG/text, transaction history/detail, partial/full/repeated returns with exact last refund, and M2 Maestro flows.
-- M2 verification: 40 suites / 180 tests, `npm run check`, `expo-doctor` 21/21, Android export. Device/Maestro gate pending because no emulator/device is attached.
+- M2 verification: 40 suites / 181 tests, `npm run check`, `expo-doctor` 21/21, Android export. Maestro M2: 10 flows passed on emulator Android 16/API 36; PNG share sheet, dark mode, and font scale 1.3 checked.
 - Installed: SQLite, Drizzle, Zustand, TanStack Query, Zod, RHF, Jest, ESLint, EAS config.
 - Package manager is **npm** (`package-lock.json`, no `bun.lock`). Do not use bun/yarn/pnpm.
 - Target Node.js **22.13+**. `.nvmrc` is 22. `~/.local/bin/node` can shadow nvm; prepend the nvm bin path when Node 22 is required.
-- Current milestone: **M2 In Review**. Next: run M2 Maestro + device gate, then **M3 Finance & Reports**. Device matrix fisik tetap di M5.
+- Current milestone: **M2 Done**. Next: **M3 Finance & Reports**. Device matrix fisik tetap di M5.
 
 ## Commands
 
@@ -95,6 +95,7 @@ Expo Go only has bundled native modules. A new library with native code needs a 
 - Icons: Lucide, 24px, stroke 2. No emoji.
 - Logo: full-color on light backgrounds; white variant on dark/primary. Do not recolor, stretch, rotate, or add shadow.
 - `assets/logo.png` has large transparent padding; use the trimmed variants from `M0-E7`.
+- M2 `Sheet` memakai RN `Modal` slide (bukan `BottomSheetModal`): Gorhom gagal present di Android 16/17. API/visual contract tetap.
 - M2 routes: `/transaksi`, `/transaksi/[id]`, `/transaksi/[id]/retur`, `/kasir/struk/[id]`, `/retur/[id]/struk`. Routes only re-export screens.
 
 ## Repo gotchas

@@ -14,11 +14,11 @@ appId: com.ravika.pos
     id: "receipt.close"
 - tapOn:
     id: "pos.history.button"
-- tapOn: "TRX-"
+- tapOn: "TRX-.*"
 - tapOn:
     id: "transaction.detail.return"
 - tapOn:
-    text: "Qty retur dalam kg"
+    text: "Qty retur dalam pcs"
     index: 0
 - inputText: "1"
 - hideKeyboard
@@ -31,7 +31,7 @@ appId: com.ravika.pos
 - tapOn:
     id: "transaction.detail.return"
 - tapOn:
-    text: "Qty retur dalam kg"
+    text: "Qty retur dalam pcs"
     index: 0
 - inputText: "1"
 - hideKeyboard

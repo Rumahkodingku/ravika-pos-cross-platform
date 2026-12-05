@@ -182,7 +182,9 @@ export function CartSheet({ visible, onClose, onCheckout }: CartSheetProps) {
 
           <View className="gap-2 rounded-md border border-border bg-surface p-4">
             <SummaryRow label="Subtotal" value={subtotal} />
-            <SummaryRow label="Diskon" value={-discountAmount} />
+            {discountAmount > 0 ? (
+              <SummaryRow label="Diskon" value={-discountAmount} />
+            ) : null}
             <View className="border-t border-border pt-2">
               <SummaryRow label="Total" value={total} strong />
             </View>

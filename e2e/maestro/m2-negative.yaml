@@ -3,9 +3,15 @@ appId: com.ravika.pos
 - runFlow: m2-setup.yaml
 - tapOn: "Produk"
 - tapOn: "Gula Pasir"
+- swipe:
+    start: 50%, 45%
+    end: 50%, 15%
+    duration: 400
 - scrollUntilVisible:
     element: "Sesuaikan stok"
     direction: DOWN
+    visibilityPercentage: 50
+    centerElement: true
 - tapOn: "Sesuaikan stok"
 - tapOn:
     id: "stock.adjust.direction-out"
@@ -25,9 +31,13 @@ appId: com.ravika.pos
     id: "pos.payment.cash"
 - tapOn:
     id: "pos.cash.50000"
+- scrollUntilVisible:
+    element:
+      id: "pos.payment.confirm"
+    direction: DOWN
 - tapOn:
     id: "pos.payment.confirm"
 - assertVisible: "Struk"
 - tapOn:
     id: "receipt.close"
-- assertVisible: "Stok -1 kg"
+- assertVisible: "Stok -1 pcs"

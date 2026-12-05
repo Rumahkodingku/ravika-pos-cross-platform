@@ -8,6 +8,10 @@ appId: com.ravika.pos
     id: "pos.payment.cash"
 - tapOn:
     id: "pos.cash.exact"
+- scrollUntilVisible:
+    element:
+      id: "pos.payment.confirm"
+    direction: DOWN
 - tapOn:
     id: "pos.payment.confirm"
 - assertVisible: "Struk"
@@ -22,5 +26,5 @@ appId: com.ravika.pos
     id: "transaction.list.payment.cash"
 - tapOn:
     id: "transaction.list.status.paid"
-- assertVisible: "TRX-"
+- assertVisible: "TRX-.*"
 - assertVisible: "Lunas"

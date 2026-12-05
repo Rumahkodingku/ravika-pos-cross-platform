@@ -282,7 +282,7 @@ Arsitektur ini TIDAK BOLEH mencakup:
 - **Versi Drizzle stable `0.45.4` wajib diverifikasi terhadap Expo SDK 57 sebelum implementasi.** Jika tidak kompatibel, ikuti ADR-015.
 - **Uniwind memakai Tailwind 4.** Jangan mencampur NativeWind.
 - **Reanimated Babel plugin sudah otomatis** lewat `babel-preset-expo`. Jangan menambah plugin manual.
-- **Gorhom Bottom Sheet** membutuhkan `GestureHandlerRootView` dan `BottomSheetModalProvider`.
+- **Gorhom Bottom Sheet** tetap terpasang, tetapi `BottomSheetModal` gagal present di Android 16/17. M2 memakai RN `Modal` slide dengan kontrak `Sheet` yang sama. `GestureHandlerRootView` dan `BottomSheetModalProvider` tetap ada.
 - **FlashList v2** adalah pengganti FlatList untuk daftar besar.
 - **Semua library runtime P0 kompatibel Expo Go.** `better-sqlite3` hanya dev.
 - **Tidak ada custom native module** di P0.
@@ -2099,7 +2099,7 @@ Aturan:
 | `Card`                   | Container                                                 |
 | `ListItem`               | Baris data                                                |
 | `Badge`                  | Status                                                    |
-| `Sheet`                  | Gorhom bottom sheet                                       |
+| `Sheet`                  | RN Modal slide sheet (Gorhom tidak dipakai runtime M2)    |
 | `ConfirmDialog`          | Konfirmasi destruktif                                     |
 | `Toast`                  | Feedback singkat                                          |
 | `EmptyState`             | Empty dengan aksi                                         |
@@ -2124,7 +2124,7 @@ Aturan:
 ### 14.4 Motion
 
 - Durasi 150–250 ms.
-- Sheet memakai Gorhom.
+- Sheet memakai RN Modal slide; Gorhom tidak dipakai runtime M2.
 - Animasi masuk/keluar memakai Reanimated.
 - Jangan animasi angka total saat checkout.
 - Hormati `AccessibilityInfo.isReduceMotionEnabled`.

@@ -11,6 +11,11 @@ import { asRupiah } from '@/core/domain/money';
 import { InvariantError } from '@/core/domain/errors';
 
 describe('quantity', () => {
+  it('accepts a leading decimal separator', () => {
+    expect(parseQtyInput(',5')).toBe(500);
+    expect(parseQtyInput('.125')).toBe(125);
+  });
+
   it('parses comma and dot decimals into milli', () => {
     expect(parseQtyInput('0,5')).toBe(500);
     expect(parseQtyInput('1.5')).toBe(1500);

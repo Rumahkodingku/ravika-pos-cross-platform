@@ -87,6 +87,7 @@ export function CartLine({ line, onQtyChange, onRemove }: CartLineProps) {
           }}
           onBlur={() => setText(formatQty(line.qtyMilli))}
           keyboardType="decimal-pad"
+          selectTextOnFocus
           className={
             invalidText
               ? 'h-11 w-20 rounded-md border-2 border-danger bg-surface px-2 text-center text-body tabular-nums text-foreground'

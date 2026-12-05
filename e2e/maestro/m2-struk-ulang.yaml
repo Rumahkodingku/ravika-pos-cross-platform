@@ -13,9 +13,9 @@ appId: com.ravika.pos
     id: "receipt.close"
 - tapOn:
     id: "pos.history.button"
-- tapOn: "TRX-"
+- tapOn: "TRX-.*"
 - tapOn:
     id: "transaction.detail.share"
 - assertVisible: "Struk"
-- assertVisible: "TRX-"
+- assertVisible: "TRX-.*"
 - assertVisible: "Rp20.000"

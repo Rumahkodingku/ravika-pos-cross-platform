@@ -32,7 +32,6 @@ export function PosScreen() {
   const [categoryId, setCategoryId] = useState<string | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
   const [paymentOpen, setPaymentOpen] = useState(false);
-  const [payAfterCart, setPayAfterCart] = useState(false);
 
   const debouncedSearch = useDebouncedValue(search, 200);
   const filters: PosProductFilters = {
@@ -156,16 +155,10 @@ export function PosScreen() {
 
       <CartSheet
         visible={cartOpen}
-        onClose={() => {
-          setCartOpen(false);
-          if (payAfterCart) {
-            setPayAfterCart(false);
-            setPaymentOpen(true);
-          }
-        }}
+        onClose={() => setCartOpen(false)}
         onCheckout={() => {
-          setPayAfterCart(true);
           setCartOpen(false);
+          setPaymentOpen(true);
         }}
       />
 
